@@ -1,0 +1,3214 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergiva — Design System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ============================================
+           EMERGIVA DESIGN SYSTEM
+           v1.0 — March 2026
+           ============================================ */
+
+        /* ── Design Tokens ── */
+        :root {
+            /* ── Brand Color Scale ── */
+            --teal-50:  hsla(172, 40%, 97%, 1);
+            --teal-100: hsla(172, 42%, 93%, 1);
+            --teal-200: hsla(172, 45%, 85%, 1);
+            --teal-300: hsla(172, 50%, 72%, 1);
+            --teal-400: hsla(172, 55%, 55%, 1);
+            --teal-500: hsla(172, 65%, 38%, 1);
+            --teal-600: hsla(172, 65%, 32%, 1);
+            --teal-700: hsla(172, 65%, 26%, 1);
+            --teal-800: hsla(172, 50%, 18%, 1);
+            --teal-900: hsla(172, 40%, 12%, 1);
+            --teal-950: hsla(172, 30%, 8%, 1);
+
+            /* ── Accent Color Scale ── */
+            --amber-50:  hsla(38, 50%, 97%, 1);
+            --amber-100: hsla(38, 60%, 92%, 1);
+            --amber-200: hsla(38, 70%, 82%, 1);
+            --amber-300: hsla(38, 75%, 70%, 1);
+            --amber-400: hsla(38, 78%, 62%, 1);
+            --amber-500: hsla(38, 80%, 55%, 1);
+            --amber-600: hsla(38, 80%, 46%, 1);
+            --amber-700: hsla(38, 75%, 36%, 1);
+            --amber-800: hsla(38, 65%, 26%, 1);
+            --amber-900: hsla(38, 55%, 18%, 1);
+            --amber-950: hsla(38, 45%, 12%, 1);
+
+            /* ── Neutral Scale (teal-tinted) ── */
+            --neutral-50:  hsla(172, 8%, 98%, 1);
+            --neutral-100: hsla(172, 8%, 96%, 1);
+            --neutral-200: hsla(172, 6%, 90%, 1);
+            --neutral-300: hsla(172, 6%, 82%, 1);
+            --neutral-400: hsla(172, 5%, 68%, 1);
+            --neutral-500: hsla(172, 6%, 55%, 1);
+            --neutral-600: hsla(172, 8%, 42%, 1);
+            --neutral-700: hsla(172, 10%, 32%, 1);
+            --neutral-800: hsla(172, 14%, 22%, 1);
+            --neutral-900: hsla(172, 20%, 14%, 1);
+            --neutral-950: hsla(172, 25%, 8%, 1);
+
+            /* ── Semantic Color Tokens — Light Mode ── */
+            --brand:        hsla(172, 65%, 38%, 1);
+            --brand-hover:  hsla(172, 65%, 32%, 1);
+            --brand-press:  hsla(172, 65%, 26%, 1);
+            --brand-subtle: hsla(172, 40%, 94%, 1);
+            --brand-muted:  hsla(172, 25%, 70%, 1);
+
+            --accent:        hsla(38, 80%, 55%, 1);
+            --accent-subtle: hsla(38, 40%, 92%, 1);
+
+            --text-strong:   hsla(172, 30%, 15%, 1);
+            --text-weak:     hsla(172, 12%, 42%, 1);
+            --text-disabled: hsla(172, 6%, 62%, 1);
+            --stroke-strong: hsla(172, 10%, 58%, 1);
+            --stroke-weak:   hsla(172, 6%, 88%, 1);
+            --fill:          hsla(172, 8%, 96%, 1);
+            --background:    hsla(0, 0%, 100%, 1);
+
+            /* ── System Colors ── */
+            --error:   hsla(4, 70%, 50%, 1);
+            --warning: hsla(38, 85%, 52%, 1);
+            --success: hsla(152, 60%, 40%, 1);
+            --info:    hsla(200, 70%, 50%, 1);
+
+            --error-subtle:   hsla(4, 60%, 95%, 1);
+            --warning-subtle: hsla(38, 60%, 94%, 1);
+            --success-subtle: hsla(152, 45%, 94%, 1);
+            --info-subtle:    hsla(200, 55%, 95%, 1);
+
+            /* ── Dark Mode Primitives ── */
+            --dark-bg-base:    hsla(172, 20%, 8%, 1);
+            --dark-bg-raised:  hsla(172, 16%, 12%, 1);
+            --dark-bg-overlay: hsla(172, 12%, 16%, 1);
+            --dark-brand:      hsla(172, 50%, 60%, 1);
+
+            --dark-text-strong:   hsla(172, 15%, 93%, 1);
+            --dark-text-base:     hsla(172, 10%, 78%, 1);
+            --dark-text-weak:     hsla(172, 8%, 55%, 1);
+            --dark-text-disabled: hsla(172, 5%, 38%, 1);
+
+            --dark-stroke-strong: hsla(172, 10%, 30%, 1);
+            --dark-stroke-weak:   hsla(172, 8%, 18%, 1);
+            --dark-accent:        hsla(38, 75%, 62%, 1);
+
+            /* ── Shadows ── */
+            --shadow-xs:      0 1px 2px hsla(172, 30%, 15%, 0.05);
+            --shadow-raised:  0 1px 3px hsla(172, 30%, 15%, 0.08), 0 1px 2px hsla(172, 30%, 15%, 0.12);
+            --shadow-md:      0 4px 6px hsla(172, 30%, 15%, 0.07), 0 2px 4px hsla(172, 30%, 15%, 0.06);
+            --shadow-overlay: 0 10px 30px hsla(172, 30%, 15%, 0.10), 0 4px 12px hsla(172, 30%, 15%, 0.06);
+            --shadow-xl:      0 20px 50px hsla(172, 30%, 15%, 0.12), 0 8px 20px hsla(172, 30%, 15%, 0.08);
+
+            --dark-shadow-raised:  0 1px 3px hsla(0, 0%, 0%, 0.3), 0 1px 2px hsla(0, 0%, 0%, 0.2);
+            --dark-shadow-overlay: 0 10px 30px hsla(0, 0%, 0%, 0.4), 0 4px 12px hsla(0, 0%, 0%, 0.2);
+
+            /* ── Spacing (8pt grid) ── */
+            --space-2xs: 4px;
+            --space-xs:  8px;
+            --space-sm:  16px;
+            --space-md:  24px;
+            --space-lg:  32px;
+            --space-xl:  48px;
+            --space-2xl: 64px;
+            --space-3xl: 96px;
+
+            /* ── Border Radius ── */
+            --radius-xs:   4px;
+            --radius-sm:   8px;
+            --radius-md:   16px;
+            --radius-lg:   32px;
+            --radius-full: 9999px;
+
+            /* ── Typography Scale (Major Third 1.25) ── */
+            --text-xs:  0.75rem;
+            --text-sm:  0.875rem;
+            --text-base: 1rem;
+            --text-lg:  1.25rem;
+            --text-xl:  1.563rem;
+            --text-2xl: 1.953rem;
+            --text-3xl: 2.441rem;
+            --text-4xl: 3.052rem;
+
+            /* ── Animation ── */
+            --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-linear: linear;
+
+            --duration-instant: 100ms;
+            --duration-fast:    150ms;
+            --duration-base:    250ms;
+            --duration-slow:    400ms;
+            --duration-slower:  600ms;
+
+            /* ── Layout ── */
+            --sidebar-width: 260px;
+            --content-max:   960px;
+            --grid-columns:  12;
+            --grid-gutter:   24px;
+        }
+
+        /* ── Dark Mode Token Remapping ── */
+        [data-theme="dark"] {
+            --background:    var(--dark-bg-base);
+            --fill:          var(--dark-bg-raised);
+            --text-strong:   var(--dark-text-strong);
+            --text-weak:     var(--dark-text-base);
+            --text-disabled: var(--dark-text-disabled);
+            --stroke-strong: var(--dark-stroke-strong);
+            --stroke-weak:   var(--dark-stroke-weak);
+            --brand:         var(--dark-brand);
+            --brand-hover:   hsla(172, 50%, 54%, 1);
+            --brand-press:   hsla(172, 50%, 48%, 1);
+            --brand-subtle:  hsla(172, 30%, 14%, 1);
+            --brand-muted:   hsla(172, 20%, 35%, 1);
+            --accent:        var(--dark-accent);
+            --accent-subtle: hsla(38, 30%, 16%, 1);
+
+            --shadow-xs:      none;
+            --shadow-raised:  none;
+            --shadow-md:      none;
+            --shadow-overlay: none;
+            --shadow-xl:      none;
+
+            --error-subtle:   hsla(4, 40%, 15%, 1);
+            --warning-subtle: hsla(38, 35%, 14%, 1);
+            --success-subtle: hsla(152, 30%, 14%, 1);
+            --info-subtle:    hsla(200, 35%, 14%, 1);
+        }
+
+        /* ── Dark Mode: Surfaces replace Shadows ── */
+        [data-theme="dark"] .card--elevated {
+            background: var(--dark-bg-raised);
+            box-shadow: none;
+        }
+        [data-theme="dark"] .card--elevated:hover {
+            background: var(--dark-bg-overlay);
+            box-shadow: none;
+            transform: none;
+        }
+        [data-theme="dark"] .shadow-card {
+            background: var(--dark-bg-raised);
+            border: 1px solid var(--dark-stroke-weak);
+        }
+        [data-theme="dark"] .dropdown-menu {
+            box-shadow: none;
+            border-color: var(--dark-stroke-strong);
+        }
+        [data-theme="dark"] .toast {
+            box-shadow: none;
+            border: 1px solid var(--dark-stroke-weak);
+        }
+        [data-theme="dark"] .modal {
+            box-shadow: none;
+        }
+
+        /* ── Reset ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 32px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: var(--text-base);
+            line-height: 1.6;
+            color: var(--text-strong);
+            background: var(--background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background var(--duration-slow) ease, color var(--duration-slow) ease;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--background);
+            border-right: 1px solid var(--stroke-weak);
+            overflow-y: auto;
+            z-index: 100;
+            padding: var(--space-lg) 0;
+            transition: background var(--duration-slow) ease, border-color var(--duration-slow) ease;
+        }
+
+        .sidebar-logo {
+            padding: 0 var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .sidebar-logo .logo-mark {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: var(--text-lg);
+            letter-spacing: 0.06em;
+            color: var(--text-strong);
+        }
+
+        .sidebar-logo .logo-mark span { color: var(--brand); }
+
+        .sidebar-logo .logo-sub {
+            font-size: var(--text-xs);
+            color: var(--text-weak);
+            letter-spacing: 0.02em;
+            margin-top: 2px;
+        }
+
+        .sidebar-nav { list-style: none; }
+
+        .sidebar-group {
+            padding: var(--space-sm) var(--space-md) var(--space-xs);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-disabled);
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 6px var(--space-md);
+            font-size: var(--text-sm);
+            color: var(--text-weak);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: color var(--duration-fast), border-color var(--duration-fast), background var(--duration-fast);
+        }
+
+        .sidebar-link:hover {
+            color: var(--text-strong);
+            background: var(--fill);
+        }
+
+        .sidebar-link.active {
+            color: var(--brand);
+            border-left-color: var(--brand);
+            font-weight: 500;
+        }
+
+        /* ── Main Content ── */
+        .main {
+            margin-left: var(--sidebar-width);
+            padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+            max-width: calc(var(--content-max) + var(--space-xl) * 2);
+        }
+
+        .section {
+            margin-bottom: var(--space-3xl);
+            scroll-margin-top: var(--space-lg);
+        }
+
+        .section-header {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+        }
+
+        .section-header p {
+            font-size: var(--text-base);
+            color: var(--text-weak);
+            max-width: 65ch;
+            line-height: 1.7;
+        }
+
+        .subsection {
+            margin-bottom: var(--space-xl);
+        }
+
+        .subsection h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: var(--text-xl);
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: var(--space-sm);
+        }
+
+        .subsection h4 {
+            font-size: var(--text-base);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .subsection > p {
+            color: var(--text-weak);
+            margin-bottom: var(--space-sm);
+            max-width: 65ch;
+        }
+
+        /* ── Dark Mode Toggle ── */
+        .theme-toggle {
+            position: fixed;
+            top: var(--space-sm);
+            right: var(--space-sm);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 8px 14px;
+            background: var(--fill);
+            border: 1px solid var(--stroke-weak);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: var(--text-weak);
+            transition: all var(--duration-base);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--stroke-strong);
+            color: var(--text-strong);
+        }
+
+        .theme-toggle [data-lucide] { width: 16px; height: 16px; }
+
+        /* ── Example Containers ── */
+        .example-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            align-items: flex-start;
+        }
+
+        .example-col {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            align-items: flex-start;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: var(--space-sm);
+        }
+
+        .example-label {
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: var(--text-disabled);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .preview-box {
+            background: var(--fill);
+            border: 1px solid var(--stroke-weak);
+            border-radius: var(--radius-sm);
+            padding: var(--space-lg);
+            transition: background var(--duration-slow), border-color var(--duration-slow);
+        }
+
+        .preview-dark {
+            background: var(--dark-bg-base);
+            border-color: var(--dark-stroke-weak);
+        }
+
+        /* ── Token Table ── */
+        .token-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .token-table th {
+            text-align: left;
+            padding: var(--space-xs) var(--space-sm);
+            border-bottom: 2px solid var(--stroke-weak);
+            font-weight: 600;
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-weak);
+        }
+
+        .token-table td {
+            padding: var(--space-xs) var(--space-sm);
+            border-bottom: 1px solid var(--stroke-weak);
+            vertical-align: middle;
+        }
+
+        .token-table code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            background: var(--fill);
+            padding: 2px 6px;
+            border-radius: var(--radius-xs);
+        }
+
+        .token-table .preview {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            display: inline-block;
+            vertical-align: middle;
+            border: 1px solid var(--stroke-weak);
+        }
+
+        /* ── Code Block ── */
+        .code-block {
+            position: relative;
+            background: var(--teal-950);
+            color: var(--teal-200);
+            border-radius: var(--radius-sm);
+            padding: var(--space-sm);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+            overflow-x: auto;
+            margin: var(--space-sm) 0;
+        }
+
+        .code-block .copy-btn {
+            position: absolute;
+            top: var(--space-xs);
+            right: var(--space-xs);
+            padding: 4px 10px;
+            font-family: inherit;
+            font-size: 0.6875rem;
+            background: hsla(172, 20%, 20%, 1);
+            color: var(--teal-300);
+            border: 1px solid hsla(172, 15%, 30%, 1);
+            border-radius: var(--radius-xs);
+            cursor: pointer;
+            transition: all var(--duration-fast);
+        }
+
+        .code-block .copy-btn:hover {
+            background: hsla(172, 20%, 25%, 1);
+        }
+
+        /* ── Color Swatch ── */
+        .swatch-grid-full {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 4px;
+        }
+
+        .swatch-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: transform var(--duration-fast) var(--ease-out);
+        }
+
+        .swatch-item:hover { transform: translateY(-2px); }
+
+        .swatch-color-block {
+            height: 64px;
+            display: flex;
+            align-items: flex-end;
+            padding: 4px 8px;
+        }
+
+        .swatch-meta {
+            padding: 8px;
+            background: var(--background);
+            border: 1px solid var(--stroke-weak);
+            border-top: none;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        }
+
+        .swatch-meta .swatch-label {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: var(--text-strong);
+        }
+
+        .swatch-meta .swatch-value {
+            font-size: 0.625rem;
+            color: var(--text-disabled);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Principle Cards ── */
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .principle-card {
+            padding: var(--space-lg);
+            background: var(--fill);
+            border: 1px solid var(--stroke-weak);
+            border-radius: var(--radius-md);
+            transition: all var(--duration-base);
+        }
+
+        .principle-card:hover {
+            box-shadow: var(--shadow-raised);
+            border-color: var(--brand-muted);
+        }
+
+        .principle-card .principle-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: var(--brand-subtle);
+            color: var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-sm);
+        }
+
+        .principle-card .principle-icon [data-lucide] { width: 20px; height: 20px; }
+
+        .principle-card h4 {
+            font-size: var(--text-base);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .principle-card p {
+            font-size: var(--text-sm);
+            color: var(--text-weak);
+            line-height: 1.6;
+        }
+
+        /* ── Spacing Demo ── */
+        .spacing-demo {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .spacing-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .spacing-bar {
+            height: 24px;
+            background: var(--brand-subtle);
+            border: 1px solid var(--brand-muted);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .spacing-bar::after {
+            content: attr(data-size);
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6875rem;
+            font-weight: 500;
+            color: var(--brand);
+        }
+
+        .spacing-name {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-strong);
+            min-width: 100px;
+        }
+
+        .spacing-px {
+            font-size: var(--text-xs);
+            color: var(--text-disabled);
+            font-family: 'JetBrains Mono', monospace;
+            min-width: 40px;
+        }
+
+        /* ── Type Scale Demo ── */
+        .type-scale-item {
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-lg);
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--stroke-weak);
+        }
+
+        .type-scale-item .type-meta {
+            min-width: 120px;
+            font-size: var(--text-xs);
+            color: var(--text-disabled);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .type-scale-item .type-sample {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-strong);
+        }
+
+        /* ── Grid Demo ── */
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 4px;
+        }
+
+        .grid-col {
+            background: var(--brand-subtle);
+            border: 1px solid var(--brand-muted);
+            border-radius: 4px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: var(--brand);
+        }
+
+        /* ── Radius Demo ── */
+        .radius-demo {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .radius-item {
+            width: 80px;
+            height: 80px;
+            background: var(--brand-subtle);
+            border: 2px solid var(--brand-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .radius-item .radius-val {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: var(--brand);
+        }
+
+        .radius-item .radius-name {
+            font-size: 0.5625rem;
+            color: var(--text-disabled);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── Shadow Demo ── */
+        .shadow-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .shadow-card {
+            background: var(--background);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            text-align: center;
+            transition: all var(--duration-base);
+        }
+
+        .shadow-card .shadow-name {
+            font-size: var(--text-xs);
+            font-weight: 600;
+            margin-top: var(--space-xs);
+            color: var(--text-weak);
+        }
+
+        /* ── Easing Demo ── */
+        .easing-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .easing-item {
+            background: var(--fill);
+            border: 1px solid var(--stroke-weak);
+            border-radius: var(--radius-sm);
+            padding: var(--space-sm);
+            cursor: pointer;
+        }
+
+        .easing-track {
+            height: 4px;
+            background: var(--stroke-weak);
+            border-radius: 2px;
+            position: relative;
+            margin-bottom: var(--space-xs);
+        }
+
+        .easing-ball {
+            width: 16px;
+            height: 16px;
+            background: var(--brand);
+            border-radius: 50%;
+            position: absolute;
+            top: -6px;
+            left: 0;
+        }
+
+        .easing-item:hover .easing-ball { left: calc(100% - 16px); }
+
+        .easing-name {
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--text-strong);
+        }
+
+        .easing-value {
+            font-size: 0.6875rem;
+            color: var(--text-disabled);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ── Animation Demos ── */
+        .anim-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .anim-demo-card {
+            background: var(--fill);
+            border: 1px solid var(--stroke-weak);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .anim-target {
+            width: 48px;
+            height: 48px;
+            background: var(--brand);
+            border-radius: var(--radius-sm);
+            transition: all var(--duration-base) var(--ease-out);
+        }
+
+        .anim-demo-card:hover .anim-hover-lift { transform: translateY(-4px); box-shadow: var(--shadow-overlay); }
+        .anim-demo-card:hover .anim-hover-scale { transform: scale(1.1); }
+        .anim-demo-card:hover .anim-hover-rotate { transform: rotate(90deg); }
+        .anim-demo-card:hover .anim-hover-fade { opacity: 0.5; }
+
+        @keyframes skeleton-shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, var(--stroke-weak) 0%, var(--fill) 50%, var(--stroke-weak) 100%);
+            background-size: 400px 100%;
+            animation: skeleton-shimmer 1.5s infinite var(--ease-linear);
+            border-radius: var(--radius-xs);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--stroke-weak);
+            border-top-color: var(--brand);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        /* ============================================
+           COMPONENT STYLES
+           ============================================ */
+
+        /* ── Button ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            line-height: 1;
+            border: 2px solid transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            min-height: 40px;
+            white-space: nowrap;
+            transition: all var(--duration-fast) ease;
+            text-decoration: none;
+        }
+
+        .btn [data-lucide] { width: 16px; height: 16px; flex-shrink: 0; }
+
+        .btn--sm { padding: 6px 14px; font-size: var(--text-xs); min-height: 32px; }
+        .btn--lg { padding: 14px 28px; font-size: var(--text-base); min-height: 48px; }
+
+        .btn--primary {
+            background: var(--brand);
+            color: white;
+            border-color: var(--brand);
+        }
+        .btn--primary:hover, .btn--primary.is-hovered { background: var(--brand-hover); border-color: var(--brand-hover); }
+        .btn--primary:active, .btn--primary.is-active { background: var(--brand-press); border-color: var(--brand-press); }
+        .btn--primary:focus-visible, .btn--primary.is-focused { outline: 2px solid var(--brand); outline-offset: 2px; }
+        .btn--primary:disabled, .btn--primary.is-disabled { background: var(--stroke-weak); border-color: var(--stroke-weak); color: var(--text-disabled); cursor: not-allowed; }
+        .btn--primary.is-loading { position: relative; color: transparent; pointer-events: none; }
+        .btn--primary.is-loading::after { content: ''; position: absolute; width: 16px; height: 16px; border: 2px solid hsla(0,0%,100%,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.6s linear infinite; }
+
+        .btn--secondary {
+            background: transparent;
+            color: var(--brand);
+            border-color: var(--brand);
+        }
+        .btn--secondary:hover, .btn--secondary.is-hovered { background: var(--brand-subtle); }
+        .btn--secondary:active, .btn--secondary.is-active { background: hsla(172, 65%, 38%, 0.12); }
+        .btn--secondary:focus-visible, .btn--secondary.is-focused { outline: 2px solid var(--brand); outline-offset: 2px; }
+        .btn--secondary:disabled, .btn--secondary.is-disabled { border-color: var(--stroke-weak); color: var(--text-disabled); cursor: not-allowed; }
+
+        .btn--ghost {
+            background: transparent;
+            color: var(--text-weak);
+            border-color: transparent;
+        }
+        .btn--ghost:hover, .btn--ghost.is-hovered { background: var(--fill); color: var(--text-strong); }
+        .btn--ghost:active, .btn--ghost.is-active { background: var(--stroke-weak); }
+        .btn--ghost:focus-visible, .btn--ghost.is-focused { outline: 2px solid var(--brand); outline-offset: 2px; }
+        .btn--ghost:disabled, .btn--ghost.is-disabled { color: var(--text-disabled); cursor: not-allowed; }
+
+        .btn--danger {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+        .btn--danger:hover, .btn--danger.is-hovered { background: hsla(4, 70%, 44%, 1); border-color: hsla(4, 70%, 44%, 1); }
+        .btn--danger:active, .btn--danger.is-active { background: hsla(4, 70%, 38%, 1); border-color: hsla(4, 70%, 38%, 1); }
+        .btn--danger:focus-visible, .btn--danger.is-focused { outline: 2px solid var(--error); outline-offset: 2px; }
+        .btn--danger:disabled, .btn--danger.is-disabled { background: var(--stroke-weak); border-color: var(--stroke-weak); color: var(--text-disabled); cursor: not-allowed; }
+
+        /* ── Input ── */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 360px;
+        }
+
+        .form-label {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--text-strong);
+        }
+
+        .form-input {
+            padding: 10px 14px;
+            font-family: inherit;
+            font-size: var(--text-sm);
+            line-height: 1.4;
+            color: var(--text-strong);
+            background: var(--background);
+            border: 2px solid var(--stroke-strong);
+            border-radius: var(--radius-sm);
+            transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+            min-height: 40px;
+        }
+
+        .form-input::placeholder { color: var(--text-disabled); }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px hsla(172, 65%, 38%, 0.15);
+        }
+
+        .form-input--error { border-color: var(--error); }
+        .form-input--error:focus { border-color: var(--error); box-shadow: 0 0 0 3px hsla(4, 70%, 50%, 0.15); }
+        .form-input--success { border-color: var(--success); }
+        .form-input--success:focus { border-color: var(--success); box-shadow: 0 0 0 3px hsla(152, 60%, 40%, 0.15); }
+        .form-input:disabled { background: var(--fill); color: var(--text-disabled); cursor: not-allowed; border-color: var(--stroke-weak); }
+
+        .form-input--sm { padding: 6px 10px; font-size: var(--text-xs); min-height: 32px; }
+        .form-input--lg { padding: 14px 18px; font-size: var(--text-base); min-height: 48px; }
+
+        .form-helper {
+            font-size: var(--text-xs);
+            color: var(--text-weak);
+        }
+
+        .form-helper--error { color: var(--error); }
+        .form-helper--success { color: var(--success); }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235E7571' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 40px;
+        }
+
+        /* ── Checkbox ── */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            cursor: pointer;
+            font-size: var(--text-sm);
+        }
+
+        .checkbox {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--stroke-strong);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all var(--duration-fast);
+            flex-shrink: 0;
+        }
+
+        .checkbox:checked {
+            background: var(--brand);
+            border-color: var(--brand);
+        }
+
+        .checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 1px;
+            width: 6px;
+            height: 10px;
+            border: 2px solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .checkbox:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        .checkbox:disabled { border-color: var(--stroke-weak); cursor: not-allowed; }
+        .checkbox:disabled:checked { background: var(--text-disabled); border-color: var(--text-disabled); }
+
+        .checkbox.indeterminate {
+            background: var(--brand);
+            border-color: var(--brand);
+        }
+
+        .checkbox.indeterminate::after {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 6px;
+            width: 8px;
+            height: 2px;
+            background: white;
+            border: none;
+            transform: none;
+        }
+
+        /* ── Radio ── */
+        .radio {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--stroke-strong);
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: all var(--duration-fast);
+            flex-shrink: 0;
+        }
+
+        .radio:checked {
+            border-color: var(--brand);
+        }
+
+        .radio:checked::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--brand);
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+        }
+
+        .radio:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+        .radio:disabled { border-color: var(--stroke-weak); cursor: not-allowed; }
+
+        /* ── Toggle ── */
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .toggle input { display: none; }
+
+        .toggle-track {
+            position: absolute;
+            inset: 0;
+            background: var(--stroke-weak);
+            border-radius: 12px;
+            transition: background var(--duration-fast);
+        }
+
+        .toggle-knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: var(--shadow-xs);
+            transition: transform var(--duration-fast) var(--ease-out);
+        }
+
+        .toggle input:checked ~ .toggle-track { background: var(--brand); }
+        .toggle input:checked ~ .toggle-knob { transform: translateX(20px); }
+        .toggle input:disabled ~ .toggle-track { background: var(--fill); }
+        .toggle input:disabled ~ .toggle-knob { background: var(--stroke-weak); }
+
+        /* ── Card ── */
+        .card {
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            transition: all var(--duration-base) var(--ease-out);
+        }
+
+        .card--elevated {
+            background: var(--background);
+            box-shadow: var(--shadow-raised);
+        }
+        .card--elevated:hover { box-shadow: var(--shadow-overlay); transform: translateY(-2px); }
+
+        .card--outlined {
+            background: var(--background);
+            border: 1px solid var(--stroke-weak);
+        }
+        .card--outlined:hover { border-color: var(--stroke-strong); }
+
+        .card--filled {
+            background: var(--fill);
+            border: 1px solid transparent;
+        }
+        .card--filled:hover { border-color: var(--stroke-weak); }
+
+        .card h4 { font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-xs); }
+        .card p { font-size: var(--text-sm); color: var(--text-weak); line-height: 1.6; }
+
+        /* ── Badge / Tag ── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .badge [data-lucide] { width: 12px; height: 12px; }
+
+        .badge--brand   { background: var(--brand-subtle);   color: var(--brand); }
+        .badge--accent  { background: var(--accent-subtle);  color: hsla(38, 70%, 38%, 1); }
+        .badge--neutral { background: var(--fill);           color: var(--text-weak); border: 1px solid var(--stroke-weak); }
+        .badge--success { background: var(--success-subtle); color: var(--success); }
+        .badge--error   { background: var(--error-subtle);   color: var(--error); }
+        .badge--warning { background: var(--warning-subtle); color: hsla(38, 75%, 38%, 1); }
+
+        .badge--sm { padding: 1px 8px; font-size: 0.625rem; }
+        .badge--lg { padding: 5px 14px; font-size: var(--text-sm); }
+
+        .badge .badge-dismiss {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity var(--duration-fast);
+        }
+        .badge .badge-dismiss:hover { opacity: 1; }
+
+        /* ── Alert ── */
+        .alert {
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+
+        .alert [data-lucide] { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
+
+        .alert--info    { background: var(--info-subtle);    border-color: hsla(200, 50%, 70%, 0.3); color: var(--text-strong); }
+        .alert--success { background: var(--success-subtle); border-color: hsla(152, 40%, 60%, 0.3); color: var(--text-strong); }
+        .alert--warning { background: var(--warning-subtle); border-color: hsla(38, 60%, 60%, 0.3);  color: var(--text-strong); }
+        .alert--error   { background: var(--error-subtle);   border-color: hsla(4, 50%, 70%, 0.3);   color: var(--text-strong); }
+
+        .alert--info [data-lucide]    { color: var(--info); }
+        .alert--success [data-lucide] { color: var(--success); }
+        .alert--warning [data-lucide] { color: var(--warning); }
+        .alert--error [data-lucide]   { color: var(--error); }
+
+        .alert-content { flex: 1; }
+        .alert-title { font-weight: 600; margin-bottom: 2px; }
+        .alert-dismiss { cursor: pointer; color: var(--text-disabled); transition: color var(--duration-fast); align-self: flex-start; background: none; border: none; padding: 0; }
+        .alert-dismiss:hover { color: var(--text-strong); }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: hsla(172, 20%, 8%, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--duration-base) var(--ease-out);
+        }
+
+        .modal-overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--background);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xl);
+            width: min(480px, 90vw);
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: translateY(20px) scale(0.97);
+            transition: transform var(--duration-base) var(--ease-out);
+        }
+
+        .modal-overlay.is-open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 1px solid var(--stroke-weak);
+        }
+
+        .modal-header h3 {
+            font-size: var(--text-lg);
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-disabled);
+            padding: 4px;
+            border-radius: var(--radius-xs);
+            transition: all var(--duration-fast);
+        }
+
+        .modal-close:hover { color: var(--text-strong); background: var(--fill); }
+
+        .modal-body {
+            padding: var(--space-lg);
+            font-size: var(--text-sm);
+            color: var(--text-weak);
+            line-height: 1.7;
+        }
+
+        .modal-footer {
+            padding: var(--space-sm) var(--space-lg);
+            border-top: 1px solid var(--stroke-weak);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-xs);
+        }
+
+        /* ── Tooltip ── */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            padding: 6px 12px;
+            background: var(--text-strong);
+            color: var(--background);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            border-radius: var(--radius-xs);
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity var(--duration-fast), transform var(--duration-fast);
+            z-index: 50;
+        }
+
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ── Avatar ── */
+        .avatar {
+            border-radius: 50%;
+            background: var(--brand-subtle);
+            color: var(--brand);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+            overflow: visible;
+        }
+
+        .avatar--sm { width: 28px; height: 28px; font-size: 0.625rem; }
+        .avatar--md { width: 36px; height: 36px; font-size: var(--text-xs); }
+        .avatar--lg { width: 48px; height: 48px; font-size: var(--text-sm); }
+        .avatar--xl { width: 64px; height: 64px; font-size: var(--text-lg); }
+
+        .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+        .avatar-status {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--background);
+        }
+
+        .avatar-status--online  { background: var(--success); }
+        .avatar-status--offline { background: var(--text-disabled); }
+        .avatar-status--busy    { background: var(--error); }
+
+        .avatar--lg .avatar-status { width: 12px; height: 12px; }
+        .avatar--xl .avatar-status { width: 14px; height: 14px; border-width: 3px; }
+
+        /* ── Tabs ── */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--stroke-weak);
+            gap: 0;
+            position: relative;
+        }
+
+        .tab-item {
+            padding: var(--space-xs) var(--space-sm);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-weak);
+            border: none;
+            background: none;
+            cursor: pointer;
+            margin-bottom: -1px;
+            transition: color var(--duration-base) var(--ease-out);
+        }
+
+        .tab-item:hover { color: var(--text-strong); }
+
+        .tab-item.active {
+            color: var(--brand);
+        }
+
+        .tabs-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--brand);
+            transition: transform var(--duration-base) var(--ease-out),
+                        width var(--duration-base) var(--ease-out);
+            pointer-events: none;
+        }
+
+        .tab-content {
+            display: none;
+            padding: var(--space-md) 0;
+            font-size: var(--text-sm);
+            color: var(--text-weak);
+        }
+
+        .tab-content.active { display: block; }
+
+        /* ── Breadcrumb ── */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: var(--text-sm);
+            list-style: none;
+        }
+
+        .breadcrumb a {
+            color: var(--text-weak);
+            text-decoration: none;
+            transition: color var(--duration-fast);
+        }
+
+        .breadcrumb a:hover { color: var(--brand); }
+
+        .breadcrumb .separator { color: var(--text-disabled); font-size: var(--text-xs); }
+
+        .breadcrumb .current {
+            color: var(--text-strong);
+            font-weight: 500;
+        }
+
+        /* ── Pagination ── */
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .page-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 8px;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-weak);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--duration-fast);
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .page-item:hover { background: var(--fill); color: var(--text-strong); border-color: var(--stroke-weak); }
+        .page-item.active { background: var(--brand); color: white; border-color: var(--brand); }
+        .page-item:disabled, .page-item.disabled { color: var(--text-disabled); cursor: not-allowed; }
+        .page-item:disabled:hover, .page-item.disabled:hover { background: transparent; border-color: transparent; }
+
+        .page-item [data-lucide] { width: 16px; height: 16px; }
+
+        /* ── Table ── */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--text-sm);
+        }
+
+        .table th {
+            text-align: left;
+            padding: var(--space-sm);
+            border-bottom: 2px solid var(--stroke-weak);
+            font-weight: 600;
+            color: var(--text-weak);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .table td {
+            padding: var(--space-sm);
+            border-bottom: 1px solid var(--stroke-weak);
+        }
+
+        .table--striped tbody tr:nth-child(even) { background: var(--fill); }
+        .table--hoverable tbody tr { transition: background var(--duration-fast); }
+        .table--hoverable tbody tr:hover { background: var(--brand-subtle); }
+
+        /* ── Dropdown ── */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 200px;
+            background: var(--background);
+            border: 1px solid var(--stroke-weak);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-overlay);
+            padding: var(--space-2xs) 0;
+            z-index: 50;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            transition: opacity var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+        }
+
+        .dropdown.is-open .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 8px var(--space-sm);
+            font-size: var(--text-sm);
+            color: var(--text-strong);
+            cursor: pointer;
+            transition: background var(--duration-fast);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .dropdown-item:hover { background: var(--fill); }
+        .dropdown-item [data-lucide] { width: 16px; height: 16px; color: var(--text-weak); }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--stroke-weak);
+            margin: var(--space-2xs) 0;
+        }
+
+        /* ── Empty State ── */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-2xl) var(--space-lg);
+        }
+
+        .empty-state [data-lucide] {
+            width: 64px;
+            height: 64px;
+            color: var(--brand-muted);
+            display: block;
+            margin: 0 auto var(--space-sm);
+        }
+
+        .empty-state h4 {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .empty-state p {
+            color: var(--text-weak);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        /* ── Icon Sizes (Lucide) ── */
+        .icon-16 { width: 16px; height: 16px; }
+        .icon-20 { width: 20px; height: 20px; }
+        .icon-24 { width: 24px; height: 24px; }
+        .icon-32 { width: 32px; height: 32px; }
+
+        [data-lucide] { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
+        .icon-16[data-lucide] { width: 16px; height: 16px; stroke-width: 2; }
+        .icon-20[data-lucide] { width: 20px; height: 20px; stroke-width: 2; }
+        .icon-32[data-lucide] { width: 32px; height: 32px; stroke-width: 1.5; }
+
+        /* ── Gradient Swatches ── */
+        .gradient-swatch {
+            height: 80px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: flex-end;
+            padding: var(--space-xs);
+        }
+
+        .gradient-swatch span {
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: white;
+            text-shadow: 0 1px 2px hsla(0,0%,0%,0.3);
+        }
+
+        /* ── Surface Demo ── */
+        .surface-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: var(--space-sm);
+        }
+
+        .surface-item {
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .surface-item .surface-label {
+            font-size: var(--text-xs);
+            font-weight: 600;
+        }
+
+        .surface-item .surface-token {
+            font-size: 0.625rem;
+            font-family: 'JetBrains Mono', monospace;
+            opacity: 0.7;
+        }
+
+        /* ── Focus ring demo ── */
+        .focus-demo-box {
+            display: inline-flex;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--stroke-weak);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: var(--space-md); }
+            .theme-toggle { top: var(--space-xs); right: var(--space-xs); }
+            .example-grid { grid-template-columns: repeat(2, 1fr); }
+            .grid-demo { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media print {
+            .sidebar, .theme-toggle { display: none; }
+            .main { margin-left: 0; }
+        }
+
+        /* ── Divider ── */
+        .divider {
+            height: 1px;
+            background: var(--stroke-weak);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ── Breakpoint table highlight ── */
+        .bp-current { background: var(--brand-subtle); }
+
+        /* ── Inline code ── */
+        .inline-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: var(--fill);
+            padding: 2px 6px;
+            border-radius: var(--radius-xs);
+            border: 1px solid var(--stroke-weak);
+        }
+
+        /* ── Do / Don't ── */
+        .do-dont {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .do-card, .dont-card {
+            border-radius: var(--radius-sm);
+            padding: var(--space-sm);
+            border: 1px solid;
+        }
+
+        .do-card { border-color: var(--success); background: var(--success-subtle); }
+        .dont-card { border-color: var(--error); background: var(--error-subtle); }
+
+        .do-card .label, .dont-card .label {
+            font-size: var(--text-xs);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: var(--space-xs);
+        }
+
+        .do-card .label { color: var(--success); }
+        .dont-card .label { color: var(--error); }
+
+        .do-card p, .dont-card p { font-size: var(--text-sm); color: var(--text-weak); }
+
+        /* ── Toast notification ── */
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--text-strong);
+            color: var(--background);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            box-shadow: var(--shadow-overlay);
+            max-width: 380px;
+        }
+
+        .toast [data-lucide] { width: 20px; height: 20px; flex-shrink: 0; }
+        .toast .toast-msg { flex: 1; }
+        .toast .toast-action {
+            font-weight: 600;
+            color: var(--dark-brand);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-mark"><span>E</span>MERGIVA</div>
+        <div class="logo-sub">Design System v1.0</div>
+    </div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li class="sidebar-group">Fondamenti</li>
+            <li><a class="sidebar-link" href="#principles">Principi</a></li>
+            <li><a class="sidebar-link" href="#grid">Griglia e Layout</a></li>
+            <li><a class="sidebar-link" href="#spacing">Spaziatura</a></li>
+            <li><a class="sidebar-link" href="#typography">Tipografia</a></li>
+            <li><a class="sidebar-link" href="#colors">Colori</a></li>
+            <li><a class="sidebar-link" href="#radius-shadows">Raggi e Ombre</a></li>
+            <li><a class="sidebar-link" href="#animation">Animazioni</a></li>
+
+            <li class="sidebar-group">Componenti</li>
+            <li><a class="sidebar-link" href="#buttons">Bottone</a></li>
+            <li><a class="sidebar-link" href="#inputs">Input e Select</a></li>
+            <li><a class="sidebar-link" href="#checkboxes">Checkbox e Radio</a></li>
+            <li><a class="sidebar-link" href="#toggles">Toggle</a></li>
+            <li><a class="sidebar-link" href="#cards">Card</a></li>
+            <li><a class="sidebar-link" href="#badges">Badge e Tag</a></li>
+            <li><a class="sidebar-link" href="#alerts">Alert e Toast</a></li>
+            <li><a class="sidebar-link" href="#modals">Modale</a></li>
+            <li><a class="sidebar-link" href="#tooltips">Tooltip</a></li>
+            <li><a class="sidebar-link" href="#avatars">Avatar</a></li>
+            <li><a class="sidebar-link" href="#tabs-comp">Tab</a></li>
+            <li><a class="sidebar-link" href="#breadcrumbs">Breadcrumb</a></li>
+            <li><a class="sidebar-link" href="#pagination-comp">Paginazione</a></li>
+            <li><a class="sidebar-link" href="#tables">Tabella</a></li>
+            <li><a class="sidebar-link" href="#dropdowns">Dropdown</a></li>
+
+            <li class="sidebar-group">Linee guida</li>
+            <li><a class="sidebar-link" href="#icons">Iconografia</a></li>
+            <li><a class="sidebar-link" href="#general">Regole generali</a></li>
+        </ul>
+    </nav>
+</aside>
+
+<!-- ═══════════════ THEME TOGGLE ═══════════════ -->
+<button class="theme-toggle" id="themeToggle" aria-label="Cambia tema chiaro/scuro">
+    <i data-lucide="sun" class="icon-sun icon-16"></i>
+    <i data-lucide="moon" class="icon-moon icon-16" style="display:none"></i>
+    <span>Chiaro</span>
+</button>
+
+<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+<main class="main">
+
+    <!-- ────── INTRO ────── -->
+    <section class="section" id="intro">
+        <div class="section-header">
+            <h2 style="font-size: var(--text-4xl);">Emergiva <span style="color: var(--brand);">Design System</span></h2>
+            <p style="margin-top: var(--space-sm);">
+                Il riferimento canonico per costruire i prodotti digitali di Emergiva. Ogni token, componente e pattern
+                è progettato per comunicare intelligenza organica, chiarezza e fiducia — il cuore della nostra identità di brand.
+            </p>
+        </div>
+        <div class="example-row" style="gap: var(--space-md);">
+            <div style="flex: 1; min-width: 200px;">
+                <div class="example-label" style="margin-bottom: var(--space-xs);">Colore Brand</div>
+                <div style="height: 48px; background: var(--brand); border-radius: var(--radius-sm);"></div>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <div class="example-label" style="margin-bottom: var(--space-xs);">Colore Accento</div>
+                <div style="height: 48px; background: var(--accent); border-radius: var(--radius-sm);"></div>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <div class="example-label" style="margin-bottom: var(--space-xs);">Font Primario</div>
+                <div style="font-family: 'Montserrat', sans-serif; font-size: var(--text-2xl); font-weight: 600; letter-spacing: 0.04em; line-height: 48px;">EMERGIVA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── 1. PRINCIPLES ────── -->
+    <section class="section" id="principles">
+        <div class="section-header">
+            <h2>Principi di Design</h2>
+            <p>Cinque regole che guidano ogni decisione visiva. In caso di dubbio, torna a consultarle.</p>
+        </div>
+        <div class="principle-grid">
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <i data-lucide="plus" class="icon-20"></i>
+                </div>
+                <h4>Chiarezza Prima della Decorazione</h4>
+                <p>Ogni elemento deve meritare il suo posto. Se non chiarisce il significato, eliminalo. Nessun gradiente, ombra o animazione usati puramente per estetica.</p>
+            </div>
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <i data-lucide="layout-grid" class="icon-20"></i>
+                </div>
+                <h4>Ritmo Coerente</h4>
+                <p>Usa la griglia di spaziatura a 8pt e la scala tipografica con rigore. Il ritmo crea armonia visiva e riduce il carico cognitivo per gli utenti.</p>
+            </div>
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <i data-lucide="check-circle" class="icon-20"></i>
+                </div>
+                <h4>Accessibile per Default</h4>
+                <p>WCAG AA minimo su tutti i testi. Mai affidarsi solo al colore. Stati di focus su ogni elemento interattivo. Progetta prima per tastiere e screen reader.</p>
+            </div>
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <i data-lucide="smile" class="icon-20"></i>
+                </div>
+                <h4>Precisione Organica</h4>
+                <p>Il brand Emergiva unisce precisione tecnologica e calore organico. Neutri con sfumatura teal, spazi generosi e curve morbide — né freddo, né giocoso.</p>
+            </div>
+            <div class="principle-card">
+                <div class="principle-icon">
+                    <i data-lucide="activity" class="icon-20"></i>
+                </div>
+                <h4>Rivelazione Progressiva</h4>
+                <p>Mostra solo ciò che serve a ogni passaggio. Usa gerarchia, spazi e interazione per rivelare la complessità progressivamente — mai tutto in una volta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── 2. GRID & LAYOUT ────── -->
+    <section class="section" id="grid">
+        <div class="section-header">
+            <h2>Griglia e Layout</h2>
+            <p>Una griglia a 12 colonne con gutter di 24px. Larghezza massima contenuto 1120px. Margini generosi creano respiro.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Griglia a Colonne</h3>
+            <div class="grid-demo" style="margin-bottom: var(--space-md);">
+                <div class="grid-col">1</div><div class="grid-col">2</div><div class="grid-col">3</div>
+                <div class="grid-col">4</div><div class="grid-col">5</div><div class="grid-col">6</div>
+                <div class="grid-col">7</div><div class="grid-col">8</div><div class="grid-col">9</div>
+                <div class="grid-col">10</div><div class="grid-col">11</div><div class="grid-col">12</div>
+            </div>
+            <div class="code-block">
+<button class="copy-btn" onclick="copyCode(this)">Copia</button>
+display: grid;
+grid-template-columns: repeat(12, 1fr);
+gap: var(--grid-gutter); /* 24px */
+max-width: 1120px;
+margin: 0 auto;
+padding: 0 var(--space-lg); /* 32px side margins */</div>
+        </div>
+
+        <div class="subsection">
+            <h3>Breakpoints</h3>
+            <table class="token-table">
+                <thead>
+                    <tr><th>Nome</th><th>Larghezza min</th><th>Colonne</th><th>Gutter</th><th>Margine</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>xs</code></td><td>0</td><td>4</td><td>16px</td><td>16px</td></tr>
+                    <tr><td><code>sm</code></td><td>640px</td><td>8</td><td>16px</td><td>24px</td></tr>
+                    <tr><td><code>md</code></td><td>768px</td><td>12</td><td>24px</td><td>32px</td></tr>
+                    <tr><td><code>lg</code></td><td>1024px</td><td>12</td><td>24px</td><td>48px</td></tr>
+                    <tr><td><code>xl</code></td><td>1280px</td><td>12</td><td>24px</td><td>auto</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Larghezza Contenuto</h3>
+            <table class="token-table">
+                <thead><tr><th>Contesto</th><th>Larghezza Max</th><th>Utilizzo</th></tr></thead>
+                <tbody>
+                    <tr><td><code>--content-max</code></td><td>960px</td><td>Documentazione, pagine impostazioni</td></tr>
+                    <tr><td>Contenitore pagina</td><td>1120px</td><td>Layout principale dell'app</td></tr>
+                    <tr><td>Larghezza lettura</td><td>65ch</td><td>Testo corpo, descrizioni</td></tr>
+                    <tr><td>Contenitore ampio</td><td>1280px</td><td>Dashboard, pagine con molti dati</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── 3. SPACING ────── -->
+    <section class="section" id="spacing">
+        <div class="section-header">
+            <h2>Spaziatura</h2>
+            <p>Un sistema a griglia di 8 punti. Ogni valore di spaziatura è un multiplo di 8px (con 4px per micro-aggiustamenti).</p>
+        </div>
+
+        <div class="spacing-demo" style="margin-bottom: var(--space-lg);">
+            <div class="spacing-item">
+                <span class="spacing-name">2xs</span>
+                <span class="spacing-px">4px</span>
+                <div class="spacing-bar" style="width: 4px;" data-size=""></div>
+            </div>
+            <div class="spacing-item">
+                <span class="spacing-name">xs</span>
+                <span class="spacing-px">8px</span>
+                <div class="spacing-bar" style="width: 48px;" data-size="8"></div>
+            </div>
+            <div class="spacing-item">
+                <span class="spacing-name">sm</span>
+                <span class="spacing-px">16px</span>
+                <div class="spacing-bar" style="width: 96px;" data-size="16"></div>
+            </div>
+            <div class="spacing-item">
+                <span class="spacing-name">md</span>
+                <span class="spacing-px">24px</span>
+                <div class="spacing-bar" style="width: 144px;" data-size="24"></div>
+            </div>
+            <div class="spacing-item">
+                <span class="spacing-name">lg</span>
+                <span class="spacing-px">32px</span>
+                <div class="spacing-bar" style="width: 192px;" data-size="32"></div>
+            </div>
+            <div class="spacing-item">
+                <span class="spacing-name">xl</span>
+                <span class="spacing-px">48px</span>
+                <div class="spacing-bar" style="width: 288px;" data-size="48"></div>
+            </div>
+            <div class="spacing-item">
+                <span class="spacing-name">2xl</span>
+                <span class="spacing-px">64px</span>
+                <div class="spacing-bar" style="width: 384px;" data-size="64"></div>
+            </div>
+            <div class="spacing-item">
+                <span class="spacing-name">3xl</span>
+                <span class="spacing-px">96px</span>
+                <div class="spacing-bar" style="width: 500px;" data-size="96"></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h4>Regole d'Uso</h4>
+            <table class="token-table">
+                <thead><tr><th>Token</th><th>Quando usare</th></tr></thead>
+                <tbody>
+                    <tr><td><code>--space-2xs</code> (4px)</td><td>Gap icona-etichetta, padding interno badge, micro aggiustamenti</td></tr>
+                    <tr><td><code>--space-xs</code> (8px)</td><td>Tra elementi correlati (etichetta-input), liste compatte, elementi inline</td></tr>
+                    <tr><td><code>--space-sm</code> (16px)</td><td>Gap predefinito tra elementi, padding interno card, gruppi form</td></tr>
+                    <tr><td><code>--space-md</code> (24px)</td><td>Spaziatura interna sezione, padding card, padding modale</td></tr>
+                    <tr><td><code>--space-lg</code> (32px)</td><td>Tra sezioni form, padding sidebar, padding card generoso</td></tr>
+                    <tr><td><code>--space-xl</code> (48px)</td><td>Tra sezioni principali della pagina, margini laterali</td></tr>
+                    <tr><td><code>--space-2xl</code> (64px)</td><td>Padding superiore/inferiore pagina, separazione sezioni ampie</td></tr>
+                    <tr><td><code>--space-3xl</code> (96px)</td><td>Spaziatura sezione hero, tra regioni principali della pagina</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── 4. TYPOGRAPHY ────── -->
+    <section class="section" id="typography">
+        <div class="section-header">
+            <h2>Tipografia</h2>
+            <p>Due famiglie di font. Montserrat per display e titoli — geometrico, moderno. Inter per corpo e UI — altezza x elevata, eccellente leggibilità a dimensioni ridotte.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Stack Tipografico</h3>
+            <table class="token-table">
+                <thead><tr><th>Ruolo</th><th>Famiglia</th><th>Pesi</th></tr></thead>
+                <tbody>
+                    <tr><td>Display / Titoli</td><td><code>'Montserrat', sans-serif</code></td><td>500, 600, 700</td></tr>
+                    <tr><td>Corpo / UI</td><td><code>'Inter', -apple-system, sans-serif</code></td><td>300, 400, 500, 600</td></tr>
+                    <tr><td>Codice / Token</td><td><code>'JetBrains Mono', monospace</code></td><td>400, 500</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Scala Tipografica (Terza Maggiore — 1.25)</h3>
+            <div style="margin-bottom: var(--space-md);">
+                <div class="type-scale-item">
+                    <span class="type-meta">text-4xl<br>48.8px / 700</span>
+                    <span class="type-sample" style="font-size: var(--text-4xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;">L'intelligenza</span>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-meta">text-3xl<br>39.1px / 700</span>
+                    <span class="type-sample" style="font-size: var(--text-3xl); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;">Orchestrazione</span>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-meta">text-2xl<br>31.3px / 600</span>
+                    <span class="type-sample" style="font-size: var(--text-2xl); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;">Agenti intelligenti</span>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-meta">text-xl<br>25px / 600</span>
+                    <span class="type-sample" style="font-size: var(--text-xl); font-weight: 600; line-height: 1.25;">Miglioramento continuo</span>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-meta">text-lg<br>20px / 600</span>
+                    <span class="type-sample" style="font-size: var(--text-lg); font-weight: 600; line-height: 1.3;">Sistemi adattivi che emergono</span>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-meta">text-base<br>16px / 400</span>
+                    <span style="font-family: 'Inter', sans-serif; font-size: var(--text-base); line-height: 1.6;">Il sistema osserva, apprende, suggerisce, esegue. La burocrazia scompare.</span>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-meta">text-sm<br>14px / 400</span>
+                    <span style="font-family: 'Inter', sans-serif; font-size: var(--text-sm); line-height: 1.5; color: var(--text-weak);">Componente secondario, descrizioni, metadata di sistema.</span>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-meta">text-xs<br>12px / 500</span>
+                    <span style="font-family: 'Inter', sans-serif; font-size: var(--text-xs); font-weight: 500; line-height: 1.4; color: var(--text-disabled); text-transform: uppercase; letter-spacing: 0.06em;">CAPTION · OVERLINE · LABEL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Regole</h3>
+            <table class="token-table">
+                <thead><tr><th>Proprietà</th><th>Titoli</th><th>Corpo</th><th>Didascalia/Etichetta</th></tr></thead>
+                <tbody>
+                    <tr><td>Altezza riga</td><td>1.1 – 1.25</td><td>1.5 – 1.6</td><td>1.3 – 1.4</td></tr>
+                    <tr><td>Spaziatura lettere</td><td>-0.02em – -0.01em</td><td>0</td><td>+0.04em – +0.1em</td></tr>
+                    <tr><td>Lunghezza max riga</td><td>20ch (hero) – 35ch</td><td>55ch – 75ch</td><td>—</td></tr>
+                    <tr><td>Range pesi</td><td>600 – 700</td><td>400 – 500</td><td>500 – 600</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── 5. COLORS ────── -->
+    <section class="section" id="colors">
+        <div class="section-header">
+            <h2>Colori</h2>
+            <p>Teal (H172) come colore brand primario — bilanciando razionalità tech e crescita organica. Amber caldo (H38) come accento decorativo — mai interattivo. Tutti i neutri portano una sfumatura teal per coesione.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Scala Teal Brand</h3>
+            <div class="swatch-grid-full">
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-50);"></div><div class="swatch-meta"><div class="swatch-label">50</div><div class="swatch-value">172, 40%, 97%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-100);"></div><div class="swatch-meta"><div class="swatch-label">100</div><div class="swatch-value">172, 42%, 93%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-200);"></div><div class="swatch-meta"><div class="swatch-label">200</div><div class="swatch-value">172, 45%, 85%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-300);"></div><div class="swatch-meta"><div class="swatch-label">300</div><div class="swatch-value">172, 50%, 72%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-400);"></div><div class="swatch-meta"><div class="swatch-label">400</div><div class="swatch-value">172, 55%, 55%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-500); color: white;"><span style="font-size:10px;font-weight:600;">BRAND</span></div><div class="swatch-meta"><div class="swatch-label">500</div><div class="swatch-value">172, 65%, 38%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-600); color: white;"></div><div class="swatch-meta"><div class="swatch-label">600</div><div class="swatch-value">172, 65%, 32%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-700); color: white;"></div><div class="swatch-meta"><div class="swatch-label">700</div><div class="swatch-value">172, 65%, 26%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-800); color: white;"></div><div class="swatch-meta"><div class="swatch-label">800</div><div class="swatch-value">172, 50%, 18%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-900); color: white;"></div><div class="swatch-meta"><div class="swatch-label">900</div><div class="swatch-value">172, 40%, 12%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--teal-950); color: white;"></div><div class="swatch-meta"><div class="swatch-label">950</div><div class="swatch-value">172, 30%, 8%</div></div></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Scala Amber Accento</h3>
+            <p>Solo decorativo. Mai usato per elementi interattivi per evitare conflitti con gli stati di avviso.</p>
+            <div class="swatch-grid-full" style="margin-top: var(--space-sm);">
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-50);"></div><div class="swatch-meta"><div class="swatch-label">50</div><div class="swatch-value">38, 50%, 97%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-100);"></div><div class="swatch-meta"><div class="swatch-label">100</div><div class="swatch-value">38, 60%, 92%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-200);"></div><div class="swatch-meta"><div class="swatch-label">200</div><div class="swatch-value">38, 70%, 82%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-300);"></div><div class="swatch-meta"><div class="swatch-label">300</div><div class="swatch-value">38, 75%, 70%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-400);"></div><div class="swatch-meta"><div class="swatch-label">400</div><div class="swatch-value">38, 78%, 62%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-500); color: white;"><span style="font-size:10px;font-weight:600;">ACCENT</span></div><div class="swatch-meta"><div class="swatch-label">500</div><div class="swatch-value">38, 80%, 55%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-600); color: white;"></div><div class="swatch-meta"><div class="swatch-label">600</div><div class="swatch-value">38, 80%, 46%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-700); color: white;"></div><div class="swatch-meta"><div class="swatch-label">700</div><div class="swatch-value">38, 75%, 36%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-800); color: white;"></div><div class="swatch-meta"><div class="swatch-label">800</div><div class="swatch-value">38, 65%, 26%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-900); color: white;"></div><div class="swatch-meta"><div class="swatch-label">900</div><div class="swatch-value">38, 55%, 18%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--amber-950); color: white;"></div><div class="swatch-meta"><div class="swatch-label">950</div><div class="swatch-value">38, 45%, 12%</div></div></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Neutri (sfumatura Teal)</h3>
+            <div class="swatch-grid-full">
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-50); border: 1px solid var(--stroke-weak);"></div><div class="swatch-meta"><div class="swatch-label">50</div><div class="swatch-value">172, 8%, 98%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-100);"></div><div class="swatch-meta"><div class="swatch-label">100</div><div class="swatch-value">172, 8%, 96%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-200);"></div><div class="swatch-meta"><div class="swatch-label">200</div><div class="swatch-value">172, 6%, 90%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-300);"></div><div class="swatch-meta"><div class="swatch-label">300</div><div class="swatch-value">172, 6%, 82%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-400);"></div><div class="swatch-meta"><div class="swatch-label">400</div><div class="swatch-value">172, 5%, 68%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-500); color: white;"></div><div class="swatch-meta"><div class="swatch-label">500</div><div class="swatch-value">172, 6%, 55%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-600); color: white;"></div><div class="swatch-meta"><div class="swatch-label">600</div><div class="swatch-value">172, 8%, 42%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-700); color: white;"></div><div class="swatch-meta"><div class="swatch-label">700</div><div class="swatch-value">172, 10%, 32%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-800); color: white;"></div><div class="swatch-meta"><div class="swatch-label">800</div><div class="swatch-value">172, 14%, 22%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-900); color: white;"></div><div class="swatch-meta"><div class="swatch-label">900</div><div class="swatch-value">172, 20%, 14%</div></div></div>
+                <div class="swatch-item"><div class="swatch-color-block" style="background: var(--neutral-950); color: white;"></div><div class="swatch-meta"><div class="swatch-label">950</div><div class="swatch-value">172, 25%, 8%</div></div></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Colori di Sistema</h3>
+            <div class="example-row" style="gap: var(--space-md); margin-bottom: var(--space-md);">
+                <div style="flex: 1; min-width: 120px;">
+                    <div style="height: 48px; background: var(--error); border-radius: var(--radius-sm); margin-bottom: 4px;"></div>
+                    <div style="font-size: var(--text-xs); font-weight: 600;">Error</div>
+                    <div style="font-size: 0.625rem; color: var(--text-disabled); font-family: 'JetBrains Mono', monospace;">4, 70%, 50%</div>
+                </div>
+                <div style="flex: 1; min-width: 120px;">
+                    <div style="height: 48px; background: var(--warning); border-radius: var(--radius-sm); margin-bottom: 4px;"></div>
+                    <div style="font-size: var(--text-xs); font-weight: 600;">Warning</div>
+                    <div style="font-size: 0.625rem; color: var(--text-disabled); font-family: 'JetBrains Mono', monospace;">38, 85%, 52%</div>
+                </div>
+                <div style="flex: 1; min-width: 120px;">
+                    <div style="height: 48px; background: var(--success); border-radius: var(--radius-sm); margin-bottom: 4px;"></div>
+                    <div style="font-size: var(--text-xs); font-weight: 600;">Success</div>
+                    <div style="font-size: 0.625rem; color: var(--text-disabled); font-family: 'JetBrains Mono', monospace;">152, 60%, 40%</div>
+                </div>
+                <div style="flex: 1; min-width: 120px;">
+                    <div style="height: 48px; background: var(--info); border-radius: var(--radius-sm); margin-bottom: 4px;"></div>
+                    <div style="font-size: var(--text-xs); font-weight: 600;">Info</div>
+                    <div style="font-size: 0.625rem; color: var(--text-disabled); font-family: 'JetBrains Mono', monospace;">200, 70%, 50%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Superfici</h3>
+            <div class="surface-demo">
+                <div class="surface-item" style="background: var(--background); border: 1px solid var(--stroke-weak);">
+                    <span class="surface-label" style="color: var(--text-strong);">Background</span>
+                    <span class="surface-token" style="color: var(--text-disabled);">--background</span>
+                </div>
+                <div class="surface-item" style="background: var(--fill); border: 1px solid var(--stroke-weak);">
+                    <span class="surface-label" style="color: var(--text-strong);">Fill</span>
+                    <span class="surface-token" style="color: var(--text-disabled);">--fill</span>
+                </div>
+                <div class="surface-item" style="background: var(--brand-subtle); border: 1px solid var(--brand-muted);">
+                    <span class="surface-label" style="color: var(--brand);">Brand Subtle</span>
+                    <span class="surface-token" style="color: var(--brand-muted);">--brand-subtle</span>
+                </div>
+                <div class="surface-item" style="background: var(--dark-bg-base);">
+                    <span class="surface-label" style="color: var(--dark-text-strong);">Dark Base</span>
+                    <span class="surface-token" style="color: var(--dark-text-weak);">--dark-bg-base</span>
+                </div>
+                <div class="surface-item" style="background: var(--dark-bg-raised);">
+                    <span class="surface-label" style="color: var(--dark-text-strong);">Dark Raised</span>
+                    <span class="surface-token" style="color: var(--dark-text-weak);">--dark-bg-raised</span>
+                </div>
+                <div class="surface-item" style="background: var(--dark-bg-overlay);">
+                    <span class="surface-label" style="color: var(--dark-text-strong);">Dark Overlay</span>
+                    <span class="surface-token" style="color: var(--dark-text-weak);">--dark-bg-overlay</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Gradienti</h3>
+            <div class="example-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                <div class="gradient-swatch" style="background: linear-gradient(135deg, var(--teal-600), var(--teal-400));"><span>Gradiente Brand</span></div>
+                <div class="gradient-swatch" style="background: linear-gradient(135deg, var(--teal-800), var(--teal-500));"><span>Teal Profondo</span></div>
+                <div class="gradient-swatch" style="background: linear-gradient(135deg, var(--teal-500), var(--amber-400));"><span>Brand + Accento</span></div>
+                <div class="gradient-swatch" style="background: linear-gradient(180deg, var(--dark-bg-base), var(--dark-bg-overlay));"><span>Elevazione Scura</span></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Contrasto e Accessibilità</h3>
+            <table class="token-table">
+                <thead><tr><th>Token</th><th>Su Bianco</th><th>WCAG</th><th>Utilizzo</th></tr></thead>
+                <tbody>
+                    <tr><td><code>--text-strong</code></td><td>~12:1</td><td>AAA</td><td>Titoli, testo corpo, etichette</td></tr>
+                    <tr><td><code>--text-weak</code></td><td>~5:1</td><td>AA</td><td>Testo secondario, descrizioni</td></tr>
+                    <tr><td><code>--brand</code></td><td>~4.5:1</td><td>AA</td><td>Link, elementi interattivi</td></tr>
+                    <tr><td><code>--stroke-strong</code></td><td>~3:1</td><td>AA (non-testo)</td><td>Bordi input, icone</td></tr>
+                    <tr><td><code>--text-disabled</code></td><td>~2.5:1</td><td>Decorativo</td><td>Solo testo disabilitato</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── 6. RADIUS & SHADOWS ────── -->
+    <section class="section" id="radius-shadows">
+        <div class="section-header">
+            <h2>Raggi, Ombre e Bordi</h2>
+            <p>Gli angoli arrotondati creano una sensazione organica. Le ombre comunicano elevazione. I bordi separano senza sopraffare.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Raggio dei Bordi</h3>
+            <div class="radius-demo">
+                <div class="radius-item" style="border-radius: var(--radius-xs);"><span class="radius-val">4px</span><span class="radius-name">xs</span></div>
+                <div class="radius-item" style="border-radius: var(--radius-sm);"><span class="radius-val">8px</span><span class="radius-name">sm</span></div>
+                <div class="radius-item" style="border-radius: var(--radius-md);"><span class="radius-val">16px</span><span class="radius-name">md</span></div>
+                <div class="radius-item" style="border-radius: var(--radius-lg);"><span class="radius-val">32px</span><span class="radius-name">lg</span></div>
+                <div class="radius-item" style="border-radius: var(--radius-full);"><span class="radius-val">full</span><span class="radius-name">pill</span></div>
+            </div>
+            <table class="token-table" style="margin-top: var(--space-md);">
+                <thead><tr><th>Token</th><th>Valore</th><th>Usare su</th></tr></thead>
+                <tbody>
+                    <tr><td><code>--radius-xs</code></td><td>4px</td><td>Badge, frammenti di codice, tag piccoli</td></tr>
+                    <tr><td><code>--radius-sm</code></td><td>8px</td><td>Bottoni, input, alert, dropdown</td></tr>
+                    <tr><td><code>--radius-md</code></td><td>16px</td><td>Card, modali, pannelli</td></tr>
+                    <tr><td><code>--radius-lg</code></td><td>32px</td><td>Contenitori grandi, sezioni hero</td></tr>
+                    <tr><td><code>--radius-full</code></td><td>9999px</td><td>Avatar, pill, toggle</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Ombre</h3>
+            <div class="shadow-demo">
+                <div class="shadow-card" style="box-shadow: var(--shadow-xs);"><div style="height:32px;"></div><div class="shadow-name">XS</div></div>
+                <div class="shadow-card" style="box-shadow: var(--shadow-raised);"><div style="height:32px;"></div><div class="shadow-name">Raised</div></div>
+                <div class="shadow-card" style="box-shadow: var(--shadow-md);"><div style="height:32px;"></div><div class="shadow-name">MD</div></div>
+                <div class="shadow-card" style="box-shadow: var(--shadow-overlay);"><div style="height:32px;"></div><div class="shadow-name">Overlay</div></div>
+                <div class="shadow-card" style="box-shadow: var(--shadow-xl);"><div style="height:32px;"></div><div class="shadow-name">XL</div></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Bordi</h3>
+            <table class="token-table">
+                <thead><tr><th>Stile</th><th>CSS</th><th>Utilizzo</th></tr></thead>
+                <tbody>
+                    <tr><td>Predefinito</td><td><code>1px solid var(--stroke-weak)</code></td><td>Bordi card, divisori, separatori</td></tr>
+                    <tr><td>Forte</td><td><code>2px solid var(--stroke-strong)</code></td><td>Bordi input (contrasto 3:1)</td></tr>
+                    <tr><td>Brand</td><td><code>2px solid var(--brand)</code></td><td>Input con focus, tab attive</td></tr>
+                    <tr><td>Nessuno</td><td><code>border: none</code></td><td>Card elevate (usare le ombre)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── 7. ANIMATION ────── -->
+    <section class="section" id="animation">
+        <div class="section-header">
+            <h2>Animazioni e Transizioni</h2>
+            <p>Il movimento deve sembrare naturale e intenzionale. Usa le animazioni per guidare l'attenzione e fornire feedback — mai per decorazione.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Curve di Easing</h3>
+            <p>Passa il mouse su ogni card per vedere l'easing in azione.</p>
+            <div class="easing-demo" style="margin-top: var(--space-sm);">
+                <div class="easing-item">
+                    <div class="easing-track"><div class="easing-ball" style="transition: left 600ms cubic-bezier(0.16, 1, 0.3, 1);"></div></div>
+                    <div class="easing-name">ease-out</div>
+                    <div class="easing-value">cubic-bezier(0.16, 1, 0.3, 1)</div>
+                </div>
+                <div class="easing-item">
+                    <div class="easing-track"><div class="easing-ball" style="transition: left 600ms cubic-bezier(0.65, 0, 0.35, 1);"></div></div>
+                    <div class="easing-name">ease-in-out</div>
+                    <div class="easing-value">cubic-bezier(0.65, 0, 0.35, 1)</div>
+                </div>
+                <div class="easing-item">
+                    <div class="easing-track"><div class="easing-ball" style="transition: left 600ms cubic-bezier(0.34, 1.56, 0.64, 1);"></div></div>
+                    <div class="easing-name">spring</div>
+                    <div class="easing-value">cubic-bezier(0.34, 1.56, 0.64, 1)</div>
+                </div>
+                <div class="easing-item">
+                    <div class="easing-track"><div class="easing-ball" style="transition: left 600ms linear;"></div></div>
+                    <div class="easing-name">linear</div>
+                    <div class="easing-value">linear</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Scala delle Durate</h3>
+            <table class="token-table">
+                <thead><tr><th>Token</th><th>Valore</th><th>Utilizzo</th></tr></thead>
+                <tbody>
+                    <tr><td><code>--duration-instant</code></td><td>100ms</td><td>Cambi di colore, variazioni di opacità</td></tr>
+                    <tr><td><code>--duration-fast</code></td><td>150ms</td><td>Stati hover, anelli di focus, comparsa tooltip</td></tr>
+                    <tr><td><code>--duration-base</code></td><td>250ms</td><td>Transizioni componenti, apertura dropdown, hover card</td></tr>
+                    <tr><td><code>--duration-slow</code></td><td>400ms</td><td>Apertura/chiusura modale, rivelazione sezione, toggle dark mode</td></tr>
+                    <tr><td><code>--duration-slower</code></td><td>600ms</td><td>Rivelazioni sfalsate, transizioni pagina complesse</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Quando Animare</h3>
+            <div class="do-dont">
+                <div class="do-card">
+                    <div class="label">Da animare</div>
+                    <p>Feedback hover/focus, entrata/uscita modale, apertura/chiusura dropdown, stati di caricamento, rivelazioni al scroll su pagine marketing, cambi di stato toggle</p>
+                </div>
+                <div class="dont-card">
+                    <div class="label">Da non animare</div>
+                    <p>Movimento puramente decorativo, animazioni che bloccano l'interazione, qualsiasi cosa oltre 600ms, animazioni rapide ripetute, movimento che non può essere disabilitato (rispetta prefers-reduced-motion)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Demo Interattive</h3>
+            <p>Passa il mouse su ogni box per vedere l'animazione.</p>
+            <div class="anim-demo-grid" style="margin-top: var(--space-sm);">
+                <div class="anim-demo-card">
+                    <div class="anim-target anim-hover-lift"></div>
+                    <span class="example-label">Sollevamento Hover</span>
+                </div>
+                <div class="anim-demo-card">
+                    <div class="anim-target anim-hover-scale"></div>
+                    <span class="example-label">Scala Hover</span>
+                </div>
+                <div class="anim-demo-card">
+                    <div class="anim-target anim-hover-rotate"></div>
+                    <span class="example-label">Rotazione Hover</span>
+                </div>
+                <div class="anim-demo-card">
+                    <div class="anim-target anim-hover-fade"></div>
+                    <span class="example-label">Dissolvenza Hover</span>
+                </div>
+                <div class="anim-demo-card">
+                    <div class="spinner"></div>
+                    <span class="example-label">Spinner</span>
+                </div>
+                <div class="anim-demo-card">
+                    <div style="width: 100%;">
+                        <div class="skeleton" style="height: 12px; width: 80%; margin-bottom: 8px;"></div>
+                        <div class="skeleton" style="height: 12px; width: 60%; margin-bottom: 8px;"></div>
+                        <div class="skeleton" style="height: 12px; width: 70%;"></div>
+                    </div>
+                    <span class="example-label">Skeleton</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════════════
+         COMPONENTS
+         ════════════════════════════════════════════ -->
+
+    <!-- ────── BUTTON ────── -->
+    <section class="section" id="buttons">
+        <div class="section-header">
+            <h2>Bottone</h2>
+            <p>Tre pesi visivi (primary, secondary, ghost) più una variante danger. Tre dimensioni. Target touch minimo 40px (48px per lg).</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Varianti</h3>
+            <div class="example-row">
+                <button class="btn btn--primary">Primario</button>
+                <button class="btn btn--secondary">Secondario</button>
+                <button class="btn btn--ghost">Ghost</button>
+                <button class="btn btn--danger">Pericolo</button>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Con Icone</h3>
+            <div class="example-row">
+                <button class="btn btn--primary">
+                    <i data-lucide="plus" class="icon-16"></i>
+                    Aggiungi
+                </button>
+                <button class="btn btn--secondary">
+                    <i data-lucide="download" class="icon-16"></i>
+                    Scarica
+                </button>
+                <button class="btn btn--ghost">
+                    <i data-lucide="trash-2" class="icon-16"></i>
+                    Elimina
+                </button>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Dimensioni</h3>
+            <div class="example-row" style="align-items: center;">
+                <button class="btn btn--primary btn--sm">Piccolo</button>
+                <button class="btn btn--primary">Medio (predefinito)</button>
+                <button class="btn btn--primary btn--lg">Grande</button>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Stati</h3>
+            <div class="example-row" style="gap: var(--space-xs);">
+                <div class="example-col"><button class="btn btn--primary">Predefinito</button><span class="example-label">Predefinito</span></div>
+                <div class="example-col"><button class="btn btn--primary is-hovered">Hover</button><span class="example-label">Hover</span></div>
+                <div class="example-col"><button class="btn btn--primary is-active">Premuto</button><span class="example-label">Premuto</span></div>
+                <div class="example-col"><button class="btn btn--primary is-focused">Focus</button><span class="example-label">Focus</span></div>
+                <div class="example-col"><button class="btn btn--primary is-disabled" disabled>Disabilitato</button><span class="example-label">Disabilitato</span></div>
+                <div class="example-col"><button class="btn btn--primary is-loading">Caricamento</button><span class="example-label">Caricamento</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── INPUT ────── -->
+    <section class="section" id="inputs">
+        <div class="section-header">
+            <h2>Input e Select</h2>
+            <p>Etichette sempre in alto. Bordo 2px con rapporto di contrasto 3:1. L'anello di focus usa il colore brand.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Campo di Testo</h3>
+            <div class="example-row" style="gap: var(--space-lg); flex-wrap: wrap;">
+                <div class="form-group">
+                    <label class="form-label">Email aziendale</label>
+                    <input class="form-input" type="email" placeholder="nome@azienda.it">
+                    <span class="form-helper">Inserisci l'email del tuo account.</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email (errore)</label>
+                    <input class="form-input form-input--error" type="email" value="nome@">
+                    <span class="form-helper form-helper--error">Formato email non valido.</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email (successo)</label>
+                    <input class="form-input form-input--success" type="email" value="nome@azienda.it">
+                    <span class="form-helper form-helper--success">Email verificata.</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email (disabilitato)</label>
+                    <input class="form-input" type="email" value="locked@azienda.it" disabled>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Dimensioni</h3>
+            <div class="example-row" style="gap: var(--space-lg); align-items: flex-end; flex-wrap: wrap;">
+                <div class="form-group"><label class="form-label">Piccolo</label><input class="form-input form-input--sm" placeholder="Input piccolo"></div>
+                <div class="form-group"><label class="form-label">Medio</label><input class="form-input" placeholder="Input medio"></div>
+                <div class="form-group"><label class="form-label">Grande</label><input class="form-input form-input--lg" placeholder="Input grande"></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Select</h3>
+            <div class="form-group">
+                <label class="form-label">Ruolo</label>
+                <select class="form-input form-select">
+                    <option value="" disabled selected>Seleziona un ruolo...</option>
+                    <option>AI Architect</option>
+                    <option>Business Intelligence Designer</option>
+                    <option>Cognitive Loop Engineer</option>
+                    <option>Domain Embedding Specialist</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Area di Testo</h3>
+            <div class="form-group" style="max-width: 480px;">
+                <label class="form-label">Descrizione</label>
+                <textarea class="form-input" rows="3" placeholder="Descrivi il progetto..."></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── CHECKBOX & RADIO ────── -->
+    <section class="section" id="checkboxes">
+        <div class="section-header">
+            <h2>Checkbox & Radio</h2>
+            <p>Stilizzati con il colore brand. Supporto per lo stato indeterminate sulle checkbox.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Checkbox</h3>
+            <div class="example-col" style="gap: var(--space-sm);">
+                <label class="checkbox-group"><input type="checkbox" class="checkbox"> Opzione non selezionata</label>
+                <label class="checkbox-group"><input type="checkbox" class="checkbox" checked> Opzione selezionata</label>
+                <label class="checkbox-group"><input type="checkbox" class="checkbox indeterminate"> Indeterminate</label>
+                <label class="checkbox-group"><input type="checkbox" class="checkbox" disabled> Disabilitata</label>
+                <label class="checkbox-group"><input type="checkbox" class="checkbox" checked disabled> Selezionata e disabilitata</label>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Radio</h3>
+            <div class="example-col" style="gap: var(--space-sm);">
+                <label class="checkbox-group"><input type="radio" name="plan" class="radio" checked> Piano Base</label>
+                <label class="checkbox-group"><input type="radio" name="plan" class="radio"> Piano Premium</label>
+                <label class="checkbox-group"><input type="radio" name="plan" class="radio"> Piano Enterprise</label>
+                <label class="checkbox-group"><input type="radio" name="disabled-radio" class="radio" disabled> Disabilitato</label>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── TOGGLE ────── -->
+    <section class="section" id="toggles">
+        <div class="section-header">
+            <h2>Toggle</h2>
+            <p>Interruttore binario on/off. Largo 44px, alto 24px. Usa easing a molla per il movimento della manopola.</p>
+        </div>
+        <div class="example-row" style="gap: var(--space-lg); align-items: center;">
+            <div class="example-col" style="align-items: center;">
+                <label class="toggle"><input type="checkbox"><div class="toggle-track"></div><div class="toggle-knob"></div></label>
+                <span class="example-label">Spento</span>
+            </div>
+            <div class="example-col" style="align-items: center;">
+                <label class="toggle"><input type="checkbox" checked><div class="toggle-track"></div><div class="toggle-knob"></div></label>
+                <span class="example-label">Acceso</span>
+            </div>
+            <div class="example-col" style="align-items: center;">
+                <label class="toggle"><input type="checkbox" disabled><div class="toggle-track"></div><div class="toggle-knob"></div></label>
+                <span class="example-label">Disabilitato</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── CARD ────── -->
+    <section class="section" id="cards">
+        <div class="section-header">
+            <h2>Card</h2>
+            <p>Tre stili: elevata (ombra), contornata (bordo), riempita (sfondo). Raggio 16px. Effetto hover su tutte le varianti.</p>
+        </div>
+        <div class="example-row" style="gap: var(--space-md);">
+            <div class="card card--elevated" style="flex: 1; min-width: 200px;">
+                <h4>Card Elevata</h4>
+                <p>Usa l'ombra per la profondità. Nessun bordo necessario. Ideale per contenuti primari.</p>
+            </div>
+            <div class="card card--outlined" style="flex: 1; min-width: 200px;">
+                <h4>Card Contornata</h4>
+                <p>Bordo sottile, nessuna ombra. Aspetto pulito. Adatta per contenuti secondari.</p>
+            </div>
+            <div class="card card--filled" style="flex: 1; min-width: 200px;">
+                <h4>Card Riempita</h4>
+                <p>Usa sfondo fill. Per contenuti raggruppati su sfondi bianchi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── BADGE ────── -->
+    <section class="section" id="badges">
+        <div class="section-header">
+            <h2>Badge & Tag</h2>
+            <p>Piccole etichette per categorizzazione e stato. Sei varianti di colore. Pulsante di chiusura opzionale.</p>
+        </div>
+        <div class="example-row" style="gap: var(--space-xs); flex-wrap: wrap;">
+            <span class="badge badge--brand">AI-native</span>
+            <span class="badge badge--accent">Partnership</span>
+            <span class="badge badge--neutral">Bozza</span>
+            <span class="badge badge--success">Attivo</span>
+            <span class="badge badge--error">Errore</span>
+            <span class="badge badge--warning">In attesa</span>
+        </div>
+        <div class="example-row" style="gap: var(--space-xs); margin-top: var(--space-sm);">
+            <span class="badge badge--brand badge--sm">Piccolo</span>
+            <span class="badge badge--brand">Medio</span>
+            <span class="badge badge--brand badge--lg">Grande</span>
+        </div>
+        <div class="example-row" style="gap: var(--space-xs); margin-top: var(--space-sm);">
+            <span class="badge badge--brand">
+                Rimuovibile
+                <i data-lucide="x" class="badge-dismiss" style="width:12px;height:12px;stroke-width:2.5;"></i>
+            </span>
+        </div>
+    </section>
+
+    <!-- ────── ALERT ────── -->
+    <section class="section" id="alerts">
+        <div class="section-header">
+            <h2>Alert & Toast</h2>
+            <p>Quattro livelli di severità, sempre con icona. Mai affidarsi solo al colore — la forma dell'icona comunica il tipo.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Alerts</h3>
+            <div class="example-col" style="gap: var(--space-sm); width: 100%; max-width: 560px;">
+                <div class="alert alert--info">
+                    <i data-lucide="info" class="icon-20"></i>
+                    <div class="alert-content"><div class="alert-title">Informazione</div>Il sistema è in fase di aggiornamento programmato.</div>
+                </div>
+                <div class="alert alert--success">
+                    <i data-lucide="check-circle" class="icon-20"></i>
+                    <div class="alert-content"><div class="alert-title">Operazione completata</div>L'agente è stato configurato e avviato con successo.</div>
+                </div>
+                <div class="alert alert--warning">
+                    <i data-lucide="alert-triangle" class="icon-20"></i>
+                    <div class="alert-content"><div class="alert-title">Attenzione</div>Le credenziali API scadranno tra 7 giorni.</div>
+                </div>
+                <div class="alert alert--error">
+                    <i data-lucide="x-circle" class="icon-20"></i>
+                    <div class="alert-content"><div class="alert-title">Errore</div>Impossibile connettersi al servizio. Riprova tra qualche minuto.</div>
+                    <button class="alert-dismiss">
+                        <i data-lucide="x" class="icon-16"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Toast</h3>
+            <div class="example-col" style="gap: var(--space-sm);">
+                <div class="toast">
+                    <i data-lucide="check-circle" class="icon-20" style="color: var(--dark-brand);"></i>
+                    <span class="toast-msg">Configurazione salvata.</span>
+                    <span class="toast-action">Annulla</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── MODAL ────── -->
+    <section class="section" id="modals">
+        <div class="section-header">
+            <h2>Modale / Dialog</h2>
+            <p>Overlay centrato con sfocatura dello sfondo. Chiusura con tasto Escape e click sullo sfondo. Larghezza max 480px.</p>
+        </div>
+        <button class="btn btn--primary" id="openModal">Apri modale demo</button>
+    </section>
+
+    <!-- Modal (hidden by default) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Conferma operazione</h3>
+                <button class="modal-close" id="closeModal">
+                    <i data-lucide="x" class="icon-20"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Sei sicuro di voler procedere? Questa azione avvierà il processo di orchestrazione degli agenti per il cliente selezionato.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--ghost" id="cancelModal">Annulla</button>
+                <button class="btn btn--primary" id="confirmModal">Conferma</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ────── TOOLTIP ────── -->
+    <section class="section" id="tooltips">
+        <div class="section-header">
+            <h2>Tooltip</h2>
+            <p>Tooltip solo CSS usando l'attributo <span class="inline-code">data-tooltip</span>. Sempre posizionati sopra l'elemento.</p>
+        </div>
+        <div class="example-row" style="gap: var(--space-xl); padding-top: var(--space-lg);">
+            <button class="btn btn--secondary" data-tooltip="Crea un nuovo agente">Passaci sopra</button>
+            <span data-tooltip="Ultimo aggiornamento: oggi" style="cursor: help; border-bottom: 1px dashed var(--stroke-strong); font-size: var(--text-sm);">Stato: attivo</span>
+        </div>
+    </section>
+
+    <!-- ────── AVATAR ────── -->
+    <section class="section" id="avatars">
+        <div class="section-header">
+            <h2>Avatar</h2>
+            <p>Circolari, quattro dimensioni. Iniziali come fallback. Indicatore di stato opzionale.</p>
+        </div>
+        <div class="example-row" style="gap: var(--space-md); align-items: center;">
+            <div class="example-col" style="align-items: center;"><div class="avatar avatar--sm">FG</div><span class="example-label">SM (28)</span></div>
+            <div class="example-col" style="align-items: center;"><div class="avatar avatar--md">FG</div><span class="example-label">MD (36)</span></div>
+            <div class="example-col" style="align-items: center;">
+                <div class="avatar avatar--lg">FG<span class="avatar-status avatar-status--online"></span></div>
+                <span class="example-label">LG (48)</span>
+            </div>
+            <div class="example-col" style="align-items: center;">
+                <div class="avatar avatar--xl">FG<span class="avatar-status avatar-status--busy"></span></div>
+                <span class="example-label">XL (64)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── TABS ────── -->
+    <section class="section" id="tabs-comp">
+        <div class="section-header">
+            <h2>Tab</h2>
+            <p>Tab con stile sottolineato e indicatore colore brand. I pannelli di contenuto si alternano via JavaScript.</p>
+        </div>
+        <div style="max-width: 560px;">
+            <div class="tabs" id="demoTabs">
+                <button class="tab-item active" data-tab="tab1">Panoramica</button>
+                <button class="tab-item" data-tab="tab2">Configurazione</button>
+                <button class="tab-item" data-tab="tab3">Metriche</button>
+            </div>
+            <div class="tab-content active" id="tab1">
+                <p>Panoramica del sistema. Qui trovi le informazioni principali sull'agente selezionato e il suo stato operativo attuale.</p>
+            </div>
+            <div class="tab-content" id="tab2">
+                <p>Impostazioni di configurazione. Puoi modificare i parametri dell'agente, le soglie di autonomia e i protocolli di comunicazione.</p>
+            </div>
+            <div class="tab-content" id="tab3">
+                <p>Metriche e prestazioni. Ore liberate, errori eliminati, decisioni accelerate — i KPI che contano.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ────── BREADCRUMB ────── -->
+    <section class="section" id="breadcrumbs">
+        <div class="section-header">
+            <h2>Breadcrumb</h2>
+            <p>Navigazione gerarchica con separatori a chevron. L'ultimo elemento è la pagina corrente (senza link).</p>
+        </div>
+        <nav>
+            <ul class="breadcrumb">
+                <li><a href="#">Dashboard</a></li>
+                <li><span class="separator">/</span></li>
+                <li><a href="#">Agenti</a></li>
+                <li><span class="separator">/</span></li>
+                <li><a href="#">Operations Hub</a></li>
+                <li><span class="separator">/</span></li>
+                <li><span class="current">Configurazione</span></li>
+            </ul>
+        </nav>
+    </section>
+
+    <!-- ────── PAGINATION ────── -->
+    <section class="section" id="pagination-comp">
+        <div class="section-header">
+            <h2>Paginazione</h2>
+            <p>Pagine numerate con frecce precedente/successivo. La pagina attiva usa il riempimento brand.</p>
+        </div>
+        <div class="pagination">
+            <button class="page-item disabled" disabled>
+                <i data-lucide="chevron-left" class="icon-16"></i>
+            </button>
+            <button class="page-item active">1</button>
+            <button class="page-item">2</button>
+            <button class="page-item">3</button>
+            <button class="page-item">4</button>
+            <span style="padding: 0 4px; color: var(--text-disabled);">...</span>
+            <button class="page-item">12</button>
+            <button class="page-item">
+                <i data-lucide="chevron-right" class="icon-16"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ────── TABLE ────── -->
+    <section class="section" id="tables">
+        <div class="section-header">
+            <h2>Tabella</h2>
+            <p>Righe a strisce per la scansionabilità. Variante con hover per tabelle interattive. Intestazioni colonna compatte.</p>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="table table--striped table--hoverable">
+                <thead>
+                    <tr><th>Agente</th><th>Tipo</th><th>Stato</th><th>Ore liberate</th><th>Ultima attività</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight: 500;">Operations Hub</td>
+                        <td>Orchestratore</td>
+                        <td><span class="badge badge--success badge--sm">Attivo</span></td>
+                        <td>142h/mese</td>
+                        <td style="color: var(--text-weak);">2 min fa</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 500;">Admin Autopilot</td>
+                        <td>Automazione</td>
+                        <td><span class="badge badge--success badge--sm">Attivo</span></td>
+                        <td>89h/mese</td>
+                        <td style="color: var(--text-weak);">15 min fa</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 500;">Voice Supervisor</td>
+                        <td>Monitoraggio</td>
+                        <td><span class="badge badge--warning badge--sm">Standby</span></td>
+                        <td>34h/mese</td>
+                        <td style="color: var(--text-weak);">1h fa</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 500;">Cognitive Companion</td>
+                        <td>Assistente</td>
+                        <td><span class="badge badge--error badge--sm">Offline</span></td>
+                        <td>—</td>
+                        <td style="color: var(--text-weak);">3 giorni fa</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: 500;">Proactive BI</td>
+                        <td>Analytics</td>
+                        <td><span class="badge badge--success badge--sm">Attivo</span></td>
+                        <td>67h/mese</td>
+                        <td style="color: var(--text-weak);">5 min fa</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── DROPDOWN ────── -->
+    <section class="section" id="dropdowns">
+        <div class="section-header">
+            <h2>Menu Dropdown</h2>
+            <p>Menu fluttuante con voci, divisori e icone opzionali. Appare sotto il trigger.</p>
+        </div>
+        <div class="dropdown is-open" style="position: relative;">
+            <button class="btn btn--secondary" id="dropdownTrigger">
+                Azioni
+                <i data-lucide="chevron-down" style="width:14px;height:14px;stroke-width:2;"></i>
+            </button>
+            <div class="dropdown-menu" style="position: relative; top: 4px; opacity: 1; transform: none; pointer-events: auto;">
+                <button class="dropdown-item">
+                    <i data-lucide="pencil" class="icon-16"></i>
+                    Modifica
+                </button>
+                <button class="dropdown-item">
+                    <i data-lucide="copy" class="icon-16"></i>
+                    Duplica
+                </button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" style="color: var(--error);">
+                    <i data-lucide="trash-2" class="icon-16"></i>
+                    Elimina
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ────── ICONOGRAPHY ────── -->
+    <section class="section" id="icons">
+        <div class="section-header">
+            <h2>Iconografia</h2>
+            <p>Libreria ufficiale: <strong>Lucide Icons</strong>. Stile outline geometrico con stroke arrotondati, perfettamente allineato alla "Precisione Organica" del brand Emergiva.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Libreria e Motivazione</h3>
+            <p>
+                <strong>Lucide Icons</strong> è il fork attivamente mantenuto di Feather Icons, con oltre 1500 icone sotto licenza MIT.
+                La sua estetica geometrica minimale — stroke outline, cap e join arrotondati, griglia 24×24 — rispecchia il principio
+                "Precisione Organica" di Emergiva: tecnologicamente precisa ma visivamente calda, mai fredda né decorativa.
+                Con una copertura iconografica ampia (AI, dashboard, form, navigazione), garantisce coerenza visiva assoluta su tutti i componenti.
+            </p>
+            <table class="token-table" style="margin-top: var(--space-sm);">
+                <thead><tr><th>Proprietà</th><th>Valore</th></tr></thead>
+                <tbody>
+                    <tr><td>Libreria</td><td>Lucide Icons (lucide.dev)</td></tr>
+                    <tr><td>Licenza</td><td>MIT</td></tr>
+                    <tr><td>Integrazione</td><td>CDN + <code>data-lucide</code> attribute</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Stile</h3>
+            <table class="token-table">
+                <thead><tr><th>Proprietà</th><th>Valore</th></tr></thead>
+                <tbody>
+                    <tr><td>Stile</td><td>Outline (mai filled per icone UI)</td></tr>
+                    <tr><td>Stroke-width</td><td>1.5px (24-32px), 2px (16-20px)</td></tr>
+                    <tr><td>Line cap</td><td><code>round</code></td></tr>
+                    <tr><td>Line join</td><td><code>round</code></td></tr>
+                    <tr><td>ViewBox</td><td><code>0 0 24 24</code></td></tr>
+                    <tr><td>Colore</td><td><code>currentColor</code> (ereditato dal genitore)</td></tr>
+                    <tr><td>Riempimento</td><td><code>none</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Dimensioni</h3>
+            <table class="token-table" style="margin-bottom: var(--space-md);">
+                <thead><tr><th>Dimensione</th><th>Classe CSS</th><th>Pixel</th><th>Stroke</th><th>Utilizzo</th></tr></thead>
+                <tbody>
+                    <tr><td>sm</td><td><code>.icon-16</code></td><td>16px</td><td>2px</td><td>Inline con testo, badge, bottoni sm</td></tr>
+                    <tr><td>md</td><td><code>.icon-20</code></td><td>20px</td><td>2px</td><td>Alert, toast, bottoni md</td></tr>
+                    <tr><td>default</td><td><code>.icon-24</code></td><td>24px</td><td>1.5px</td><td>Navigazione, dropdown, standalone</td></tr>
+                    <tr><td>lg</td><td><code>.icon-32</code></td><td>32px</td><td>1.5px</td><td>Card header, sezioni evidenziate</td></tr>
+                </tbody>
+            </table>
+            <div class="example-row" style="gap: var(--space-lg); align-items: center; color: var(--text-weak);">
+                <div class="example-col" style="align-items: center;">
+                    <i data-lucide="circle-plus" class="icon-16"></i>
+                    <span class="example-label">16px</span>
+                </div>
+                <div class="example-col" style="align-items: center;">
+                    <i data-lucide="circle-plus" class="icon-20"></i>
+                    <span class="example-label">20px</span>
+                </div>
+                <div class="example-col" style="align-items: center;">
+                    <i data-lucide="circle-plus"></i>
+                    <span class="example-label">24px</span>
+                </div>
+                <div class="example-col" style="align-items: center;">
+                    <i data-lucide="circle-plus" class="icon-32"></i>
+                    <span class="example-label">32px</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Colori</h3>
+            <table class="token-table">
+                <thead><tr><th>Contesto</th><th></th><th>Token colore</th><th>Utilizzo</th></tr></thead>
+                <tbody>
+                    <tr><td>Predefinito UI</td><td><span class="preview" style="background: var(--text-weak);"></span></td><td><code>--text-weak</code></td><td>Icone navigazione, menu, azioni secondarie</td></tr>
+                    <tr><td>Interattivo / Brand</td><td><span class="preview" style="background: var(--brand);"></span></td><td><code>--brand</code></td><td>Icone in bottoni primary, link attivi</td></tr>
+                    <tr><td>Su sfondo scuro</td><td><span class="preview" style="background: var(--dark-text-base);"></span></td><td><code>--dark-text-base</code></td><td>Icone in dark mode</td></tr>
+                    <tr><td>Errore</td><td><span class="preview" style="background: var(--error);"></span></td><td><code>--error</code></td><td>Icona alert errore, azione distruttiva</td></tr>
+                    <tr><td>Successo</td><td><span class="preview" style="background: var(--success);"></span></td><td><code>--success</code></td><td>Icona alert/toast successo</td></tr>
+                    <tr><td>Avviso</td><td><span class="preview" style="background: var(--warning);"></span></td><td><code>--warning</code></td><td>Icona alert warning</td></tr>
+                    <tr><td>Info</td><td><span class="preview" style="background: var(--info);"></span></td><td><code>--info</code></td><td>Icona alert informativo</td></tr>
+                    <tr><td>Disabilitato</td><td><span class="preview" style="background: var(--text-disabled);"></span></td><td><code>--text-disabled</code></td><td>Icone in stati disabled</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Regole di Utilizzo</h3>
+            <table class="token-table">
+                <thead><tr><th>Regola</th><th>Specifica</th></tr></thead>
+                <tbody>
+                    <tr><td>Spaziatura icona-testo</td><td><code>6px</code> di gap nei bottoni e badge</td></tr>
+                    <tr><td>Allineamento nei bottoni</td><td>A sinistra del testo, centrata verticalmente (<code>align-items: center</code>)</td></tr>
+                    <tr><td>Dimensione minima</td><td>16px (mai sotto per leggibilità)</td></tr>
+                    <tr><td>Area di tocco</td><td>Icone standalone: minimo 40px di area cliccabile (padding incluso)</td></tr>
+                    <tr><td>Accessibilità</td><td>Icone decorative: <code>aria-hidden="true"</code>. Icone significative: <code>aria-label</code> descrittivo</td></tr>
+                    <tr><td>Coerenza</td><td>Mai mischiare icone Lucide con altre librerie. Una sola fonte.</td></tr>
+                    <tr><td>Dark mode</td><td>Stesso set, colore ereditato da <code>currentColor</code> via token semantici</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Icone Raccomandate</h3>
+            <p style="margin-bottom: var(--space-sm);">Set completo organizzato per categoria. Nome Lucide tra parentesi per riferimento.</p>
+
+            <h4 style="margin-top: var(--space-md);">Navigazione</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="home"></i><span class="example-label">Home</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="menu"></i><span class="example-label">Menu</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="chevron-left"></i><span class="example-label">Indietro</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="chevron-right"></i><span class="example-label">Avanti</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="chevron-down"></i><span class="example-label">Espandi</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="arrow-left"></i><span class="example-label">Freccia sx</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="arrow-right"></i><span class="example-label">Freccia dx</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="external-link"></i><span class="example-label">Link esterno</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="log-out"></i><span class="example-label">Esci</span></div>
+            </div>
+
+            <h4 style="margin-top: var(--space-md);">Azioni CRUD</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="plus"></i><span class="example-label">Aggiungi</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="pencil"></i><span class="example-label">Modifica</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="trash-2"></i><span class="example-label">Elimina</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="copy"></i><span class="example-label">Duplica</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="save"></i><span class="example-label">Salva</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="download"></i><span class="example-label">Scarica</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="upload"></i><span class="example-label">Carica</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="refresh-cw"></i><span class="example-label">Aggiorna</span></div>
+            </div>
+
+            <h4 style="margin-top: var(--space-md);">Feedback e Stati</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="check-circle" style="color: var(--success);"></i><span class="example-label">Successo</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="alert-circle" style="color: var(--error);"></i><span class="example-label">Errore</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="alert-triangle" style="color: var(--warning);"></i><span class="example-label">Avviso</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="x-circle" style="color: var(--error);"></i><span class="example-label">Chiudi err.</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="info" style="color: var(--info);"></i><span class="example-label">Info</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="loader"></i><span class="example-label">Caricamento</span></div>
+            </div>
+
+            <h4 style="margin-top: var(--space-md);">Form</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="search"></i><span class="example-label">Cerca</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="eye"></i><span class="example-label">Mostra</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="eye-off"></i><span class="example-label">Nascondi</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="calendar"></i><span class="example-label">Calendario</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="clock"></i><span class="example-label">Orario</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="filter"></i><span class="example-label">Filtra</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="sliders-horizontal"></i><span class="example-label">Impostazioni</span></div>
+            </div>
+
+            <h4 style="margin-top: var(--space-md);">Comunicazione</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="bell"></i><span class="example-label">Notifiche</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="mail"></i><span class="example-label">Email</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="message-square"></i><span class="example-label">Messaggio</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="send"></i><span class="example-label">Invia</span></div>
+            </div>
+
+            <h4 style="margin-top: var(--space-md);">Utenti e Account</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="user"></i><span class="example-label">Utente</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="users"></i><span class="example-label">Team</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="settings"></i><span class="example-label">Impostazioni</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="shield"></i><span class="example-label">Sicurezza</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="key"></i><span class="example-label">Chiave</span></div>
+            </div>
+
+            <h4 style="margin-top: var(--space-md);">Dati e AI</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="brain"></i><span class="example-label">AI / Agente</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="activity"></i><span class="example-label">Attività</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="bar-chart-2"></i><span class="example-label">Metriche</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="trending-up"></i><span class="example-label">Tendenza</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="cpu"></i><span class="example-label">Processore</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="database"></i><span class="example-label">Database</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="network"></i><span class="example-label">Rete</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="zap"></i><span class="example-label">Automazione</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="layers"></i><span class="example-label">Layer</span></div>
+            </div>
+
+            <h4 style="margin-top: var(--space-md);">Stato Vuoto</h4>
+            <div class="example-row" style="gap: var(--space-md); flex-wrap: wrap; color: var(--text-weak); margin-top: var(--space-xs);">
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="inbox"></i><span class="example-label">Vuoto</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="folder-open"></i><span class="example-label">Cartella vuota</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="file-x"></i><span class="example-label">Nessun file</span></div>
+                <div class="example-col" style="align-items: center; min-width: 70px;"><i data-lucide="package"></i><span class="example-label">Nessun dato</span></div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Proporzioni Immagini</h3>
+            <table class="token-table">
+                <thead><tr><th>Rapporto</th><th>Utilizzo</th></tr></thead>
+                <tbody>
+                    <tr><td>1:1</td><td>Avatar, miniature, icone app</td></tr>
+                    <tr><td>16:9</td><td>Immagini hero, miniature video, screenshot</td></tr>
+                    <tr><td>4:3</td><td>Immagini prodotto, illustrazioni funzionalità</td></tr>
+                    <tr><td>3:2</td><td>Copertine articoli blog, immagini card</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── GENERAL RULES ────── -->
+    <section class="section" id="general">
+        <div class="section-header">
+            <h2>Regole Generali</h2>
+            <p>Pattern applicabili a tutti i componenti: gestione del focus, stati vuoti, caricamento e il tono dei testi UI.</p>
+        </div>
+
+        <div class="subsection">
+            <h3>Anello di Focus</h3>
+            <p>Ogni elemento interattivo deve avere uno stato di focus visibile. Specifica: 2px solid colore brand, 2px offset.</p>
+            <div style="margin-top: var(--space-sm);">
+                <div class="focus-demo-box">Elemento con focus</div>
+            </div>
+            <div class="code-block" style="margin-top: var(--space-sm);">
+<button class="copy-btn" onclick="copyCode(this)">Copia</button>
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}</div>
+        </div>
+
+        <div class="subsection">
+            <h3>Stato Vuoto</h3>
+            <div class="preview-box" style="max-width: 480px;">
+                <div class="empty-state">
+                    <i data-lucide="inbox" style="width:64px;height:64px;stroke-width:1.5;"></i>
+                    <h4>Nessun agente configurato</h4>
+                    <p>Inizia configurando il tuo primo agente AI. Il sistema imparerà dal tuo contesto operativo.</p>
+                    <button class="btn btn--primary btn--sm">
+                        <i data-lucide="plus" style="width:14px;height:14px;stroke-width:2;"></i>
+                        Crea agente
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Pattern di Caricamento</h3>
+            <div class="example-row" style="gap: var(--space-lg);">
+                <div class="example-col" style="align-items: center;">
+                    <div class="spinner"></div>
+                    <span class="example-label">Spinner</span>
+                </div>
+                <div class="example-col" style="gap: var(--space-xs); min-width: 200px;">
+                    <div class="skeleton" style="height: 14px; width: 90%;"></div>
+                    <div class="skeleton" style="height: 14px; width: 70%;"></div>
+                    <div class="skeleton" style="height: 14px; width: 80%;"></div>
+                    <span class="example-label">Skeleton</span>
+                </div>
+                <div class="example-col" style="align-items: center;">
+                    <button class="btn btn--primary is-loading">Caricamento</button>
+                    <span class="example-label">Bottone in caricamento</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>Voce e Tono dei Messaggi UI</h3>
+            <p>Tutti i testi rivolti all'utente devono essere chiari, utili e umani. Scrivi in italiano per gli utenti italiani, in inglese per quelli internazionali.</p>
+            <table class="token-table">
+                <thead><tr><th>Contesto</th><th>Tono</th><th>Esempio</th></tr></thead>
+                <tbody>
+                    <tr><td>Messaggio di errore</td><td>Calmo, orientato alla soluzione</td><td><em>"Impossibile salvare. Controlla la connessione e riprova."</em></td></tr>
+                    <tr><td>Messaggio di successo</td><td>Breve, confermativo</td><td><em>"Configurazione salvata."</em></td></tr>
+                    <tr><td>Stato vuoto</td><td>Incoraggiante, orientato all'azione</td><td><em>"Nessun agente configurato. Inizia creando il primo."</em></td></tr>
+                    <tr><td>Placeholder</td><td>Istruttivo, minuscolo</td><td><em>"nome@azienda.it"</em></td></tr>
+                    <tr><td>Azione distruttiva</td><td>Diretto, conseguenze chiare</td><td><em>"Questa azione è irreversibile. Vuoi procedere?"</em></td></tr>
+                    <tr><td>Caricamento</td><td>Breve o assente</td><td><em>"Caricamento..." oppure skeleton (senza testo)</em></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subsection">
+            <h3>Checklist Accessibilità</h3>
+            <table class="token-table">
+                <thead><tr><th>Regola</th><th>Specifica</th></tr></thead>
+                <tbody>
+                    <tr><td>Contrasto testo</td><td>Minimo 4.5:1 (AA) per corpo, 3:1 per testo grande e elementi non-testuali</td></tr>
+                    <tr><td>Indicatore di focus</td><td>2px solid brand, 2px offset su ogni elemento interattivo</td></tr>
+                    <tr><td>Area di tocco</td><td>Minimo 40px (48px raccomandato per azioni primarie)</td></tr>
+                    <tr><td>Indipendenza dal colore</td><td>Mai usare solo il colore per trasmettere significato — abbinare icone, etichette o pattern</td></tr>
+                    <tr><td>Movimento</td><td>Rispettare <code>prefers-reduced-motion</code> — disabilitare tutte le animazioni non essenziali</td></tr>
+                    <tr><td>Etichette</td><td>Tutti gli input dei form devono avere etichette visibili sopra il campo</td></tr>
+                    <tr><td>Testo alternativo</td><td>Tutte le immagini devono avere testo alt descrittivo o <code>role="presentation"</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ────── FOOTER ────── -->
+    <footer style="text-align: center; padding: var(--space-xl) 0 var(--space-lg); border-top: 1px solid var(--stroke-weak); color: var(--text-disabled); font-size: var(--text-xs);">
+        Emergiva Design System v1.0 — Marzo 2026<br>
+        Costruito su teal (H172) e amber caldo (H38). Basato sui principi di "Practical UI".
+    </footer>
+
+</main>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+    // ── Dark Mode Toggle ──
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const label = toggle.querySelector('span');
+
+    function setTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        const sunIcon = toggle.querySelector('.icon-sun');
+        const moonIcon = toggle.querySelector('.icon-moon');
+        if (theme === 'dark') {
+            if (sunIcon) sunIcon.style.display = 'none';
+            if (moonIcon) moonIcon.style.display = 'block';
+            label.textContent = 'Scuro';
+        } else {
+            if (sunIcon) sunIcon.style.display = 'block';
+            if (moonIcon) moonIcon.style.display = 'none';
+            label.textContent = 'Chiaro';
+        }
+        localStorage.setItem('emergiva-theme', theme);
+    }
+
+    toggle.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme');
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Restore saved theme (applied after createIcons below)
+    const saved = localStorage.getItem('emergiva-theme');
+
+    // ── Sidebar Active Tracking ──
+    const sections = document.querySelectorAll('.section[id]');
+    const navLinks = document.querySelectorAll('.sidebar-link');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+                });
+            }
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Smooth scroll on click
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // ── Code Copy ──
+    function copyCode(btn) {
+        const code = btn.parentElement.textContent.replace('Copia', '').trim();
+        navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copiato!';
+            setTimeout(() => btn.textContent = 'Copia', 1500);
+        });
+    }
+
+    // ── Modal ──
+    const modalOverlay = document.getElementById('modalOverlay');
+    const openBtn = document.getElementById('openModal');
+    const closeBtn = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelModal');
+    const confirmBtn = document.getElementById('confirmModal');
+
+    function openModal() { modalOverlay.classList.add('is-open'); }
+    function closeModal() { modalOverlay.classList.remove('is-open'); }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    confirmBtn.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // ── Tabs ──
+    const tabBtns = document.querySelectorAll('#demoTabs .tab-item');
+    const tabsContainer = document.getElementById('demoTabs');
+    const tabIndicator = document.createElement('div');
+    tabIndicator.className = 'tabs-indicator';
+    tabsContainer.appendChild(tabIndicator);
+
+    function updateIndicator(tab) {
+        tabIndicator.style.width = tab.offsetWidth + 'px';
+        tabIndicator.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+    }
+    updateIndicator(tabsContainer.querySelector('.tab-item.active'));
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(btn.dataset.tab).classList.add('active');
+            updateIndicator(btn);
+        });
+    });
+    window.addEventListener('resize', () => {
+        const activeTab = tabsContainer.querySelector('.tab-item.active');
+        if (activeTab) updateIndicator(activeTab);
+    });
+
+    // ── Dropdown Toggle ──
+    const dropdownTrigger = document.getElementById('dropdownTrigger');
+    const dropdown = dropdownTrigger?.closest('.dropdown');
+    if (dropdownTrigger && dropdown) {
+        dropdownTrigger.addEventListener('click', () => {
+            dropdown.classList.toggle('is-open');
+        });
+    }
+
+    // ── Toggle switches ──
+    document.querySelectorAll('.toggle input').forEach(input => {
+        input.addEventListener('change', () => {
+            // toggles work natively
+        });
+    });
+
+    // ── Lucide Icons ──
+    lucide.createIcons();
+
+    // Restore saved theme after icons are rendered
+    if (saved) setTheme(saved);
+</script>
+
+</body>
+</html>
