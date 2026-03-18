@@ -1,8 +1,8 @@
 # Emergiva Design System v1.0
 
-## Token
+## Tokens
 
-### Colori — Scala Teal Brand (H172)
+### Colors — Teal Brand Scale (H172)
 
 ```css
 --teal-50:  hsla(172, 40%, 97%, 1);
@@ -18,9 +18,9 @@
 --teal-950: hsla(172, 30%, 8%, 1);
 ```
 
-### Colori — Scala Amber Accento (H38)
+### Colors — Amber Accent Scale (H38)
 
-Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
+Decorative only. Never for interactive elements (conflicts with warning states).
 
 ```css
 --amber-50:  hsla(38, 50%, 97%, 1);
@@ -36,7 +36,7 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --amber-950: hsla(38, 45%, 12%, 1);
 ```
 
-### Colori — Scala Neutri (sfumatura teal)
+### Colors — Neutral Scale (teal tint)
 
 ```css
 --neutral-50:  hsla(172, 8%, 98%, 1);
@@ -52,7 +52,7 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --neutral-950: hsla(172, 25%, 8%, 1);
 ```
 
-### Colori Semantici — Light Mode
+### Semantic Colors — Light Mode
 
 ```css
 --brand:        hsla(172, 65%, 38%, 1);
@@ -73,7 +73,7 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --background:    hsla(0, 0%, 100%, 1);
 ```
 
-### Colori di Sistema
+### System Colors
 
 ```css
 --error:   hsla(4, 70%, 50%, 1);
@@ -87,7 +87,7 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --info-subtle:    hsla(200, 55%, 95%, 1);
 ```
 
-### Dark Mode — Primitivi
+### Dark Mode — Primitives
 
 ```css
 --dark-bg-base:    hsla(172, 20%, 8%, 1);
@@ -105,7 +105,7 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --dark-accent:        hsla(38, 75%, 62%, 1);
 ```
 
-### Dark Mode — Rimappatura Token Semantici
+### Dark Mode — Semantic Token Remapping
 
 ```css
 [data-theme="dark"] {
@@ -137,15 +137,15 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 }
 ```
 
-### Dark Mode — Regole Componenti
+### Dark Mode — Component Rules
 
-- Card elevate: `background: var(--dark-bg-raised); box-shadow: none;` hover: `background: var(--dark-bg-overlay); transform: none;`
+- Elevated cards: `background: var(--dark-bg-raised); box-shadow: none;` hover: `background: var(--dark-bg-overlay); transform: none;`
 - Shadow card: `background: var(--dark-bg-raised); border: 1px solid var(--dark-stroke-weak);`
 - Dropdown menu: `box-shadow: none; border-color: var(--dark-stroke-strong);`
 - Toast: `box-shadow: none; border: 1px solid var(--dark-stroke-weak);`
 - Modal: `box-shadow: none;`
 
-### Ombre
+### Shadows
 
 ```css
 --shadow-xs:      0 1px 2px hsla(172, 30%, 15%, 0.05);
@@ -158,49 +158,49 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --dark-shadow-overlay: 0 10px 30px hsla(0, 0%, 0%, 0.4), 0 4px 12px hsla(0, 0%, 0%, 0.2);
 ```
 
-### Spaziatura (griglia 8pt)
+### Spacing (8pt grid)
 
 ```css
---space-2xs: 4px;   /* gap icona-etichetta, padding badge, micro aggiustamenti */
---space-xs:  8px;   /* tra elementi correlati, liste compatte, inline */
---space-sm:  16px;  /* gap predefinito, padding card, gruppi form */
---space-md:  24px;  /* spaziatura interna sezione, padding card/modale */
---space-lg:  32px;  /* tra sezioni form, padding sidebar/card generoso */
---space-xl:  48px;  /* tra sezioni pagina, margini laterali */
---space-2xl: 64px;  /* padding superiore/inferiore pagina */
---space-3xl: 96px;  /* spaziatura hero, tra regioni principali */
+--space-2xs: 4px;   /* icon-label gap, badge padding, micro adjustments */
+--space-xs:  8px;   /* between related elements, compact lists, inline */
+--space-sm:  16px;  /* default gap, card padding, form groups */
+--space-md:  24px;  /* section internal spacing, card/modal padding */
+--space-lg:  32px;  /* between form sections, sidebar/card generous padding */
+--space-xl:  48px;  /* between page sections, side margins */
+--space-2xl: 64px;  /* page top/bottom padding */
+--space-3xl: 96px;  /* hero spacing, between main regions */
 ```
 
-### Raggio Bordi
+### Border Radius
 
 ```css
---radius-xs:   4px;    /* badge, frammenti codice, tag piccoli */
---radius-sm:   8px;    /* bottoni, input, alert, dropdown */
---radius-md:   16px;   /* card, modali, pannelli */
---radius-lg:   32px;   /* contenitori grandi, sezioni hero */
---radius-full: 9999px; /* avatar, pill, toggle */
+--radius-xs:   4px;    /* badges, code snippets, small tags */
+--radius-sm:   8px;    /* buttons, inputs, alerts, dropdowns */
+--radius-md:   16px;   /* cards, modals, panels */
+--radius-lg:   32px;   /* large containers, hero sections */
+--radius-full: 9999px; /* avatars, pills, toggles */
 ```
 
-### Bordi
+### Borders
 
-| Stile | CSS | Utilizzo |
+| Style | CSS | Usage |
 |---|---|---|
-| Predefinito | `1px solid var(--stroke-weak)` | Bordi card, divisori, separatori |
-| Forte | `2px solid var(--stroke-strong)` | Bordi input (contrasto 3:1) |
-| Brand | `2px solid var(--brand)` | Input con focus, tab attive |
-| Nessuno | `border: none` | Card elevate (usare ombre) |
+| Default | `1px solid var(--stroke-weak)` | Card borders, dividers, separators |
+| Strong | `2px solid var(--stroke-strong)` | Input borders (3:1 contrast) |
+| Brand | `2px solid var(--brand)` | Focused inputs, active tabs |
+| None | `border: none` | Elevated cards (use shadows instead) |
 
-### Tipografia
+### Typography
 
 **Font stack:**
 
-| Ruolo | Famiglia | Pesi |
+| Role | Family | Weights |
 |---|---|---|
-| Display / Titoli | `'Montserrat', sans-serif` | 500, 600, 700 |
-| Corpo / UI | `'Inter', -apple-system, BlinkMacSystemFont, sans-serif` | 300, 400, 500, 600 |
-| Codice / Token | `'JetBrains Mono', monospace` | 400, 500 |
+| Display / Headings | `'Montserrat', sans-serif` | 500, 600, 700 |
+| Body / UI | `'Inter', -apple-system, BlinkMacSystemFont, sans-serif` | 300, 400, 500, 600 |
+| Code / Tokens | `'JetBrains Mono', monospace` | 400, 500 |
 
-**Scala tipografica (Terza Maggiore — rapporto 1.25):**
+**Type scale (Major Third — 1.25 ratio):**
 
 ```css
 --text-xs:   0.75rem;   /* 12px */
@@ -213,17 +213,17 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --text-4xl:  3.052rem;  /* 48.8px */
 ```
 
-**Regole per livello:**
+**Rules by level:**
 
-| Proprietà | Titoli (4xl–lg) | Corpo (base–sm) | Didascalia/Etichetta (xs) |
+| Property | Headings (4xl–lg) | Body (base–sm) | Caption/Label (xs) |
 |---|---|---|---|
 | Font | Montserrat | Inter | Inter |
-| Peso | 600–700 | 400–500 | 500–600 |
-| Altezza riga | 1.1–1.25 | 1.5–1.6 | 1.3–1.4 |
-| Letter-spacing | -0.02em a -0.01em | 0 | +0.04em a +0.1em |
-| Lunghezza max riga | 20ch (hero) – 35ch | 55ch–75ch | — |
+| Weight | 600–700 | 400–500 | 500–600 |
+| Line height | 1.1–1.25 | 1.5–1.6 | 1.3–1.4 |
+| Letter-spacing | -0.02em to -0.01em | 0 | +0.04em to +0.1em |
+| Max line length | 20ch (hero) – 35ch | 55ch–75ch | — |
 
-**Dettagli per step:**
+**Per-step details:**
 
 - `text-4xl`: Montserrat 700, line-height 1.1, letter-spacing -0.02em
 - `text-3xl`: Montserrat 700, line-height 1.15, letter-spacing -0.02em
@@ -231,10 +231,10 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 - `text-xl`: Montserrat 600, line-height 1.25
 - `text-lg`: Montserrat 600, line-height 1.3
 - `text-base`: Inter 400, line-height 1.6
-- `text-sm`: Inter 400, line-height 1.5, colore `--text-weak`
-- `text-xs`: Inter 500, line-height 1.4, uppercase, letter-spacing 0.06em, colore `--text-disabled`
+- `text-sm`: Inter 400, line-height 1.5, color `--text-weak`
+- `text-xs`: Inter 500, line-height 1.4, uppercase, letter-spacing 0.06em, color `--text-disabled`
 
-### Animazione — Easing
+### Animation — Easing
 
 ```css
 --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
@@ -243,17 +243,17 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --ease-linear: linear;
 ```
 
-### Animazione — Durate
+### Animation — Durations
 
 ```css
---duration-instant: 100ms; /* cambi colore, opacità */
+--duration-instant: 100ms; /* color changes, opacity */
 --duration-fast:    150ms; /* hover, focus ring, tooltip */
---duration-base:    250ms; /* transizioni componenti, dropdown, hover card */
---duration-slow:    400ms; /* apertura modale, rivelazione sezione, dark mode toggle */
---duration-slower:  600ms; /* rivelazioni sfalsate, transizioni pagina */
+--duration-base:    250ms; /* component transitions, dropdown, card hover */
+--duration-slow:    400ms; /* modal open, section reveal, dark mode toggle */
+--duration-slower:  600ms; /* staggered reveals, page transitions */
 ```
 
-### Animazione — Keyframes
+### Animation — Keyframes
 
 ```css
 /* Skeleton shimmer */
@@ -279,13 +279,13 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 }
 ```
 
-### Animazione — Pattern Hover
+### Animation — Hover Patterns
 
-- Sollevamento: `transform: translateY(-4px); box-shadow: var(--shadow-overlay);`
-- Scala: `transform: scale(1.1);`
-- Rotazione: `transform: rotate(90deg);`
-- Dissolvenza: `opacity: 0.5;`
-- Transizione base: `all var(--duration-base) var(--ease-out)`
+- Lift: `transform: translateY(-4px); box-shadow: var(--shadow-overlay);`
+- Scale: `transform: scale(1.1);`
+- Rotate: `transform: rotate(90deg);`
+- Fade: `opacity: 0.5;`
+- Base transition: `all var(--duration-base) var(--ease-out)`
 
 ### Layout
 
@@ -296,19 +296,19 @@ Solo decorativo. Mai per elementi interattivi (conflitto con stati warning).
 --grid-gutter:   24px;
 ```
 
-**Griglia base:**
+**Base grid:**
 ```css
 display: grid;
 grid-template-columns: repeat(12, 1fr);
 gap: var(--grid-gutter); /* 24px */
 max-width: 1120px;
 margin: 0 auto;
-padding: 0 var(--space-lg); /* 32px margini laterali */
+padding: 0 var(--space-lg); /* 32px side margins */
 ```
 
 **Breakpoints:**
 
-| Nome | Min-width | Colonne | Gutter | Margine |
+| Name | Min-width | Columns | Gutter | Margin |
 |---|---|---|---|---|
 | `xs` | 0 | 4 | 16px | 16px |
 | `sm` | 640px | 8 | 16px | 24px |
@@ -316,66 +316,66 @@ padding: 0 var(--space-lg); /* 32px margini laterali */
 | `lg` | 1024px | 12 | 24px | 48px |
 | `xl` | 1280px | 12 | 24px | auto |
 
-**Larghezze contenuto:**
+**Content widths:**
 
-| Token/Contesto | Max-width | Utilizzo |
+| Token/Context | Max-width | Usage |
 |---|---|---|
-| `--content-max` | 960px | Documentazione, pagine impostazioni |
-| Contenitore pagina | 1120px | Layout principale app |
-| Larghezza lettura | 65ch | Testo corpo, descrizioni |
-| Contenitore ampio | 1280px | Dashboard, pagine con molti dati |
+| `--content-max` | 960px | Documentation, settings pages |
+| Page container | 1120px | Main app layout |
+| Reading width | 65ch | Body text, descriptions |
+| Wide container | 1280px | Dashboards, data-heavy pages |
 
-### Contrasto e Accessibilità Colori
+### Color Contrast & Accessibility
 
-| Token | Rapporto su bianco | WCAG | Utilizzo |
+| Token | Ratio on white | WCAG | Usage |
 |---|---|---|---|
-| `--text-strong` | ~12:1 | AAA | Titoli, testo corpo, etichette |
-| `--text-weak` | ~5:1 | AA | Testo secondario, descrizioni |
-| `--brand` | ~4.5:1 | AA | Link, elementi interattivi |
-| `--stroke-strong` | ~3:1 | AA (non-testo) | Bordi input, icone |
-| `--text-disabled` | ~2.5:1 | Decorativo | Solo testo disabilitato |
+| `--text-strong` | ~12:1 | AAA | Headings, body text, labels |
+| `--text-weak` | ~5:1 | AA | Secondary text, descriptions |
+| `--brand` | ~4.5:1 | AA | Links, interactive elements |
+| `--stroke-strong` | ~3:1 | AA (non-text) | Input borders, icons |
+| `--text-disabled` | ~2.5:1 | Decorative | Disabled text only |
 
-### Gradienti
+### Gradients
 
 ```css
-/* Brand */        linear-gradient(135deg, var(--teal-600), var(--teal-400))
-/* Teal Profondo */linear-gradient(135deg, var(--teal-800), var(--teal-500))
-/* Brand+Accento */linear-gradient(135deg, var(--teal-500), var(--amber-400))
-/* Elevazione Scura */ linear-gradient(180deg, var(--dark-bg-base), var(--dark-bg-overlay))
+/* Brand */         linear-gradient(135deg, var(--teal-600), var(--teal-400))
+/* Deep Teal */     linear-gradient(135deg, var(--teal-800), var(--teal-500))
+/* Brand+Accent */  linear-gradient(135deg, var(--teal-500), var(--amber-400))
+/* Dark Elevation */linear-gradient(180deg, var(--dark-bg-base), var(--dark-bg-overlay))
 ```
 
 ---
 
-## Componenti
+## Components
 
 ### Button `.btn`
 
 **Base:** `display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; font-size: var(--text-sm); font-weight: 600; line-height: 1; border: 2px solid transparent; border-radius: var(--radius-sm); min-height: 40px; transition: all var(--duration-fast) ease;`
 
-**Icone nei bottoni:** `width: 16px; height: 16px; flex-shrink: 0;`
+**Icons in buttons:** `width: 16px; height: 16px; flex-shrink: 0;`
 
-**Dimensioni:**
+**Sizes:**
 
-| Mod | Classe | Padding | Font-size | Min-height |
+| Mod | Class | Padding | Font-size | Min-height |
 |---|---|---|---|---|
 | sm | `.btn--sm` | 6px 14px | var(--text-xs) | 32px |
 | md | (default) | 10px 20px | var(--text-sm) | 40px |
 | lg | `.btn--lg` | 14px 28px | var(--text-base) | 48px |
 
-**Variante Primary `.btn--primary`:**
+**Primary variant `.btn--primary`:**
 
-| Stato | Background | Border-color | Color | Altro |
+| State | Background | Border-color | Color | Other |
 |---|---|---|---|---|
 | default | `var(--brand)` | `var(--brand)` | white | — |
 | hover | `var(--brand-hover)` | `var(--brand-hover)` | white | — |
 | active | `var(--brand-press)` | `var(--brand-press)` | white | — |
 | focus | `var(--brand)` | `var(--brand)` | white | `outline: 2px solid var(--brand); outline-offset: 2px;` |
 | disabled | `var(--stroke-weak)` | `var(--stroke-weak)` | `var(--text-disabled)` | `cursor: not-allowed;` |
-| loading | `var(--brand)` | `var(--brand)` | transparent | spinner bianco 16px sovrapposto, `pointer-events: none;` |
+| loading | `var(--brand)` | `var(--brand)` | transparent | white 16px spinner overlaid, `pointer-events: none;` |
 
-**Variante Secondary `.btn--secondary`:**
+**Secondary variant `.btn--secondary`:**
 
-| Stato | Background | Border-color | Color |
+| State | Background | Border-color | Color |
 |---|---|---|---|
 | default | transparent | `var(--brand)` | `var(--brand)` |
 | hover | `var(--brand-subtle)` | `var(--brand)` | `var(--brand)` |
@@ -383,9 +383,9 @@ padding: 0 var(--space-lg); /* 32px margini laterali */
 | focus | transparent | `var(--brand)` | `var(--brand)` + outline |
 | disabled | transparent | `var(--stroke-weak)` | `var(--text-disabled)` |
 
-**Variante Ghost `.btn--ghost`:**
+**Ghost variant `.btn--ghost`:**
 
-| Stato | Background | Color |
+| State | Background | Color |
 |---|---|---|
 | default | transparent | `var(--text-weak)` |
 | hover | `var(--fill)` | `var(--text-strong)` |
@@ -393,9 +393,9 @@ padding: 0 var(--space-lg); /* 32px margini laterali */
 | focus | transparent | + outline |
 | disabled | transparent | `var(--text-disabled)` |
 
-**Variante Danger `.btn--danger`:**
+**Danger variant `.btn--danger`:**
 
-| Stato | Background | Border-color | Color |
+| State | Background | Border-color | Color |
 |---|---|---|---|
 | default | `var(--error)` | `var(--error)` | white |
 | hover | `hsla(4, 70%, 44%, 1)` | `hsla(4, 70%, 44%, 1)` | white |
@@ -409,17 +409,17 @@ padding: 0 var(--space-lg); /* 32px margini laterali */
 
 **Placeholder:** `color: var(--text-disabled);`
 
-**Dimensioni:**
+**Sizes:**
 
-| Mod | Classe | Padding | Font-size | Min-height |
+| Mod | Class | Padding | Font-size | Min-height |
 |---|---|---|---|---|
 | sm | `.form-input--sm` | 6px 10px | var(--text-xs) | 32px |
 | md | (default) | 10px 14px | var(--text-sm) | 40px |
 | lg | `.form-input--lg` | 14px 18px | var(--text-base) | 48px |
 
-**Stati:**
+**States:**
 
-| Stato | Border-color | Box-shadow |
+| State | Border-color | Box-shadow |
 |---|---|---|
 | default | `var(--stroke-strong)` | none |
 | focus | `var(--brand)` | `0 0 0 3px hsla(172, 65%, 38%, 0.15)` |
@@ -435,21 +435,21 @@ padding: 0 var(--space-lg); /* 32px margini laterali */
 
 ### Select `.form-select`
 
-Estende `.form-input`. `appearance: none;` con chevron SVG come background-image posizionato `right 12px center`. `padding-right: 40px;`
+Extends `.form-input`. `appearance: none;` with chevron SVG as background-image positioned `right 12px center`. `padding-right: 40px;`
 
 ### Textarea
 
-Usa classe `.form-input` con attributo `rows`. Stessi stati di Input.
+Uses class `.form-input` with `rows` attribute. Same states as Input.
 
 ### Checkbox `.checkbox`
 
 **Base:** `appearance: none; width: 18px; height: 18px; border: 2px solid var(--stroke-strong); border-radius: 4px; transition: all var(--duration-fast);`
 
-| Stato | Background | Border-color | Indicatore |
+| State | Background | Border-color | Indicator |
 |---|---|---|---|
 | unchecked | transparent | `var(--stroke-strong)` | — |
-| checked | `var(--brand)` | `var(--brand)` | checkmark bianco (pseudo-element, 6×10px, `rotate(45deg)`) |
-| indeterminate | `var(--brand)` | `var(--brand)` | linea bianca orizzontale (8×2px) |
+| checked | `var(--brand)` | `var(--brand)` | white checkmark (pseudo-element, 6×10px, `rotate(45deg)`) |
+| indeterminate | `var(--brand)` | `var(--brand)` | white horizontal line (8×2px) |
 | disabled | transparent | `var(--stroke-weak)` | — |
 | disabled+checked | `var(--text-disabled)` | `var(--text-disabled)` | checkmark |
 
@@ -460,21 +460,21 @@ Usa classe `.form-input` con attributo `rows`. Stessi stati di Input.
 
 **Base:** `appearance: none; width: 18px; height: 18px; border: 2px solid var(--stroke-strong); border-radius: 50%; transition: all var(--duration-fast);`
 
-| Stato | Border-color | Indicatore |
+| State | Border-color | Indicator |
 |---|---|---|
 | unchecked | `var(--stroke-strong)` | — |
-| checked | `var(--brand)` | cerchio `var(--brand)` 8×8px centrato |
+| checked | `var(--brand)` | `var(--brand)` circle 8×8px centered |
 | disabled | `var(--stroke-weak)` | — |
 
 **Focus:** `outline: 2px solid var(--brand); outline-offset: 2px;`
 
 ### Toggle `.toggle`
 
-**Dimensioni:** `width: 44px; height: 24px;`
+**Dimensions:** `width: 44px; height: 24px;`
 **Track:** `.toggle-track` — `background: var(--stroke-weak); border-radius: 12px; transition: background var(--duration-fast);`
 **Knob:** `.toggle-knob` — `width: 20px; height: 20px; background: white; border-radius: 50%; box-shadow: var(--shadow-xs); top: 2px; left: 2px; transition: transform var(--duration-fast) var(--ease-out);`
 
-| Stato | Track | Knob |
+| State | Track | Knob |
 |---|---|---|
 | off | `var(--stroke-weak)` | `left: 2px` |
 | on | `var(--brand)` | `transform: translateX(20px)` |
@@ -484,22 +484,22 @@ Usa classe `.form-input` con attributo `rows`. Stessi stati di Input.
 
 **Base:** `border-radius: var(--radius-md); padding: var(--space-lg); transition: all var(--duration-base) var(--ease-out);`
 
-| Variante | Classe | Background | Bordo | Ombra | Hover |
+| Variant | Class | Background | Border | Shadow | Hover |
 |---|---|---|---|---|---|
-| Elevata | `.card--elevated` | `var(--background)` | none | `var(--shadow-raised)` | `box-shadow: var(--shadow-overlay); transform: translateY(-2px);` |
-| Contornata | `.card--outlined` | `var(--background)` | `1px solid var(--stroke-weak)` | none | `border-color: var(--stroke-strong);` |
-| Riempita | `.card--filled` | `var(--fill)` | `1px solid transparent` | none | `border-color: var(--stroke-weak);` |
+| Elevated | `.card--elevated` | `var(--background)` | none | `var(--shadow-raised)` | `box-shadow: var(--shadow-overlay); transform: translateY(-2px);` |
+| Outlined | `.card--outlined` | `var(--background)` | `1px solid var(--stroke-weak)` | none | `border-color: var(--stroke-strong);` |
+| Filled | `.card--filled` | `var(--fill)` | `1px solid transparent` | none | `border-color: var(--stroke-weak);` |
 
-**Titolo card:** `font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-xs);`
-**Testo card:** `font-size: var(--text-sm); color: var(--text-weak); line-height: 1.6;`
+**Card title:** `font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-xs);`
+**Card text:** `font-size: var(--text-sm); color: var(--text-weak); line-height: 1.6;`
 
 ### Badge `.badge`
 
 **Base:** `display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: 600; line-height: 1.4;`
 
-**Varianti colore:**
+**Color variants:**
 
-| Classe | Background | Color |
+| Class | Background | Color |
 |---|---|---|
 | `.badge--brand` | `var(--brand-subtle)` | `var(--brand)` |
 | `.badge--accent` | `var(--accent-subtle)` | `hsla(38, 70%, 38%, 1)` |
@@ -508,59 +508,59 @@ Usa classe `.form-input` con attributo `rows`. Stessi stati di Input.
 | `.badge--error` | `var(--error-subtle)` | `var(--error)` |
 | `.badge--warning` | `var(--warning-subtle)` | `hsla(38, 75%, 38%, 1)` |
 
-**Dimensioni:**
+**Sizes:**
 
-| Mod | Classe | Padding | Font-size |
+| Mod | Class | Padding | Font-size |
 |---|---|---|---|
 | sm | `.badge--sm` | 1px 8px | 0.625rem |
 | md | (default) | 3px 10px | var(--text-xs) |
 | lg | `.badge--lg` | 5px 14px | var(--text-sm) |
 
-**Icone badge:** `width: 12px; height: 12px;`
+**Badge icons:** `width: 12px; height: 12px;`
 **Dismiss:** `.badge-dismiss` — `cursor: pointer; opacity: 0.6;` hover: `opacity: 1;`
 
 ### Alert `.alert`
 
 **Base:** `display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); font-size: var(--text-sm); line-height: 1.5; border: 1px solid transparent;`
 
-**Icone alert:** `width: 20px; height: 20px; margin-top: 1px;`
+**Alert icons:** `width: 20px; height: 20px; margin-top: 1px;`
 
-| Variante | Classe | Background | Border-color | Icon color |
+| Variant | Class | Background | Border-color | Icon color |
 |---|---|---|---|---|
 | Info | `.alert--info` | `var(--info-subtle)` | `hsla(200, 50%, 70%, 0.3)` | `var(--info)` |
 | Success | `.alert--success` | `var(--success-subtle)` | `hsla(152, 40%, 60%, 0.3)` | `var(--success)` |
 | Warning | `.alert--warning` | `var(--warning-subtle)` | `hsla(38, 60%, 60%, 0.3)` | `var(--warning)` |
 | Error | `.alert--error` | `var(--error-subtle)` | `hsla(4, 50%, 70%, 0.3)` | `var(--error)` |
 
-Testo alert: `color: var(--text-strong)` per tutte le varianti.
-**Titolo:** `.alert-title` — `font-weight: 600; margin-bottom: 2px;`
+Alert text: `color: var(--text-strong)` for all variants.
+**Title:** `.alert-title` — `font-weight: 600; margin-bottom: 2px;`
 **Dismiss:** `.alert-dismiss` — `color: var(--text-disabled);` hover: `color: var(--text-strong);`
 
 ### Toast `.toast`
 
 **Base:** `display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--text-strong); color: var(--background); border-radius: var(--radius-sm); font-size: var(--text-sm); box-shadow: var(--shadow-overlay); max-width: 380px;`
 
-**Icone toast:** `width: 20px; height: 20px;` — colore icona successo: `var(--dark-brand)`
-**Azione:** `.toast-action` — `font-weight: 600; color: var(--dark-brand); cursor: pointer; white-space: nowrap;`
+**Toast icons:** `width: 20px; height: 20px;` — success icon color: `var(--dark-brand)`
+**Action:** `.toast-action` — `font-weight: 600; color: var(--dark-brand); cursor: pointer; white-space: nowrap;`
 
 ### Modal
 
 **Overlay:** `.modal-overlay` — `background: hsla(172, 20%, 8%, 0.6); backdrop-filter: blur(4px); z-index: 1000;`
-Transizione apertura: `opacity var(--duration-base) var(--ease-out)`
+Open transition: `opacity var(--duration-base) var(--ease-out)`
 
-**Modale:** `.modal` — `background: var(--background); border-radius: var(--radius-md); box-shadow: var(--shadow-xl); width: min(480px, 90vw); max-height: 85vh; overflow-y: auto;`
-Animazione entrata: `transform: translateY(20px) scale(0.97)` → `translateY(0) scale(1)` con `var(--duration-base) var(--ease-out)`
+**Modal:** `.modal` — `background: var(--background); border-radius: var(--radius-md); box-shadow: var(--shadow-xl); width: min(480px, 90vw); max-height: 85vh; overflow-y: auto;`
+Entry animation: `transform: translateY(20px) scale(0.97)` → `translateY(0) scale(1)` with `var(--duration-base) var(--ease-out)`
 
-**Header:** `padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--stroke-weak);` Titolo: `font-size: var(--text-lg); font-weight: 600;`
+**Header:** `padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--stroke-weak);` Title: `font-size: var(--text-lg); font-weight: 600;`
 **Body:** `padding: var(--space-lg); font-size: var(--text-sm); color: var(--text-weak); line-height: 1.7;`
 **Footer:** `padding: var(--space-sm) var(--space-lg); border-top: 1px solid var(--stroke-weak); display: flex; justify-content: flex-end; gap: var(--space-xs);`
 **Close button:** `border-radius: var(--radius-xs);` hover: `color: var(--text-strong); background: var(--fill);`
 
-Chiusura: tasto Escape + click su overlay.
+Close: Escape key + click on overlay.
 
 ### Tooltip `[data-tooltip]`
 
-Solo CSS via attributo `data-tooltip`. Posizionato sopra l'elemento.
+CSS-only via `data-tooltip` attribute. Positioned above the element.
 
 ```css
 [data-tooltip]::after {
@@ -583,21 +583,21 @@ Solo CSS via attributo `data-tooltip`. Posizionato sopra l'elemento.
 
 **Base:** `border-radius: 50%; background: var(--brand-subtle); color: var(--brand); font-weight: 600;`
 
-| Dimensione | Classe | Size | Font-size |
+| Size | Class | Size | Font-size |
 |---|---|---|---|
 | sm | `.avatar--sm` | 28px | 0.625rem |
 | md | `.avatar--md` | 36px | var(--text-xs) |
 | lg | `.avatar--lg` | 48px | var(--text-sm) |
 | xl | `.avatar--xl` | 64px | var(--text-lg) |
 
-**Immagini:** `width: 100%; height: 100%; object-fit: cover; border-radius: 50%;`
+**Images:** `width: 100%; height: 100%; object-fit: cover; border-radius: 50%;`
 
-**Indicatore di stato** `.avatar-status`:
+**Status indicator** `.avatar-status`:
 - Base: `width: 10px; height: 10px; bottom: -1px; right: -1px; border: 2px solid var(--background);`
 - `.avatar--lg .avatar-status`: `width: 12px; height: 12px;`
 - `.avatar--xl .avatar-status`: `width: 14px; height: 14px; border-width: 3px;`
 
-| Stato | Classe | Background |
+| State | Class | Background |
 |---|---|---|
 | online | `.avatar-status--online` | `var(--success)` |
 | offline | `.avatar-status--offline` | `var(--text-disabled)` |
@@ -610,22 +610,22 @@ Solo CSS via attributo `data-tooltip`. Posizionato sopra l'elemento.
 - hover: `color: var(--text-strong);`
 - active: `color: var(--brand);`
 
-**Indicatore:** `.tabs-indicator` — `height: 2px; background: var(--brand);` animato con `transform` e `width` via `var(--duration-base) var(--ease-out)`.
-**Contenuto:** `.tab-content` — `display: none; padding: var(--space-md) 0; font-size: var(--text-sm); color: var(--text-weak);` `.tab-content.active`: `display: block;`
+**Indicator:** `.tabs-indicator` — `height: 2px; background: var(--brand);` animated with `transform` and `width` via `var(--duration-base) var(--ease-out)`.
+**Content:** `.tab-content` — `display: none; padding: var(--space-md) 0; font-size: var(--text-sm); color: var(--text-weak);` `.tab-content.active`: `display: block;`
 
 ### Breadcrumb `.breadcrumb`
 
 **Container:** `display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm);`
 **Link:** `color: var(--text-weak);` hover: `color: var(--brand);`
-**Separatore:** `color: var(--text-disabled); font-size: var(--text-xs);` — carattere `/`
-**Corrente:** `color: var(--text-strong); font-weight: 500;` — senza link.
+**Separator:** `color: var(--text-disabled); font-size: var(--text-xs);` — character `/`
+**Current:** `color: var(--text-strong); font-weight: 500;` — no link.
 
 ### Pagination `.pagination`
 
 **Container:** `display: flex; align-items: center; gap: 4px;`
 **Page item:** `.page-item` — `min-width: 36px; height: 36px; padding: 0 8px; font-size: var(--text-sm); font-weight: 500; color: var(--text-weak); border: 1px solid transparent; border-radius: var(--radius-sm);`
 
-| Stato | Background | Color | Border |
+| State | Background | Color | Border |
 |---|---|---|---|
 | default | transparent | `var(--text-weak)` | transparent |
 | hover | `var(--fill)` | `var(--text-strong)` | `var(--stroke-weak)` |
@@ -638,7 +638,7 @@ Solo CSS via attributo `data-tooltip`. Posizionato sopra l'elemento.
 **Header th:** `text-align: left; padding: var(--space-sm); border-bottom: 2px solid var(--stroke-weak); font-weight: 600; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-weak);`
 **Cell td:** `padding: var(--space-sm); border-bottom: 1px solid var(--stroke-weak);`
 
-| Variante | Classe | Effetto |
+| Variant | Class | Effect |
 |---|---|---|
 | Striped | `.table--striped` | `tr:nth-child(even) { background: var(--fill); }` |
 | Hoverable | `.table--hoverable` | `tr:hover { background: var(--brand-subtle); }` |
@@ -646,151 +646,151 @@ Solo CSS via attributo `data-tooltip`. Posizionato sopra l'elemento.
 ### Dropdown `.dropdown`
 
 **Menu:** `.dropdown-menu` — `min-width: 200px; background: var(--background); border: 1px solid var(--stroke-weak); border-radius: var(--radius-sm); box-shadow: var(--shadow-overlay); padding: var(--space-2xs) 0; z-index: 50;`
-Animazione: `opacity 0, translateY(-8px)` → `opacity 1, translateY(0)` con `var(--duration-fast) var(--ease-out)`
+Animation: `opacity 0, translateY(-8px)` → `opacity 1, translateY(0)` with `var(--duration-fast) var(--ease-out)`
 
 **Item:** `.dropdown-item` — `padding: 8px var(--space-sm); font-size: var(--text-sm); color: var(--text-strong);` hover: `background: var(--fill);`
-**Icone item:** `width: 16px; height: 16px; color: var(--text-weak);`
+**Item icons:** `width: 16px; height: 16px; color: var(--text-weak);`
 **Divider:** `height: 1px; background: var(--stroke-weak); margin: var(--space-2xs) 0;`
-**Item distruttivo:** `color: var(--error);`
+**Destructive item:** `color: var(--error);`
 
 ### Empty State `.empty-state`
 
 **Base:** `text-align: center; padding: var(--space-2xl) var(--space-lg);`
-**Icona:** `width: 64px; height: 64px; color: var(--brand-muted); margin: 0 auto var(--space-sm);`
-**Titolo:** `font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-xs);`
-**Testo:** `color: var(--text-weak); font-size: var(--text-sm); margin-bottom: var(--space-md);`
-Struttura: icona + titolo + descrizione + CTA button.
+**Icon:** `width: 64px; height: 64px; color: var(--brand-muted); margin: 0 auto var(--space-sm);`
+**Title:** `font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-xs);`
+**Text:** `color: var(--text-weak); font-size: var(--text-sm); margin-bottom: var(--space-md);`
+Structure: icon + title + description + CTA button.
 
 ---
 
-## Iconografia
+## Iconography
 
-**Libreria:** Lucide Icons (lucide.dev) — MIT — fork attivo di Feather Icons.
-**Integrazione:** CDN + attributo `data-lucide`.
+**Library:** Lucide Icons (lucide.dev) — MIT — active fork of Feather Icons.
+**Integration:** CDN + `data-lucide` attribute.
 
-### Stile
+### Style
 
-- Outline (mai filled per icone UI)
-- Stroke-width: 1.5px per 24-32px, 2px per 16-20px
+- Outline (never filled for UI icons)
+- Stroke-width: 1.5px for 24-32px, 2px for 16-20px
 - Line cap: `round`
 - Line join: `round`
 - ViewBox: `0 0 24 24`
-- Colore: `currentColor`
+- Color: `currentColor`
 - Fill: `none`
 
-### Dimensioni icone
+### Icon Sizes
 
-| Nome | Classe | Pixel | Stroke |Utilizzo |
+| Name | Class | Pixels | Stroke | Usage |
 |---|---|---|---|---|
-| sm | `.icon-16` | 16px | 2px | Inline con testo, badge, bottoni sm |
-| md | `.icon-20` | 20px | 2px | Alert, toast, bottoni md |
-| default | `.icon-24` | 24px | 1.5px | Navigazione, dropdown, standalone |
-| lg | `.icon-32` | 32px | 1.5px | Card header, sezioni evidenziate |
+| sm | `.icon-16` | 16px | 2px | Inline with text, badges, sm buttons |
+| md | `.icon-20` | 20px | 2px | Alerts, toasts, md buttons |
+| default | `.icon-24` | 24px | 1.5px | Navigation, dropdowns, standalone |
+| lg | `.icon-32` | 32px | 1.5px | Card headers, highlighted sections |
 
-### Colori icone per contesto
+### Icon Colors by Context
 
-| Contesto | Token | Utilizzo |
+| Context | Token | Usage |
 |---|---|---|
-| UI predefinito | `--text-weak` | Navigazione, menu, azioni secondarie |
-| Interattivo | `--brand` | Bottoni primary, link attivi |
-| Su sfondo scuro | `--dark-text-base` | Dark mode |
-| Errore | `--error` | Alert errore, azione distruttiva |
-| Successo | `--success` | Alert/toast successo |
-| Avviso | `--warning` | Alert warning |
-| Info | `--info` | Alert informativo |
-| Disabilitato | `--text-disabled` | Stati disabled |
+| Default UI | `--text-weak` | Navigation, menus, secondary actions |
+| Interactive | `--brand` | Primary buttons, active links |
+| On dark background | `--dark-text-base` | Dark mode |
+| Error | `--error` | Error alerts, destructive actions |
+| Success | `--success` | Success alerts/toasts |
+| Warning | `--warning` | Warning alerts |
+| Info | `--info` | Informational alerts |
+| Disabled | `--text-disabled` | Disabled states |
 
-### Regole icone
+### Icon Rules
 
-- Gap icona-testo nei bottoni/badge: `6px`
-- Posizione nei bottoni: sinistra del testo, centrata verticalmente
-- Dimensione minima: 16px
-- Area di tocco standalone: minimo 40px (padding incluso)
-- Decorative: `aria-hidden="true"` — Significative: `aria-label` descrittivo
-- Mai mischiare con altre librerie. Una sola fonte.
-- Dark mode: stesso set, colore ereditato via `currentColor`
+- Icon-text gap in buttons/badges: `6px`
+- Position in buttons: left of text, vertically centered
+- Minimum size: 16px
+- Standalone touch area: minimum 40px (including padding)
+- Decorative: `aria-hidden="true"` — Meaningful: descriptive `aria-label`
+- Never mix with other libraries. Single source only.
+- Dark mode: same set, color inherited via `currentColor`
 
-### Icone raccomandate per categoria
+### Recommended Icons by Category
 
-**Navigazione:** home, menu, chevron-left, chevron-right, chevron-down, arrow-left, arrow-right, external-link, log-out
+**Navigation:** home, menu, chevron-left, chevron-right, chevron-down, arrow-left, arrow-right, external-link, log-out
 **CRUD:** plus, pencil, trash-2, copy, save, download, upload, refresh-cw
-**Feedback/Stati:** check-circle, alert-circle, alert-triangle, x-circle, info, loader
+**Feedback/States:** check-circle, alert-circle, alert-triangle, x-circle, info, loader
 **Form:** search, eye, eye-off, calendar, clock, filter, sliders-horizontal
-**Comunicazione:** bell, mail, message-square, send
-**Utenti/Account:** user, users, settings, shield, key
-**Dati/AI:** brain, activity, bar-chart-2, trending-up, cpu, database, network, zap, layers
-**Stato vuoto:** inbox, folder-open, file-x, package
+**Communication:** bell, mail, message-square, send
+**Users/Account:** user, users, settings, shield, key
+**Data/AI:** brain, activity, bar-chart-2, trending-up, cpu, database, network, zap, layers
+**Empty state:** inbox, folder-open, file-x, package
 
-### Proporzioni immagini
+### Image Aspect Ratios
 
-| Rapporto | Utilizzo |
+| Ratio | Usage |
 |---|---|
-| 1:1 | Avatar, miniature, icone app |
-| 16:9 | Hero, miniature video, screenshot |
-| 4:3 | Immagini prodotto, illustrazioni funzionalità |
-| 3:2 | Copertine blog, immagini card |
+| 1:1 | Avatars, thumbnails, app icons |
+| 16:9 | Hero, video thumbnails, screenshots |
+| 4:3 | Product images, feature illustrations |
+| 3:2 | Blog covers, card images |
 
 ---
 
-## Regole Globali
+## Global Rules
 
-### Accessibilità
+### Accessibility
 
-- Contrasto testo: minimo 4.5:1 (AA) per corpo, 3:1 per testo grande e non-testo
-- Focus: `outline: 2px solid var(--brand); outline-offset: 2px;` su ogni elemento interattivo
-- Area tocco: minimo 40px, 48px per azioni primarie
-- Mai solo colore per trasmettere significato — abbinare icone, etichette o pattern
-- Rispettare `prefers-reduced-motion` — disabilitare animazioni non essenziali
-- Tutti gli input form: etichette visibili sopra il campo
-- Tutte le immagini: testo alt descrittivo o `role="presentation"`
+- Text contrast: minimum 4.5:1 (AA) for body, 3:1 for large text and non-text
+- Focus: `outline: 2px solid var(--brand); outline-offset: 2px;` on every interactive element
+- Touch area: minimum 40px, 48px for primary actions
+- Never use color alone to convey meaning — pair with icons, labels, or patterns
+- Respect `prefers-reduced-motion` — disable non-essential animations
+- All form inputs: visible labels above the field
+- All images: descriptive alt text or `role="presentation"`
 
-### Voce e Tono UI
+### UI Voice & Tone
 
-| Contesto | Tono | Esempio |
+| Context | Tone | Example |
 |---|---|---|
-| Errore | Calmo, orientato alla soluzione | "Impossibile salvare. Controlla la connessione e riprova." |
-| Successo | Breve, confermativo | "Configurazione salvata." |
-| Stato vuoto | Incoraggiante, orientato all'azione | "Nessun agente configurato. Inizia creando il primo." |
-| Placeholder | Istruttivo, minuscolo | "nome@azienda.it" |
-| Azione distruttiva | Diretto, conseguenze chiare | "Questa azione è irreversibile. Vuoi procedere?" |
-| Caricamento | Breve o assente | "Caricamento..." oppure skeleton senza testo |
+| Error | Calm, solution-oriented | "Unable to save. Check your connection and try again." |
+| Success | Brief, confirmatory | "Settings saved." |
+| Empty state | Encouraging, action-oriented | "No agents configured. Start by creating the first one." |
+| Placeholder | Instructive, lowercase | "name@company.com" |
+| Destructive action | Direct, clear consequences | "This action is irreversible. Do you want to proceed?" |
+| Loading | Brief or absent | "Loading..." or skeleton without text |
 
-### Pattern di Caricamento
+### Loading Patterns
 
-- **Spinner:** per azioni puntuali (salvataggio, submit)
-- **Skeleton:** per contenuto in attesa (testo, liste, card) — shimmer con gradient
-- **Bottone loading:** testo trasparente + spinner sovrapposto bianco
+- **Spinner:** for point-in-time actions (saving, submit)
+- **Skeleton:** for awaited content (text, lists, cards) — shimmer with gradient
+- **Loading button:** transparent text + white spinner overlaid
 
 ### Responsive
 
 ```css
 @media (max-width: 768px) {
-  /* Sidebar nascosta */
+  /* Sidebar hidden */
   /* Main: margin-left 0, padding var(--space-md) */
 }
 ```
 
-### Principi di Design
+### Design Principles
 
-1. **Chiarezza Prima della Decorazione** — Ogni elemento deve meritare il suo posto. Nessun gradiente/ombra/animazione puramente estetico.
-2. **Ritmo Coerente** — Griglia 8pt e scala tipografica con rigore.
-3. **Accessibile per Default** — WCAG AA minimo. Mai solo colore. Focus su ogni interattivo.
-4. **Precisione Organica** — Neutri con sfumatura teal, spazi generosi, curve morbide.
-5. **Rivelazione Progressiva** — Solo ciò che serve a ogni passaggio. Gerarchia e spazi per rivelare complessità.
+1. **Clarity Before Decoration** — Every element must earn its place. No gradient/shadow/animation that is purely aesthetic.
+2. **Consistent Rhythm** — 8pt grid and type scale applied with rigor.
+3. **Accessible by Default** — WCAG AA minimum. Never color alone. Focus on every interactive element.
+4. **Organic Precision** — Teal-tinted neutrals, generous spacing, soft curves.
+5. **Progressive Disclosure** — Only what is needed at each step. Hierarchy and space to reveal complexity.
 
 ---
 
-## Da Non Fare
+## Don'ts
 
-- Mai usare amber/accent per elementi interattivi (conflitto con warning)
-- Mai affidarsi solo al colore per trasmettere significato
-- Mai animazioni puramente decorative
-- Mai animazioni oltre 600ms
-- Mai animazioni che bloccano l'interazione
-- Mai animazioni rapide ripetute
-- Mai movimento non disabilitabile (rispettare `prefers-reduced-motion`)
-- Mai mischiare icone Lucide con altre librerie
-- Mai icone sotto 16px
-- Mai icone filled per UI (solo outline)
-- Mai gradienti/ombre/animazioni usati puramente per estetica
-- Mai mostrare tutto in una volta — rivelare progressivamente
+- Never use amber/accent for interactive elements (conflicts with warning)
+- Never rely on color alone to convey meaning
+- Never purely decorative animations
+- Never animations longer than 600ms
+- Never animations that block interaction
+- Never fast repeated animations
+- Never non-disableable motion (respect `prefers-reduced-motion`)
+- Never mix Lucide icons with other libraries
+- Never icons below 16px
+- Never filled icons for UI (outline only)
+- Never gradients/shadows/animations used purely for aesthetics
+- Never show everything at once — reveal progressively
