@@ -88,7 +88,8 @@
             --dark-bg-base:    hsla(172, 20%, 8%, 1);
             --dark-bg-raised:  hsla(172, 16%, 12%, 1);
             --dark-bg-overlay: hsla(172, 12%, 16%, 1);
-            --dark-brand:      hsla(172, 50%, 60%, 1);
+            --dark-brand:          hsla(172, 50%, 60%, 1);
+            --dark-text-on-brand:  hsla(172, 30%, 15%, 1);
 
             --dark-text-strong:   hsla(172, 15%, 93%, 1);
             --dark-text-base:     hsla(172, 10%, 78%, 1);
@@ -208,6 +209,15 @@
         }
         [data-theme="dark"] .modal {
             box-shadow: none;
+        }
+
+        /* ── Dark Mode: Primary button uses dark text for WCAG contrast on light brand bg ── */
+        [data-theme="dark"] .btn--primary {
+            color: var(--dark-text-on-brand);
+        }
+        [data-theme="dark"] .btn--primary.is-loading::after {
+            border-color: hsla(172, 30%, 15%, 0.3);
+            border-top-color: var(--dark-text-on-brand);
         }
 
         /* ── Reset ── */

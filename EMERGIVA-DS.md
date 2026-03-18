@@ -93,7 +93,8 @@ Decorative only. Never for interactive elements (conflicts with warning states).
 --dark-bg-base:    hsla(172, 20%, 8%, 1);
 --dark-bg-raised:  hsla(172, 16%, 12%, 1);
 --dark-bg-overlay: hsla(172, 12%, 16%, 1);
---dark-brand:      hsla(172, 50%, 60%, 1);
+--dark-brand:          hsla(172, 50%, 60%, 1);
+--dark-text-on-brand:  hsla(172, 30%, 15%, 1);
 
 --dark-text-strong:   hsla(172, 15%, 93%, 1);
 --dark-text-base:     hsla(172, 10%, 78%, 1);
@@ -144,6 +145,7 @@ Decorative only. Never for interactive elements (conflicts with warning states).
 - Dropdown menu: `box-shadow: none; border-color: var(--dark-stroke-strong);`
 - Toast: `box-shadow: none; border: 1px solid var(--dark-stroke-weak);`
 - Modal: `box-shadow: none;`
+- Primary button: `color: var(--dark-text-on-brand);` — dark text on light brand for WCAG AA contrast (7.12:1). Loading spinner uses same token.
 
 ### Shadows
 
@@ -372,6 +374,8 @@ padding: 0 var(--space-lg); /* 32px side margins */
 | focus | `var(--brand)` | `var(--brand)` | white | `outline: 2px solid var(--brand); outline-offset: 2px;` |
 | disabled | `var(--stroke-weak)` | `var(--stroke-weak)` | `var(--text-disabled)` | `cursor: not-allowed;` |
 | loading | `var(--brand)` | `var(--brand)` | transparent | white 16px spinner overlaid, `pointer-events: none;` |
+
+Dark mode override: all states use `color: var(--dark-text-on-brand)` instead of white. Loading spinner also uses `var(--dark-text-on-brand)`.
 
 **Secondary variant `.btn--secondary`:**
 
