@@ -1,143 +1,257 @@
 <!doctype html>
-<html lang="it" data-theme="light">
+<html lang="it" data-theme="light" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Design system Emergiva</title>
   <meta name="description" content="Chi è Emergiva, i suoi colori, i caratteri, il logo e le regole del design system, con un esempio di come si installa e si usa.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design system Emergiva">
+  <meta property="og:description" content="Chi è Emergiva, i suoi colori, i caratteri, il logo e le regole del design system.">
+  <meta property="og:image" content="./logo/emergiva-social-avatar-1080.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
   <link rel="icon" href="./logo/emergiva-favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./logo/emergiva-favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="./logo/emergiva-app-icon-180.png">
+  <meta name="theme-color" content="#F7F7F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)">
+  <!-- <link rel="canonical" href="https://emergiva.github.io/design-system/"> -->
   <script>
     // Tema prima del primo disegno, per evitare il lampo di colore sbagliato.
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("emergiva-theme"); } catch (e) {}
-      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var asked = /[?&]theme=(light|dark)\b/.exec(location.search);
+      var dark = asked ? asked[1] === "dark" : saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700&display=swap">
+  <!-- Ordine: il sistema della pagina (kit), poi i token Emergiva, che vincono sui nomi in comune,
+       poi site.css, che collega i nomi del kit ai token semantici. -->
+  <link rel="stylesheet" href="./assets/system.css">
+  <link rel="stylesheet" href="./assets/ui/cards.css">
+  <link rel="stylesheet" href="./assets/motion/motion.css">
+  <link rel="stylesheet" href="./assets/layout/layout.css">
+  <link rel="stylesheet" href="./assets/diagrams/diagram.css">
   <link rel="stylesheet" href="./emergiva-tokens.css">
   <link rel="stylesheet" href="./site.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="./assets/moments/moments.js">
+  <link rel="modulepreload" href="./assets/moments/lib.js">
+  <link rel="modulepreload" href="./assets/moments/liquid-type/moment.js">
+  <link rel="modulepreload" href="./assets/moments/word-highlight/moment.js">
   <script src="./site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Vai al contenuto</a>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand-link" href="#top" aria-label="Emergiva, torna all'inizio">
-        <img class="logo-light" src="./logo/emergiva-lockup-corrente.svg" alt="" width="127" height="30">
-        <img class="logo-dark" src="./logo/emergiva-lockup-corrente-dark.svg" alt="" width="127" height="30">
-      </a>
-      <nav class="site-nav" aria-label="Sezioni">
-        <ul>
-          <li><a href="#brand">Brand</a></li>
-          <li><a href="#logo">Logo</a></li>
-          <li><a href="#colori">Colori</a></li>
-          <li><a href="#tipografia">Tipografia</a></li>
-          <li><a href="#spazi">Spazi e forme</a></li>
-          <li><a href="#uso">Come si usa</a></li>
-        </ul>
-      </nav>
-      <button class="btn btn-secondary theme-toggle" type="button" data-theme-toggle aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <span data-theme-label>Tema scuro</span>
+<!-- type: software (site-kind software): il design system è uno strumento per sviluppatori.
+     deal: hero centred, nav nav-centre, close close-word, footer footer-statement, rhythm dark-band,
+           buttons arrow, mark arc (sostituito dal logo Emergiva), ground sage (mappato sui token),
+           effect grain-gradient nella cornice dell'hero, con i colori del petrolio.
+     moments: liquid-type nella sezione della tagline (l'acqua che affiora, come nel nome);
+              word-highlight sulla missione (la frase si accende parola per parola).
+     Colori e caratteri vengono da emergiva-tokens.css: nessun valore scritto a mano. -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Vai al contenuto</a>
+    <a class="nav__logo brand-link" href="#top" aria-label="Emergiva, torna all'inizio">
+      <img class="logo-light" src="./logo/emergiva-lockup-corrente.svg" alt="" width="127" height="30">
+      <img class="logo-dark" src="./logo/emergiva-lockup-corrente-dark.svg" alt="" width="127" height="30">
+    </a>
+    <nav class="nav__links" aria-label="Sezioni">
+      <div class="nav__item"><a class="nav__link" href="#brand">Brand</a></div>
+      <div class="nav__item"><a class="nav__link" href="#logo">Logo</a></div>
+      <div class="nav__item"><a class="nav__link" href="#colori">Colori</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tipografia">Tipografia</a></div>
+      <div class="nav__item"><a class="nav__link" href="#spazi">Spazi e forme</a></div>
+      <div class="nav__item"><a class="nav__link" href="#uso">Come si usa</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="theme-moon"><rect width="24" height="24" fill="white"/><circle class="theme-toggle__bite" cx="17" cy="7" r="6" fill="black"/></mask>
+          <circle class="theme-toggle__core" cx="12" cy="12" r="5" mask="url(#theme-moon)"/>
+          <g class="theme-toggle__rays"><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12h2.5M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g>
+        </svg>
+        <span class="sr-only" data-theme-label>Tema scuro</span>
       </button>
+      <a class="btn btn--primary" href="#uso">Installare il pacchetto</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main id="main">
-    <div class="hero" id="top">
-      <div class="wrap">
-        <div class="hero-panel">
-          <img class="hero-logo" src="./logo/emergiva-lockup-bianco.svg" alt="Emergiva" width="260" height="61">
-          <div class="hero-text">
-            <span class="hero-rule" aria-hidden="true"></span>
-            <p class="hero-eyebrow">Design system · v1.1.0</p>
-            <h1>L'intelligenza che emerge.</h1>
-            <p class="hero-lead">Qui trovate chi è Emergiva, i suoi colori, i caratteri e il logo, con le regole per usarli. Anche questa pagina è fatta con il pacchetto: importa i token e li applica.</p>
-            <ul class="hero-links" aria-label="Vai alla sezione">
-              <li><a href="#brand">Brand</a></li>
-              <li><a href="#logo">Logo</a></li>
-              <li><a href="#colori">Colori</a></li>
-              <li><a href="#tipografia">Tipografia</a></li>
-              <li><a href="#spazi">Spazi e forme</a></li>
-              <li><a href="#uso">Come si usa</a></li>
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero hero--centred" id="top" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <p class="pill"><img class="pill__mark" src="./logo/emergiva-mark-pieno.svg" alt="" width="17" height="20"><span>Design system</span><span class="muted">v1.1.0</span></p>
+        <h1 id="hero-h">L'intelligenza che emerge.</h1>
+        <p class="hero__lead">Qui trovate chi è Emergiva, i suoi colori, i caratteri e il logo, con le regole per usarli. Anche questa pagina è fatta con il pacchetto: importa i token e li applica.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#uso">Installare il pacchetto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/emergiva/design-system">Repository</a>
+        </div>
+      </div>
+      <div class="hero__window" data-fx="grain-gradient" data-fx-seed="7" data-fx-params='{"speed":0.25,"contrast":0.35,"tint":0.35,"grain":0.45,"calm":0.2}' role="img" aria-label="La card Archivio fornitori disegnata con i token semantici del pacchetto, accanto ai token che usa">
+        <div class="ly-piece win" aria-hidden="true">
+          <div class="win__bar"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__file">emergiva-tokens.css</span><span class="win__theme" data-theme-name>chiaro</span></div>
+          <div class="win__body">
+            <ul class="win__tokens">
+              <li><span class="win__chip" style="--sw: var(--bg)"></span><code>--bg</code><span>fondo della pagina</span></li>
+              <li><span class="win__chip" style="--sw: var(--surface)"></span><code>--surface</code><span>card, pannelli, callout</span></li>
+              <li><span class="win__chip" style="--sw: var(--text)"></span><code>--text</code><span>testo principale</span></li>
+              <li><span class="win__chip" style="--sw: var(--text-muted)"></span><code>--text-muted</code><span>testo secondario, metadati</span></li>
+              <li><span class="win__chip" style="--sw: var(--border-strong)"></span><code>--border-strong</code><span>contorni di input e controlli</span></li>
+              <li><span class="win__chip" style="--sw: var(--brand-fill)"></span><code>--brand-fill</code><span>pulsanti primari, controlli attivi</span></li>
+              <li><span class="win__chip" style="--sw: var(--status-success)"></span><code>--status-success</code><span>icona di conferma</span></li>
+              <li><span class="win__chip" style="--sw: var(--focus-ring)"></span><code>--focus-ring</code><span>anello di focus</span></li>
             </ul>
+            <div class="win__stage">
+              <div class="win__card">
+                <div class="win__card-head"><b>Archivio fornitori</b><span class="win__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Attivo</span></div>
+                <span class="win__muted">Ultima modifica oggi. Il nome si può cambiare quando volete.</span>
+                <span class="win__label">Nome</span>
+                <span class="win__input">Archivio fornitori</span>
+                <span class="win__actions"><span class="win__btn">Salva</span><span class="win__btn win__btn--ghost">Annulla</span></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </div></div>
+  </section>
 
-    <!-- ============ BRAND ============ -->
-    <section id="brand" aria-labelledby="brand-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="brand-title">Identità del brand</h2>
-        </div>
-        <div class="prose">
+  <!-- ============ BRAND: IL NOME ============ -->
+  <section class="section" id="brand" aria-labelledby="brand-title">
+    <div class="wrap">
 <!-- BRAND:START -->
+      <div class="grid split">
+        <div class="split__text span-6">
+          <h2 id="brand-title">Identità del brand</h2>
           <h3>Il nome</h3>
           <p>Nel 1972 il fisico Philip W. Anderson scrisse «More is different»: quando tante parti semplici interagiscono, l'insieme che formano ha proprietà che nessuna delle parti ha da sola. Una molecola d'acqua non è bagnata, eppure l'acqua scorre. Un neurone non pensa, eppure il cervello ragiona.</p>
           <p>Con le aziende succede lo stesso. Il sapere che le fa andare avanti sta nelle persone, nelle decisioni di ogni giorno e nei passaggi da un ufficio all'altro, più che in un documento o in un programma. Noi lavoriamo lì.</p>
           <p>Il nome viene da <em>emergere</em>, venire alla luce da ciò che c'era già, e dal suffisso <em>-iva</em>, che indica una qualità attiva e continua. Dentro c'è anche <em>sorgiva</em>, l'acqua che nasce dalla terra: il valore affiora dal lavoro del cliente, nessuno lo porta da fuori.</p>
-
-          <h3>La tagline</h3>
-          <blockquote><p>L'intelligenza che emerge.</p></blockquote>
-          <p>Si usa in italiano e riprende l'idea del nome.</p>
-
-          <h3>Visione</h3>
-          <p>Ogni azienda dovrebbe poter lavorare con strumenti costruiti su come lavora davvero, invece di adattarsi a un software pensato per tutti. È la direzione in cui andiamo: strumenti che seguono l'azienda mentre cambia, segnalano da soli i rallentamenti e le eccezioni che si ripetono e lasciano alle persone la scelta di che cosa cambiare.</p>
-
-          <h3>Missione</h3>
-          <p>Portiamo l'intelligenza artificiale nel lavoro quotidiano delle aziende, partendo da come funzionano. Ricostruiamo il lavoro insieme alle persone che lo fanno e lo descriviamo in un'ontologia, che diventa patrimonio dell'azienda. Su questa base costruiamo strumenti su misura: tolgono il lavoro ripetitivo e lasciano alle persone le decisioni e le relazioni.</p>
-
-          <h3>Principi</h3>
-          <ul>
-            <li>Si parte dal lavoro reale. Ogni progetto comincia da casi recenti, guardati insieme a chi li ha seguiti, prima di parlare di tecnologia.</li>
-            <li>Il significato è dell'azienda. Commessa, pratica, piano: queste parole hanno il senso che l'azienda dà loro, e il software si adatta.</li>
-            <li>L'AI propone, le persone decidono. Gli strumenti preparano bozze e suggeriscono; le decisioni che contano restano alle persone.</li>
-            <li>Valore verificabile. Ogni intervento nasce con criteri di verifica concordati e si prova su casi reali.</li>
-            <li>Miglioramento continuo. Con la consegna comincia una fase in cui valutiamo insieme risultati, correzioni ed evoluzioni.</li>
-          </ul>
-
-          <h3>Come lavoriamo</h3>
-          <p>Ogni azienda ha il suo vocabolario: una commessa, un incarico, un costo, con le loro caratteristiche e i legami tra loro. L'ontologia lo mette per iscritto, così che ogni parola abbia un significato preciso e condiviso. Un software pensato per molte aziende fissa questi significati una volta per tutte, e ogni azienda deve adattarsi. Con l'ontologia succede il contrario: è il software ad adattarsi a voi.</p>
-          <p>Il percorso ha sei fasi:</p>
-          <ul>
-            <li>Prediscovery: una prima comprensione del problema e delle priorità.</li>
-            <li>Proposta di intervento: obiettivi, tempi e criteri di verifica, con un primo mockup che rende concreta l'idea.</li>
-            <li>Discovery e preparazione tecnica: ricostruiamo il processo con chi lo fa e definiamo dati, accessi e integrazioni.</li>
-            <li>Sviluppo: la soluzione si costruisce e si verifica un pezzo alla volta su casi reali.</li>
-            <li>Consegna e avvio: lo strumento entra nel lavoro quotidiano e affianchiamo chi lo usa.</li>
-            <li>Miglioramento continuo: valutiamo i risultati e facciamo evolvere gli strumenti.</li>
-          </ul>
-          <p>Vi seguono una o due persone di Emergiva, sempre le stesse dall'analisi all'avvio, e anche dopo.</p>
-          <p>Il testo completo è in <a href="https://github.com/emergiva/design-system/blob/main/docs/brand-identity.md">brand-identity.md</a>. Come scriviamo e come parliamo è in <a href="https://github.com/emergiva/design-system/blob/main/docs/tone-of-voice.md">tone-of-voice.md</a>.</p>
-<!-- BRAND:END -->
+        </div>
+        <div class="frame mark-frame span-6 start-7">
+          <img loading="lazy" class="frame__img mark-frame__img logo-light" src="./logo/emergiva-mark-corrente.svg" alt="Simbolo Emergiva, versione Corrente" width="266" height="307">
+          <img loading="lazy" class="frame__img mark-frame__img logo-dark" src="./logo/emergiva-mark-corrente-dark.svg" alt="Simbolo Emergiva, versione Corrente scura" width="266" height="307">
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ LOGO ============ -->
-    <section id="logo" aria-labelledby="logo-title">
-      <div class="wrap">
+  <!-- ============ BRAND: LA TAGLINE (moment: liquid-type) ============ -->
+  <section class="section statement" id="tagline" aria-label="La tagline">
+    <div class="wrap">
+      <p class="statement__label">La tagline</p>
+      <div class="statement__host" data-moment="liquid-type" data-moment-opts='{"strength": 0.8}'>
+        <blockquote class="tagline"><p class="mo-lt__type">L'intelligenza che emerge.</p></blockquote>
+        <p class="statement__line">Si usa in italiano e riprende l'idea del nome.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BRAND: VISIONE E PRINCIPI ============ -->
+  <section class="section" id="visione" style="--hm: 2" aria-labelledby="visione-title">
+    <div class="wrap">
+      <div class="grid split">
+        <div class="split__text span-6">
+          <h2 id="visione-title">Visione</h2>
+          <p class="t-lead">Ogni azienda dovrebbe poter lavorare con strumenti costruiti su come lavora davvero, invece di adattarsi a un software pensato per tutti. È la direzione in cui andiamo: strumenti che seguono l'azienda mentre cambia, segnalano da soli i rallentamenti e le eccezioni che si ripetono e lasciano alle persone la scelta di che cosa cambiare.</p>
+          <h3>Principi</h3>
+          <ul class="principles">
+            <li><strong>Si parte dal lavoro reale.</strong> Ogni progetto comincia da casi recenti, guardati insieme a chi li ha seguiti, prima di parlare di tecnologia.</li>
+            <li><strong>Il significato è dell'azienda.</strong> Commessa, pratica, piano: queste parole hanno il senso che l'azienda dà loro, e il software si adatta.</li>
+            <li><strong>L'AI propone, le persone decidono.</strong> Gli strumenti preparano bozze e suggeriscono; le decisioni che contano restano alle persone.</li>
+            <li><strong>Valore verificabile.</strong> Ogni intervento nasce con criteri di verifica concordati e si prova su casi reali.</li>
+            <li><strong>Miglioramento continuo.</strong> Con la consegna comincia una fase in cui valutiamo insieme risultati, correzioni ed evoluzioni.</li>
+          </ul>
+        </div>
+        <!-- Componente AI del design system (docs/design-system.md, Componenti AI): il viola propone, il petrolio decide. -->
+        <div class="frame ai-frame span-6 start-7" role="img" aria-label="Un componente AI del design system: la bozza generata ha il bordo Aurora e l'etichetta Generato dall'AI, da verificare; Genera bozza è viola, Accetta è petrolio">
+          <div class="ai-demo" aria-hidden="true">
+            <span class="ai-demo__label"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Generato dall'AI · da verificare</span>
+            <div class="ai-demo__draft">
+              <b>Archivio fornitori</b>
+              <span>Gli strumenti preparano bozze e suggeriscono; le decisioni che contano restano alle persone.</span>
+            </div>
+            <span class="ai-demo__actions">
+              <span class="ai-demo__btn ai-demo__btn--ai"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/></svg>Genera bozza</span>
+              <span class="ai-demo__btn ai-demo__btn--brand">Accetta</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BRAND: MISSIONE (moment: word-highlight) ============ -->
+  <section class="section statement" id="missione" data-moment="word-highlight" aria-labelledby="missione-title">
+    <div class="wrap">
+      <h2 id="missione-title" class="statement__label">Missione</h2>
+      <p class="mo-wh__text">Portiamo l'intelligenza artificiale nel lavoro quotidiano delle aziende, partendo da come funzionano. Ricostruiamo il lavoro insieme alle persone che lo fanno e lo descriviamo in un'<strong>ontologia</strong>, che diventa patrimonio dell'azienda.</p>
+      <p class="statement__line">Su questa base costruiamo strumenti su misura: tolgono il lavoro ripetitivo e lasciano alle persone le decisioni e le relazioni.</p>
+    </div>
+  </section>
+
+  <!-- ============ BRAND: COME LAVORIAMO (dark band) ============ -->
+  <section class="section g2 band" id="lavoro" data-theme="dark" aria-labelledby="lavoro-title">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid split">
+          <div class="split__text span-6">
+            <h2 id="lavoro-title">Come lavoriamo</h2>
+            <p>Ogni azienda ha il suo vocabolario: una commessa, un incarico, un costo, con le loro caratteristiche e i legami tra loro. L'ontologia lo mette per iscritto, così che ogni parola abbia un significato preciso e condiviso. Un software pensato per molte aziende fissa questi significati una volta per tutte, e ogni azienda deve adattarsi. Con l'ontologia succede il contrario: è il software ad adattarsi a voi.</p>
+          </div>
+          <div class="panel dg-panel span-6 start-7">
+            <div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "L'ontologia al centro, con le parole dell'azienda attorno: commessa, incarico, costo, pratica, piano.", "center": {"label": "Ontologia"}, "spokes": [{"label": "Commessa"}, {"label": "Incarico"}, {"label": "Costo"}, {"label": "Pratica"}, {"label": "Piano"}], "motion": {"cycle": 3.2}}</script></div>
+          </div>
+        </div>
+      </div>
+      <div class="group phases-group">
+        <h3>Il percorso ha sei fasi:</h3>
+        <ol class="phases">
+          <li><b>Prediscovery:</b> una prima comprensione del problema e delle priorità.</li>
+          <li><b>Proposta di intervento:</b> obiettivi, tempi e criteri di verifica, con un primo mockup che rende concreta l'idea.</li>
+          <li><b>Discovery e preparazione tecnica:</b> ricostruiamo il processo con chi lo fa e definiamo dati, accessi e integrazioni.</li>
+          <li><b>Sviluppo:</b> la soluzione si costruisce e si verifica un pezzo alla volta su casi reali.</li>
+          <li><b>Consegna e avvio:</b> lo strumento entra nel lavoro quotidiano e affianchiamo chi lo usa.</li>
+          <li><b>Miglioramento continuo:</b> valutiamo i risultati e facciamo evolvere gli strumenti.</li>
+        </ol>
+        <div class="phases-foot">
+          <p>Vi seguono una o due persone di Emergiva, sempre le stesse dall'analisi all'avvio, e anche dopo.</p>
+          <p class="muted">Il testo completo è in <a href="https://github.com/emergiva/design-system/blob/main/docs/brand-identity.md">brand-identity.md</a>. Come scriviamo e come parliamo è in <a href="https://github.com/emergiva/design-system/blob/main/docs/tone-of-voice.md">tone-of-voice.md</a>.</p>
+        </div>
+      </div>
+<!-- BRAND:END -->
+    </div>
+  </section>
+
+  <!-- ============ LOGO ============ -->
+  <section class="section g2" id="logo" aria-labelledby="logo-title">
+    <div class="wrap">
+      <div class="group">
         <div class="section-head">
           <h2 id="logo-title">Logo</h2>
           <p>Cinque petali attorno a un nucleo esagonale. La versione principale si chiama Corrente: il simbolo ha un gradiente di petrolio, la scritta è in grafite.</p>
         </div>
-
         <ul class="logo-grid">
           <li class="card logo-item">
             <div class="logo-stage on-light">
-              <img class="lockup" src="./logo/emergiva-lockup-corrente.svg" alt="Logo Emergiva, versione Corrente" width="220" height="52">
+              <img loading="lazy" class="lockup" src="./logo/emergiva-lockup-corrente.svg" alt="Logo Emergiva, versione Corrente" width="220" height="52">
             </div>
             <div class="logo-meta">
-              <h4>Corrente</h4>
+              <h3>Corrente</h3>
               <p>La versione principale. Si usa da 32 px in su.</p>
               <ul class="downloads">
                 <li><a href="./logo/emergiva-lockup-corrente.svg" download>SVG</a></li>
@@ -147,13 +261,12 @@
               </ul>
             </div>
           </li>
-
           <li class="card logo-item">
             <div class="logo-stage on-dark" data-theme="dark">
-              <img class="lockup" src="./logo/emergiva-lockup-corrente-dark.svg" alt="Logo Emergiva, versione Corrente scura" width="220" height="52">
+              <img loading="lazy" class="lockup" src="./logo/emergiva-lockup-corrente-dark.svg" alt="Logo Emergiva, versione Corrente scura" width="220" height="52">
             </div>
             <div class="logo-meta">
-              <h4>Corrente scura</h4>
+              <h3>Corrente scura</h3>
               <p>Per i fondi scuri. La scritta è avorio.</p>
               <ul class="downloads">
                 <li><a href="./logo/emergiva-lockup-corrente-dark.svg" download>SVG</a></li>
@@ -162,13 +275,12 @@
               </ul>
             </div>
           </li>
-
           <li class="card logo-item">
             <div class="logo-stage on-light">
-              <img class="lockup" src="./logo/emergiva-lockup-pieno.svg" alt="Logo Emergiva, versione Pieno" width="220" height="52">
+              <img loading="lazy" class="lockup" src="./logo/emergiva-lockup-pieno.svg" alt="Logo Emergiva, versione Pieno" width="220" height="52">
             </div>
             <div class="logo-meta">
-              <h4>Pieno</h4>
+              <h3>Pieno</h3>
               <p>Tutto in petrolio. Sotto i 32 px, nella stampa a un colore, nel ricamo e nei timbri.</p>
               <ul class="downloads">
                 <li><a href="./logo/emergiva-lockup-pieno.svg" download>SVG</a></li>
@@ -176,13 +288,12 @@
               </ul>
             </div>
           </li>
-
           <li class="card logo-item">
             <div class="logo-stage on-brand">
-              <img class="lockup" src="./logo/emergiva-lockup-bianco.svg" alt="Logo Emergiva, versione Bianco" width="220" height="52">
+              <img loading="lazy" class="lockup" src="./logo/emergiva-lockup-bianco.svg" alt="Logo Emergiva, versione Bianco" width="220" height="52">
             </div>
             <div class="logo-meta">
-              <h4>Bianco</h4>
+              <h3>Bianco</h3>
               <p>Sul petrolio pieno, sul gradiente dei fondi e sulle foto scure.</p>
               <ul class="downloads">
                 <li><a href="./logo/emergiva-lockup-bianco.svg" download>SVG</a></li>
@@ -191,175 +302,161 @@
               </ul>
             </div>
           </li>
-
-          <li class="card logo-item">
-            <div class="logo-stage on-light">
-              <img class="lockup" src="./logo/emergiva-lockup-nero.svg" alt="Logo Emergiva, versione Nero" width="220" height="52">
-            </div>
-            <div class="logo-meta">
-              <h4>Nero</h4>
-              <p>Fotocopie e timbri a un colore su fondo chiaro.</p>
-              <ul class="downloads">
-                <li><a href="./logo/emergiva-lockup-nero.svg" download>SVG</a></li>
-                <li><a href="./logo/emergiva-mark-nero.svg" download>Simbolo SVG</a></li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="card logo-item">
-            <div class="logo-stage on-surface">
-              <img class="app-icon" src="./logo/emergiva-app-icon.svg" alt="Icona app Emergiva" width="96" height="96">
-            </div>
-            <div class="logo-meta">
-              <h4>Icona app</h4>
-              <p>Simbolo bianco sul gradiente Corrente. Gli angoli li arrotonda il sistema operativo.</p>
-              <ul class="downloads">
-                <li><a href="./logo/emergiva-app-icon.svg" download>SVG</a></li>
-                <li><a href="./logo/emergiva-app-icon-1024.png" download>PNG 1024</a></li>
-                <li><a href="./logo/emergiva-app-icon-512.png" download>512</a></li>
-                <li><a href="./logo/emergiva-app-icon-192.png" download>192</a></li>
-                <li><a href="./logo/emergiva-app-icon-180.png" download>180</a></li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="card logo-item">
-            <div class="logo-stage on-surface">
-              <img class="app-icon" src="./logo/emergiva-app-icon-dark.svg" alt="Icona app Emergiva, variante scura" width="96" height="96">
-            </div>
-            <div class="logo-meta">
-              <h4>Icona app scura</h4>
-              <p>Simbolo Corrente scuro su fondo nero.</p>
-              <ul class="downloads">
-                <li><a href="./logo/emergiva-app-icon-dark.svg" download>SVG</a></li>
-                <li><a href="./logo/emergiva-app-icon-dark-1024.png" download>PNG 1024</a></li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="card logo-item">
-            <div class="logo-stage on-light">
-              <div class="favicon-row">
-                <img src="./logo/emergiva-favicon.svg" alt="Favicon Emergiva a 32 px" width="32" height="32">
-                <img src="./logo/emergiva-favicon.svg" alt="Favicon Emergiva a 16 px" width="16" height="16">
-              </div>
-            </div>
-            <div class="logo-meta">
-              <h4>Favicon</h4>
-              <p>Il simbolo pieno, qui a 32 e 16 px.</p>
-              <ul class="downloads">
-                <li><a href="./logo/emergiva-favicon.svg" download>SVG</a></li>
-                <li><a href="./logo/emergiva-favicon-32.png" download>PNG 32</a></li>
-                <li><a href="./logo/emergiva-favicon-16.png" download>PNG 16</a></li>
-              </ul>
-            </div>
-          </li>
         </ul>
-
-        <div class="sub rules">
-          <div>
-            <h3>Spazio e dimensioni</h3>
-            <p>Attorno al logo con la scritta resta libero, su ogni lato, almeno lo spazio della sua E maiuscola. Attorno al simbolo da solo, un quarto della sua larghezza.</p>
-            <div class="table-wrap">
-              <table>
-                <caption>Dimensioni minime</caption>
-                <thead>
-                  <tr><th scope="col">Versione</th><th scope="col">Schermo</th><th scope="col">Stampa</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Logo con scritta</td><td>120 px di larghezza</td><td>30 mm</td></tr>
-                  <tr><td>Simbolo Corrente</td><td>32 px</td><td>10 mm</td></tr>
-                  <tr><td>Simbolo pieno</td><td>16 px</td><td>6 mm</td></tr>
-                </tbody>
-              </table>
+      </div>
+      <ul class="logo-grid">
+        <li class="card logo-item">
+          <div class="logo-stage on-light">
+            <img loading="lazy" class="lockup" src="./logo/emergiva-lockup-nero.svg" alt="Logo Emergiva, versione Nero" width="220" height="52">
+          </div>
+          <div class="logo-meta">
+            <h3>Nero</h3>
+            <p>Fotocopie e timbri a un colore su fondo chiaro.</p>
+            <ul class="downloads">
+              <li><a href="./logo/emergiva-lockup-nero.svg" download>SVG</a></li>
+              <li><a href="./logo/emergiva-mark-nero.svg" download>Simbolo SVG</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="card logo-item">
+          <div class="logo-stage on-surface">
+            <img loading="lazy" class="app-icon" src="./logo/emergiva-app-icon.svg" alt="Icona app Emergiva" width="96" height="96">
+          </div>
+          <div class="logo-meta">
+            <h3>Icona app</h3>
+            <p>Simbolo bianco sul gradiente Corrente. Gli angoli li arrotonda il sistema operativo.</p>
+            <ul class="downloads">
+              <li><a href="./logo/emergiva-app-icon.svg" download>SVG</a></li>
+              <li><a href="./logo/emergiva-app-icon-1024.png" download>PNG 1024</a></li>
+              <li><a href="./logo/emergiva-app-icon-512.png" download>512</a></li>
+              <li><a href="./logo/emergiva-app-icon-192.png" download>192</a></li>
+              <li><a href="./logo/emergiva-app-icon-180.png" download>180</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="card logo-item">
+          <div class="logo-stage on-surface">
+            <img loading="lazy" class="app-icon" src="./logo/emergiva-app-icon-dark.svg" alt="Icona app Emergiva, variante scura" width="96" height="96">
+          </div>
+          <div class="logo-meta">
+            <h3>Icona app scura</h3>
+            <p>Simbolo Corrente scuro su fondo nero.</p>
+            <ul class="downloads">
+              <li><a href="./logo/emergiva-app-icon-dark.svg" download>SVG</a></li>
+              <li><a href="./logo/emergiva-app-icon-dark-1024.png" download>PNG 1024</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="card logo-item">
+          <div class="logo-stage on-light">
+            <div class="favicon-row">
+              <img loading="lazy" src="./logo/emergiva-favicon.svg" alt="Favicon Emergiva a 32 px" width="32" height="32">
+              <img loading="lazy" src="./logo/emergiva-favicon.svg" alt="Favicon Emergiva a 16 px" width="16" height="16">
             </div>
           </div>
-          <div>
-            <h3>Da evitare</h3>
-            <ul>
-              <li>Deformare, ruotare o inclinare il logo.</li>
-              <li>Cambiare i colori, anche solo della E o di un petalo. Nel logo l'oro non c'è.</li>
-              <li>Aggiungere ombre, contorni o bagliori.</li>
-              <li>Mettere Corrente sul petrolio, sul gradiente o su una foto. Lì va il Bianco.</li>
-              <li>Usare Corrente sotto i 32 px. Lì va il Pieno.</li>
-              <li>Chiudere il logo in una forma o in un riquadro. Fa eccezione solo l'icona app.</li>
+          <div class="logo-meta">
+            <h3>Favicon</h3>
+            <p>Il simbolo pieno, qui a 32 e 16 px.</p>
+            <ul class="downloads">
+              <li><a href="./logo/emergiva-favicon.svg" download>SVG</a></li>
+              <li><a href="./logo/emergiva-favicon-32.png" download>PNG 32</a></li>
+              <li><a href="./logo/emergiva-favicon-16.png" download>PNG 16</a></li>
             </ul>
-            <p>Le regole complete sono in <a href="https://github.com/emergiva/design-system/blob/v1.1.0/docs/logo.md">docs/logo.md</a>.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ LOGO: REGOLE ============ -->
+  <section class="section" id="logo-regole" style="--hm: 2" aria-labelledby="regole-title">
+    <div class="wrap">
+      <div class="grid split">
+        <div class="split__text span-6">
+          <h2 id="regole-title">Spazio e dimensioni</h2>
+          <p>Attorno al logo con la scritta resta libero, su ogni lato, almeno lo spazio della sua E maiuscola. Attorno al simbolo da solo, un quarto della sua larghezza.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Dimensioni minime</caption>
+              <thead>
+                <tr><th scope="col">Versione</th><th scope="col">Schermo</th><th scope="col">Stampa</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Logo con scritta</td><td>120 px di larghezza</td><td>30 mm</td></tr>
+                <tr><td>Simbolo Corrente</td><td>32 px</td><td>10 mm</td></tr>
+                <tr><td>Simbolo pieno</td><td>16 px</td><td>6 mm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Da evitare</h3>
+          <ul class="rules-list">
+            <li>Deformare, ruotare o inclinare il logo.</li>
+            <li>Cambiare i colori, anche solo della E o di un petalo. Nel logo l'oro non c'è.</li>
+            <li>Aggiungere ombre, contorni o bagliori.</li>
+            <li>Mettere Corrente sul petrolio, sul gradiente o su una foto. Lì va il Bianco.</li>
+            <li>Usare Corrente sotto i 32 px. Lì va il Pieno.</li>
+            <li>Chiudere il logo in una forma o in un riquadro. Fa eccezione solo l'icona app.</li>
+          </ul>
+          <p class="muted">Le regole complete sono in <a href="https://github.com/emergiva/design-system/blob/v1.1.0/docs/logo.md">docs/logo.md</a>.</p>
+        </div>
+        <div class="frame space-frame span-6 start-7" role="img" aria-label="Il logo Corrente con la sua area di rispetto: su ogni lato, lo spazio della E maiuscola">
+          <div class="clear-space" aria-hidden="true">
+            <span class="clear-space__box">
+              <img loading="lazy" class="logo-light" src="./logo/emergiva-lockup-corrente.svg" alt="" width="320" height="76">
+              <img loading="lazy" class="logo-dark" src="./logo/emergiva-lockup-corrente-dark.svg" alt="" width="320" height="76">
+            </span>
+            <span class="clear-space__x clear-space__x--top">x</span>
+            <span class="clear-space__x clear-space__x--left">x</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ COLORI ============ -->
-    <section id="colori" aria-labelledby="colori-title">
-      <div class="wrap">
+  <!-- ============ COLORI: PALETTE ============ -->
+  <section class="section g2" id="colori" aria-labelledby="colori-title">
+    <div class="wrap">
+      <div class="group">
         <div class="section-head">
           <h2 id="colori-title">Colori</h2>
           <p>I colori stanno su due livelli: i primitivi, cioè i valori della palette, e i token semantici, che dicono a che cosa serve un colore e cambiano con il tema. Nel codice si usano solo i token semantici.</p>
+          <p class="note">I campioni leggono i valori dal CSS: se cambiate tema, cambiano anche i valori dei token.</p>
         </div>
-        <p class="note">I campioni leggono i valori dal CSS: se cambiate tema, cambiano anche i valori dei token.</p>
-
         <div class="sub">
           <h3>Palette</h3>
           <p>Sono i valori di partenza. Non cambiano con il tema e si mostrano qui solo come riferimento: nei componenti non si usano.</p>
-          <div class="swatch-group">
+        </div>
+        <div class="swatch-group">
+          <div class="swatch-group__head">
             <h4>Petrolio</h4>
             <p>Il colore del brand. Su fondo scuro tutta la scala sale di un gradino.</p>
-            <p class="scale-label">Su chiaro</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--p-petrolio-deep)"><span class="swatch-chip"></span><code>--p-petrolio-deep</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-low)"><span class="swatch-chip"></span><code>--p-petrolio-low</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-base)"><span class="swatch-chip"></span><code>--p-petrolio-base</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-high)"><span class="swatch-chip"></span><code>--p-petrolio-high</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-top)"><span class="swatch-chip"></span><code>--p-petrolio-top</code><span class="swatch-hex" data-hex></span></li>
-            </ul>
-            <p class="scale-label">Su scuro</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--p-petrolio-dark-deep)"><span class="swatch-chip"></span><code>--p-petrolio-dark-deep</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-dark-low)"><span class="swatch-chip"></span><code>--p-petrolio-dark-low</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-dark-base)"><span class="swatch-chip"></span><code>--p-petrolio-dark-base</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-dark-high)"><span class="swatch-chip"></span><code>--p-petrolio-dark-high</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-petrolio-dark-top)"><span class="swatch-chip"></span><code>--p-petrolio-dark-top</code><span class="swatch-hex" data-hex></span></li>
-            </ul>
           </div>
+          <p class="scale-label">Su chiaro</p>
+          <ul class="swatches ramp">
+            <li class="swatch" style="--sw: var(--p-petrolio-deep)"><span class="swatch-chip"></span><code>--p-petrolio-deep</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-low)"><span class="swatch-chip"></span><code>--p-petrolio-low</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-base)"><span class="swatch-chip"></span><code>--p-petrolio-base</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-high)"><span class="swatch-chip"></span><code>--p-petrolio-high</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-top)"><span class="swatch-chip"></span><code>--p-petrolio-top</code><span class="swatch-hex" data-hex></span></li>
+          </ul>
+          <p class="scale-label">Su scuro</p>
+          <ul class="swatches ramp">
+            <li class="swatch" style="--sw: var(--p-petrolio-dark-deep)"><span class="swatch-chip"></span><code>--p-petrolio-dark-deep</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-dark-low)"><span class="swatch-chip"></span><code>--p-petrolio-dark-low</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-dark-base)"><span class="swatch-chip"></span><code>--p-petrolio-dark-base</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-dark-high)"><span class="swatch-chip"></span><code>--p-petrolio-dark-high</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-petrolio-dark-top)"><span class="swatch-chip"></span><code>--p-petrolio-dark-top</code><span class="swatch-hex" data-hex></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="group">
+        <div class="swatch-row">
           <div class="swatch-group">
             <h4>Oro</h4>
             <ul class="swatches">
               <li class="swatch" style="--sw: var(--p-oro)"><span class="swatch-chip"></span><code>--p-oro</code><span class="swatch-hex" data-hex></span><span class="swatch-use">accent su chiaro</span></li>
               <li class="swatch" style="--sw: var(--p-oro-scuro)"><span class="swatch-chip"></span><code>--p-oro-scuro</code><span class="swatch-hex" data-hex></span><span class="swatch-use">accent come testo su chiaro</span></li>
               <li class="swatch" style="--sw: var(--p-oro-dark)"><span class="swatch-chip"></span><code>--p-oro-dark</code><span class="swatch-hex" data-hex></span><span class="swatch-use">accent su scuro</span></li>
-            </ul>
-          </div>
-          <div class="swatch-group">
-            <h4>Neutri</h4>
-            <p class="scale-label">Chiari</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--p-bianco)"><span class="swatch-chip"></span><code>--p-bianco</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-carta)"><span class="swatch-chip"></span><code>--p-carta</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-bordo)"><span class="swatch-chip"></span><code>--p-bordo</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-bordo-forte)"><span class="swatch-chip"></span><code>--p-bordo-forte</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-grigio)"><span class="swatch-chip"></span><code>--p-grigio</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-grafite)"><span class="swatch-chip"></span><code>--p-grafite</code><span class="swatch-hex" data-hex></span></li>
-            </ul>
-            <p class="scale-label">Scuri</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--p-nero)"><span class="swatch-chip"></span><code>--p-nero</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-nero-superficie)"><span class="swatch-chip"></span><code>--p-nero-superficie</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-nero-bordo)"><span class="swatch-chip"></span><code>--p-nero-bordo</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-nero-bordo-forte)"><span class="swatch-chip"></span><code>--p-nero-bordo-forte</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-grigio-chiaro)"><span class="swatch-chip"></span><code>--p-grigio-chiaro</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-avorio)"><span class="swatch-chip"></span><code>--p-avorio</code><span class="swatch-hex" data-hex></span></li>
-              <li class="swatch" style="--sw: var(--p-avorio-testo)"><span class="swatch-chip"></span><code>--p-avorio-testo</code><span class="swatch-hex" data-hex></span></li>
-            </ul>
-          </div>
-          <div class="swatch-group">
-            <h4>Stati</h4>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--p-rosso)"><span class="swatch-chip"></span><code>--p-rosso</code><span class="swatch-hex" data-hex></span><span class="swatch-use">errore su chiaro</span></li>
-              <li class="swatch" style="--sw: var(--p-rosso-dark)"><span class="swatch-chip"></span><code>--p-rosso-dark</code><span class="swatch-hex" data-hex></span><span class="swatch-use">errore su scuro</span></li>
-              <li class="swatch" style="--sw: var(--p-ambra)"><span class="swatch-chip"></span><code>--p-ambra</code><span class="swatch-hex" data-hex></span><span class="swatch-use">avviso su chiaro</span></li>
-              <li class="swatch" style="--sw: var(--p-ambra-scuro)"><span class="swatch-chip"></span><code>--p-ambra-scuro</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di avviso su chiaro</span></li>
-              <li class="swatch" style="--sw: var(--p-ambra-dark)"><span class="swatch-chip"></span><code>--p-ambra-dark</code><span class="swatch-hex" data-hex></span><span class="swatch-use">avviso su scuro</span></li>
             </ul>
           </div>
           <div class="swatch-group">
@@ -370,158 +467,210 @@
             </ul>
           </div>
         </div>
-
-        <div class="sub">
-          <h3>Token semantici</h3>
-          <p>Sono i nomi da usare nel codice. Nel tema scuro quasi tutti puntano a un primitivo diverso.</p>
-          <div class="swatch-group">
-            <h4>Fondi e testo</h4>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--bg)"><span class="swatch-chip"></span><code>--bg</code><span class="swatch-hex" data-hex></span><span class="swatch-use">fondo della pagina</span></li>
-              <li class="swatch" style="--sw: var(--surface)"><span class="swatch-chip"></span><code>--surface</code><span class="swatch-hex" data-hex></span><span class="swatch-use">card, pannelli, callout</span></li>
-              <li class="swatch" style="--sw: var(--border)"><span class="swatch-chip"></span><code>--border</code><span class="swatch-hex" data-hex></span><span class="swatch-use">divisori e bordi decorativi</span></li>
-              <li class="swatch" style="--sw: var(--border-strong)"><span class="swatch-chip"></span><code>--border-strong</code><span class="swatch-hex" data-hex></span><span class="swatch-use">contorni di input e controlli</span></li>
-              <li class="swatch" style="--sw: var(--text)"><span class="swatch-chip"></span><code>--text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo principale</span></li>
-              <li class="swatch" style="--sw: var(--text-muted)"><span class="swatch-chip"></span><code>--text-muted</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo secondario, metadati</span></li>
-              <li class="swatch" style="--sw: var(--logo-wordmark)"><span class="swatch-chip"></span><code>--logo-wordmark</code><span class="swatch-hex" data-hex></span><span class="swatch-use">scritta del logo</span></li>
-            </ul>
-          </div>
-          <div class="swatch-group">
-            <h4>Brand</h4>
-            <p>Le azioni sono sempre in petrolio. I fondi pieni restano uguali nei due temi, con il testo bianco.</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--brand)"><span class="swatch-chip"></span><code>--brand</code><span class="swatch-hex" data-hex></span><span class="swatch-use">link, icone, focus</span></li>
-              <li class="swatch" style="--sw: var(--brand-hover)"><span class="swatch-chip"></span><code>--brand-hover</code><span class="swatch-hex" data-hex></span><span class="swatch-use">link in hover</span></li>
-              <li class="swatch" style="--sw: var(--brand-fill)"><span class="swatch-chip"></span><code>--brand-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">pulsanti primari, controlli attivi</span></li>
-              <li class="swatch" style="--sw: var(--brand-fill-hover)"><span class="swatch-chip"></span><code>--brand-fill-hover</code><span class="swatch-hex" data-hex></span><span class="swatch-use">pulsanti primari in hover</span></li>
-              <li class="swatch" style="--sw: var(--text-on-brand-fill)"><span class="swatch-chip"></span><code>--text-on-brand-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo sui pulsanti primari</span></li>
-              <li class="swatch" style="--sw: var(--brand-surface)"><span class="swatch-chip"></span><code>--brand-surface</code><span class="swatch-hex" data-hex></span><span class="swatch-use">fondi pieni: slide, banner, copertine</span></li>
-              <li class="swatch" style="--sw: var(--brand-surface-gradient)"><span class="swatch-chip"></span><code>--brand-surface-gradient</code><span class="swatch-hex" data-hex></span><span class="swatch-use">gradiente dei fondi pieni</span></li>
-              <li class="swatch" style="--sw: var(--text-on-brand-surface)"><span class="swatch-chip"></span><code>--text-on-brand-surface</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo e logo sui fondi pieni</span></li>
-              <li class="swatch" style="--sw: var(--focus-ring)"><span class="swatch-chip"></span><code>--focus-ring</code><span class="swatch-hex" data-hex></span><span class="swatch-use">anello di focus</span></li>
-            </ul>
-          </div>
-          <div class="swatch-group">
-            <h4>Accent</h4>
-            <p>Un solo punto d'oro per vista. Non si usa per pulsanti, link o fondi di sezione, e su chiaro non fa da testo.</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--accent)"><span class="swatch-chip"></span><code>--accent</code><span class="swatch-hex" data-hex></span><span class="swatch-use">grafica, dati, evidenziazioni</span></li>
-              <li class="swatch" style="--sw: var(--accent-text)"><span class="swatch-chip"></span><code>--accent-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">oro usato come testo</span></li>
-              <li class="swatch" style="--sw: var(--text-on-accent)"><span class="swatch-chip"></span><code>--text-on-accent</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo su un'etichetta oro</span></li>
-            </ul>
-          </div>
-          <div class="swatch-group">
-            <h4>Stati</h4>
-            <p>Lo stato si dice sempre con un'icona e un testo, mai con il solo colore.</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--status-success)"><span class="swatch-chip"></span><code>--status-success</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona di conferma</span></li>
-              <li class="swatch" style="--sw: var(--status-success-text)"><span class="swatch-chip"></span><code>--status-success-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di conferma</span></li>
-              <li class="swatch" style="--sw: var(--status-error)"><span class="swatch-chip"></span><code>--status-error</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona di errore</span></li>
-              <li class="swatch" style="--sw: var(--status-error-text)"><span class="swatch-chip"></span><code>--status-error-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di errore</span></li>
-              <li class="swatch" style="--sw: var(--status-warning)"><span class="swatch-chip"></span><code>--status-warning</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona di avviso</span></li>
-              <li class="swatch" style="--sw: var(--status-warning-text)"><span class="swatch-chip"></span><code>--status-warning-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di avviso</span></li>
-              <li class="swatch" style="--sw: var(--status-info)"><span class="swatch-chip"></span><code>--status-info</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona informativa</span></li>
-              <li class="swatch" style="--sw: var(--status-info-text)"><span class="swatch-chip"></span><code>--status-info-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo informativo</span></li>
-            </ul>
-          </div>
-          <div class="swatch-group">
-            <h4>AI</h4>
-            <p>Il viola si usa solo nei componenti AI, sempre con l'icona della scintilla. Quello che decide una persona resta in petrolio.</p>
-            <ul class="swatches">
-              <li class="swatch" style="--sw: var(--ai)"><span class="swatch-chip"></span><code>--ai</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icone ed etichette AI</span></li>
-              <li class="swatch" style="--sw: var(--ai-text)"><span class="swatch-chip"></span><code>--ai-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo AI</span></li>
-              <li class="swatch" style="--sw: var(--ai-fill)"><span class="swatch-chip"></span><code>--ai-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">pulsanti delle azioni AI</span></li>
-              <li class="swatch" style="--sw: var(--text-on-ai-fill)"><span class="swatch-chip"></span><code>--text-on-ai-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo sui pulsanti AI</span></li>
-              <li class="swatch" style="--sw: var(--ai-gradient)"><span class="swatch-chip"></span><code>--ai-gradient</code><span class="swatch-hex" data-hex></span><span class="swatch-use">Aurora: bordi e caricamenti</span></li>
-              <li class="swatch" style="--sw: var(--ai-orb)"><span class="swatch-chip"></span><code>--ai-orb</code><span class="swatch-hex" data-hex></span><span class="swatch-use">orb mentre l'AI lavora</span></li>
-            </ul>
-          </div>
+        <div class="swatch-group">
+          <h4>Neutri</h4>
+          <p class="scale-label">Chiari</p>
+          <ul class="swatches ramp">
+            <li class="swatch" style="--sw: var(--p-bianco)"><span class="swatch-chip"></span><code>--p-bianco</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-carta)"><span class="swatch-chip"></span><code>--p-carta</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-bordo)"><span class="swatch-chip"></span><code>--p-bordo</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-bordo-forte)"><span class="swatch-chip"></span><code>--p-bordo-forte</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-grigio)"><span class="swatch-chip"></span><code>--p-grigio</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-grafite)"><span class="swatch-chip"></span><code>--p-grafite</code><span class="swatch-hex" data-hex></span></li>
+          </ul>
+          <p class="scale-label">Scuri</p>
+          <ul class="swatches ramp">
+            <li class="swatch" style="--sw: var(--p-nero)"><span class="swatch-chip"></span><code>--p-nero</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-nero-superficie)"><span class="swatch-chip"></span><code>--p-nero-superficie</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-nero-bordo)"><span class="swatch-chip"></span><code>--p-nero-bordo</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-nero-bordo-forte)"><span class="swatch-chip"></span><code>--p-nero-bordo-forte</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-grigio-chiaro)"><span class="swatch-chip"></span><code>--p-grigio-chiaro</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-avorio)"><span class="swatch-chip"></span><code>--p-avorio</code><span class="swatch-hex" data-hex></span></li>
+            <li class="swatch" style="--sw: var(--p-avorio-testo)"><span class="swatch-chip"></span><code>--p-avorio-testo</code><span class="swatch-hex" data-hex></span></li>
+          </ul>
+        </div>
+        <div class="swatch-group">
+          <h4>Stati</h4>
+          <ul class="swatches">
+            <li class="swatch" style="--sw: var(--p-rosso)"><span class="swatch-chip"></span><code>--p-rosso</code><span class="swatch-hex" data-hex></span><span class="swatch-use">errore su chiaro</span></li>
+            <li class="swatch" style="--sw: var(--p-rosso-dark)"><span class="swatch-chip"></span><code>--p-rosso-dark</code><span class="swatch-hex" data-hex></span><span class="swatch-use">errore su scuro</span></li>
+            <li class="swatch" style="--sw: var(--p-ambra)"><span class="swatch-chip"></span><code>--p-ambra</code><span class="swatch-hex" data-hex></span><span class="swatch-use">avviso su chiaro</span></li>
+            <li class="swatch" style="--sw: var(--p-ambra-scuro)"><span class="swatch-chip"></span><code>--p-ambra-scuro</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di avviso su chiaro</span></li>
+            <li class="swatch" style="--sw: var(--p-ambra-dark)"><span class="swatch-chip"></span><code>--p-ambra-dark</code><span class="swatch-hex" data-hex></span><span class="swatch-use">avviso su scuro</span></li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ TIPOGRAFIA ============ -->
-    <section id="tipografia" aria-labelledby="tipografia-title">
-      <div class="wrap">
+  <!-- ============ COLORI: TOKEN SEMANTICI ============ -->
+  <section class="section g2" id="token" aria-labelledby="token-title">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="token-title">Token semantici</h2>
+          <p>Sono i nomi da usare nel codice. Nel tema scuro quasi tutti puntano a un primitivo diverso.</p>
+        </div>
+        <div class="swatch-group">
+          <h3>Fondi e testo</h3>
+          <ul class="swatches tokens">
+            <li class="swatch" style="--sw: var(--bg)"><span class="swatch-chip"></span><code>--bg</code><span class="swatch-hex" data-hex></span><span class="swatch-use">fondo della pagina</span></li>
+            <li class="swatch" style="--sw: var(--surface)"><span class="swatch-chip"></span><code>--surface</code><span class="swatch-hex" data-hex></span><span class="swatch-use">card, pannelli, callout</span></li>
+            <li class="swatch" style="--sw: var(--border)"><span class="swatch-chip"></span><code>--border</code><span class="swatch-hex" data-hex></span><span class="swatch-use">divisori e bordi decorativi</span></li>
+            <li class="swatch" style="--sw: var(--border-strong)"><span class="swatch-chip"></span><code>--border-strong</code><span class="swatch-hex" data-hex></span><span class="swatch-use">contorni di input e controlli</span></li>
+            <li class="swatch" style="--sw: var(--text)"><span class="swatch-chip"></span><code>--text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo principale</span></li>
+            <li class="swatch" style="--sw: var(--text-muted)"><span class="swatch-chip"></span><code>--text-muted</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo secondario, metadati</span></li>
+            <li class="swatch" style="--sw: var(--logo-wordmark)"><span class="swatch-chip"></span><code>--logo-wordmark</code><span class="swatch-hex" data-hex></span><span class="swatch-use">scritta del logo</span></li>
+          </ul>
+        </div>
+        <div class="swatch-group">
+          <div class="swatch-group__head">
+            <h3>Brand</h3>
+            <p>Le azioni sono sempre in petrolio. I fondi pieni restano uguali nei due temi, con il testo bianco.</p>
+          </div>
+          <ul class="swatches tokens">
+            <li class="swatch" style="--sw: var(--brand)"><span class="swatch-chip"></span><code>--brand</code><span class="swatch-hex" data-hex></span><span class="swatch-use">link, icone, focus</span></li>
+            <li class="swatch" style="--sw: var(--brand-hover)"><span class="swatch-chip"></span><code>--brand-hover</code><span class="swatch-hex" data-hex></span><span class="swatch-use">link in hover</span></li>
+            <li class="swatch" style="--sw: var(--brand-fill)"><span class="swatch-chip"></span><code>--brand-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">pulsanti primari, controlli attivi</span></li>
+            <li class="swatch" style="--sw: var(--brand-fill-hover)"><span class="swatch-chip"></span><code>--brand-fill-hover</code><span class="swatch-hex" data-hex></span><span class="swatch-use">pulsanti primari in hover</span></li>
+            <li class="swatch" style="--sw: var(--text-on-brand-fill)"><span class="swatch-chip"></span><code>--text-on-brand-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo sui pulsanti primari</span></li>
+            <li class="swatch" style="--sw: var(--brand-surface)"><span class="swatch-chip"></span><code>--brand-surface</code><span class="swatch-hex" data-hex></span><span class="swatch-use">fondi pieni: slide, banner, copertine</span></li>
+            <li class="swatch" style="--sw: var(--brand-surface-gradient)"><span class="swatch-chip"></span><code>--brand-surface-gradient</code><span class="swatch-hex" data-hex></span><span class="swatch-use">gradiente dei fondi pieni</span></li>
+            <li class="swatch" style="--sw: var(--text-on-brand-surface)"><span class="swatch-chip"></span><code>--text-on-brand-surface</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo e logo sui fondi pieni</span></li>
+            <li class="swatch" style="--sw: var(--focus-ring)"><span class="swatch-chip"></span><code>--focus-ring</code><span class="swatch-hex" data-hex></span><span class="swatch-use">anello di focus</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="group">
+        <div class="swatch-group">
+          <div class="swatch-group__head">
+            <h3>Accent</h3>
+            <p>Un solo punto d'oro per vista. Non si usa per pulsanti, link o fondi di sezione, e su chiaro non fa da testo.</p>
+          </div>
+          <ul class="swatches tokens">
+            <li class="swatch" style="--sw: var(--accent)"><span class="swatch-chip"></span><code>--accent</code><span class="swatch-hex" data-hex></span><span class="swatch-use">grafica, dati, evidenziazioni</span></li>
+            <li class="swatch" style="--sw: var(--accent-text)"><span class="swatch-chip"></span><code>--accent-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">oro usato come testo</span></li>
+            <li class="swatch" style="--sw: var(--text-on-accent)"><span class="swatch-chip"></span><code>--text-on-accent</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo su un'etichetta oro</span></li>
+          </ul>
+        </div>
+        <div class="swatch-group">
+          <div class="swatch-group__head">
+            <h3>Stati</h3>
+            <p>Lo stato si dice sempre con un'icona e un testo, mai con il solo colore.</p>
+          </div>
+          <ul class="swatches tokens">
+            <li class="swatch" style="--sw: var(--status-success)"><span class="swatch-chip"></span><code>--status-success</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona di conferma</span></li>
+            <li class="swatch" style="--sw: var(--status-success-text)"><span class="swatch-chip"></span><code>--status-success-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di conferma</span></li>
+            <li class="swatch" style="--sw: var(--status-error)"><span class="swatch-chip"></span><code>--status-error</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona di errore</span></li>
+            <li class="swatch" style="--sw: var(--status-error-text)"><span class="swatch-chip"></span><code>--status-error-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di errore</span></li>
+            <li class="swatch" style="--sw: var(--status-warning)"><span class="swatch-chip"></span><code>--status-warning</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona di avviso</span></li>
+            <li class="swatch" style="--sw: var(--status-warning-text)"><span class="swatch-chip"></span><code>--status-warning-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo di avviso</span></li>
+            <li class="swatch" style="--sw: var(--status-info)"><span class="swatch-chip"></span><code>--status-info</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icona informativa</span></li>
+            <li class="swatch" style="--sw: var(--status-info-text)"><span class="swatch-chip"></span><code>--status-info-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo informativo</span></li>
+          </ul>
+        </div>
+        <div class="swatch-group">
+          <div class="swatch-group__head">
+            <h3>AI</h3>
+            <p>Il viola si usa solo nei componenti AI, sempre con l'icona della scintilla. Quello che decide una persona resta in petrolio.</p>
+          </div>
+          <ul class="swatches tokens">
+            <li class="swatch" style="--sw: var(--ai)"><span class="swatch-chip"></span><code>--ai</code><span class="swatch-hex" data-hex></span><span class="swatch-use">icone ed etichette AI</span></li>
+            <li class="swatch" style="--sw: var(--ai-text)"><span class="swatch-chip"></span><code>--ai-text</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo AI</span></li>
+            <li class="swatch" style="--sw: var(--ai-fill)"><span class="swatch-chip"></span><code>--ai-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">pulsanti delle azioni AI</span></li>
+            <li class="swatch" style="--sw: var(--text-on-ai-fill)"><span class="swatch-chip"></span><code>--text-on-ai-fill</code><span class="swatch-hex" data-hex></span><span class="swatch-use">testo sui pulsanti AI</span></li>
+            <li class="swatch" style="--sw: var(--ai-gradient)"><span class="swatch-chip"></span><code>--ai-gradient</code><span class="swatch-hex" data-hex></span><span class="swatch-use">Aurora: bordi e caricamenti</span></li>
+            <li class="swatch" style="--sw: var(--ai-orb)"><span class="swatch-chip"></span><code>--ai-orb</code><span class="swatch-hex" data-hex></span><span class="swatch-use">orb mentre l'AI lavora</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIPOGRAFIA ============ -->
+  <section class="section g2" id="tipografia" aria-labelledby="tipografia-title">
+    <div class="wrap">
+      <div class="group">
         <div class="section-head">
           <h2 id="tipografia-title">Tipografia</h2>
           <p>Montserrat per i titoli, Inter per il testo, JetBrains Mono per il codice. Interlinea 1,5 nel testo e 1,2 nei titoli.</p>
         </div>
-
         <div class="families">
-          <div class="card family">
+          <div class="card family m-nolift">
             <span class="family-sample f-display" aria-hidden="true">Aa</span>
-            <h4>Montserrat</h4>
+            <span class="family-glyphs f-display" aria-hidden="true">ABCDEFGHIJKLM abcdefghijklm 0123456789</span>
+            <h3>Montserrat</h3>
             <p><code>--font-display</code> · titoli e scritta del logo</p>
           </div>
-          <div class="card family">
+          <div class="card family m-nolift">
             <span class="family-sample f-body" aria-hidden="true">Aa</span>
-            <h4>Inter</h4>
+            <span class="family-glyphs f-body" aria-hidden="true">ABCDEFGHIJKLM abcdefghijklm 0123456789</span>
+            <h3>Inter</h3>
             <p><code>--font-body</code> · testo e interfaccia</p>
           </div>
-          <div class="card family">
+          <div class="card family m-nolift">
             <span class="family-sample f-mono" aria-hidden="true">Aa</span>
-            <h4>JetBrains Mono</h4>
+            <span class="family-glyphs f-mono" aria-hidden="true">ABCDEFGHIJKLM abcdefghijklm 0123456789</span>
+            <h3>JetBrains Mono</h3>
             <p><code>--font-mono</code> · codice, comandi, valori tecnici</p>
           </div>
         </div>
-
-        <ul class="type-scale">
-          <li class="type-row">
-            <div class="type-meta"><code>--text-3xl</code><span>40 px · Montserrat 700 · h1</span></div>
-            <p class="t-3xl">Titolo di pagina</p>
-          </li>
-          <li class="type-row">
-            <div class="type-meta"><code>--text-2xl</code><span>32 px · Montserrat 700 · h2</span></div>
-            <p class="t-2xl">Titolo di sezione</p>
-          </li>
-          <li class="type-row">
-            <div class="type-meta"><code>--text-xl</code><span>24 px · Montserrat 600 · h3</span></div>
-            <p class="t-xl">Titolo di paragrafo</p>
-          </li>
-          <li class="type-row">
-            <div class="type-meta"><code>--text-lg</code><span>20 px · Montserrat 600 · h4, card</span></div>
-            <p class="t-lg">Titolo di una card</p>
-          </li>
-          <li class="type-row">
-            <div class="type-meta"><code>--text-base</code><span>16 px · Inter 400 · testo</span></div>
-            <p class="t-base">Il testo corrente si legge a 16 px. Per l'enfasi c'è <strong>Inter 600</strong>, senza corsivo: a piccole dimensioni Inter lo rende male.</p>
-          </li>
-          <li class="type-row">
-            <div class="type-meta"><code>--text-sm</code><span>14 px · Inter 400</span></div>
-            <p class="t-sm">Didascalie, interfacce dense e blocchi di codice.</p>
-          </li>
-          <li class="type-row">
-            <div class="type-meta"><code>--text-xs</code><span>12 px · Inter 500</span></div>
-            <p class="t-xs">Etichette e metadati</p>
-          </li>
-          <li class="type-row">
-            <div class="type-meta"><code>--font-mono</code><span>14 px nei blocchi, 0,9 em nel testo</span></div>
-            <p class="t-mono">npm install github:emergiva/design-system#v1.1.0</p>
-          </li>
-        </ul>
       </div>
-    </section>
+      <ul class="type-scale">
+        <li class="type-row">
+          <div class="type-meta"><code>--text-3xl</code><span>40 px · Montserrat 700 · h1</span></div>
+          <p class="t-3xl">Titolo di pagina</p>
+        </li>
+        <li class="type-row">
+          <div class="type-meta"><code>--text-2xl</code><span>32 px · Montserrat 700 · h2</span></div>
+          <p class="t-2xl">Titolo di sezione</p>
+        </li>
+        <li class="type-row">
+          <div class="type-meta"><code>--text-xl</code><span>24 px · Montserrat 600 · h3</span></div>
+          <p class="t-xl">Titolo di paragrafo</p>
+        </li>
+        <li class="type-row">
+          <div class="type-meta"><code>--text-lg</code><span>20 px · Montserrat 600 · h4, card</span></div>
+          <p class="t-lg">Titolo di una card</p>
+        </li>
+        <li class="type-row">
+          <div class="type-meta"><code>--text-base</code><span>16 px · Inter 400 · testo</span></div>
+          <p class="t-base">Il testo corrente si legge a 16 px. Per l'enfasi c'è <strong>Inter 600</strong>, senza corsivo: a piccole dimensioni Inter lo rende male.</p>
+        </li>
+        <li class="type-row">
+          <div class="type-meta"><code>--text-sm</code><span>14 px · Inter 400</span></div>
+          <p class="t-sm">Didascalie, interfacce dense e blocchi di codice.</p>
+        </li>
+        <li class="type-row">
+          <div class="type-meta"><code>--text-xs</code><span>12 px · Inter 500</span></div>
+          <p class="t-xs">Etichette e metadati</p>
+        </li>
+        <li class="type-row">
+          <div class="type-meta"><code>--font-mono</code><span>14 px nei blocchi, 0,9 em nel testo</span></div>
+          <p class="t-mono">npm install github:emergiva/design-system#v1.1.0</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- ============ SPAZIATURE, RAGGI, OMBRE ============ -->
-    <section id="spazi" aria-labelledby="spazi-title">
-      <div class="wrap">
+  <!-- ============ SPAZIATURE, RAGGI, OMBRE ============ -->
+  <section class="section" id="spazi" style="--hm: 2" aria-labelledby="spazi-title">
+    <div class="wrap">
         <div class="section-head">
           <h2 id="spazi-title">Spaziature, raggi e ombre</h2>
           <p>Le spaziature vanno a passi di 4 px: il numero del token per 4 dà i pixel.</p>
         </div>
-
-        <ul class="space-list">
-          <li class="space-row"><code>--space-1</code><span class="muted">4</span><span class="space-bar" style="--w: var(--space-1)"></span></li>
-          <li class="space-row"><code>--space-2</code><span class="muted">8</span><span class="space-bar" style="--w: var(--space-2)"></span></li>
-          <li class="space-row"><code>--space-3</code><span class="muted">12</span><span class="space-bar" style="--w: var(--space-3)"></span></li>
-          <li class="space-row"><code>--space-4</code><span class="muted">16</span><span class="space-bar" style="--w: var(--space-4)"></span></li>
-          <li class="space-row"><code>--space-6</code><span class="muted">24</span><span class="space-bar" style="--w: var(--space-6)"></span></li>
-          <li class="space-row"><code>--space-8</code><span class="muted">32</span><span class="space-bar" style="--w: var(--space-8)"></span></li>
-          <li class="space-row"><code>--space-12</code><span class="muted">48</span><span class="space-bar" style="--w: var(--space-12)"></span></li>
-          <li class="space-row"><code>--space-16</code><span class="muted">64</span><span class="space-bar" style="--w: var(--space-16)"></span></li>
+        <ul class="space-scale">
+          <li class="space-item"><span class="space-box" style="--w: var(--space-1)"></span><code>--space-1</code><span class="muted">4 px</span></li>
+          <li class="space-item"><span class="space-box" style="--w: var(--space-2)"></span><code>--space-2</code><span class="muted">8 px</span></li>
+          <li class="space-item"><span class="space-box" style="--w: var(--space-3)"></span><code>--space-3</code><span class="muted">12 px</span></li>
+          <li class="space-item"><span class="space-box" style="--w: var(--space-4)"></span><code>--space-4</code><span class="muted">16 px</span></li>
+          <li class="space-item"><span class="space-box" style="--w: var(--space-6)"></span><code>--space-6</code><span class="muted">24 px</span></li>
+          <li class="space-item"><span class="space-box" style="--w: var(--space-8)"></span><code>--space-8</code><span class="muted">32 px</span></li>
+          <li class="space-item"><span class="space-box" style="--w: var(--space-12)"></span><code>--space-12</code><span class="muted">48 px</span></li>
+          <li class="space-item"><span class="space-box" style="--w: var(--space-16)"></span><code>--space-16</code><span class="muted">64 px</span></li>
         </ul>
-
+      <div class="forms-row">
         <div class="sub">
           <h3>Raggi</h3>
           <ul class="radius-grid">
@@ -531,7 +680,6 @@
             <li class="radius-item"><div class="radius-box" style="--r: var(--radius-full)"></div><code>--radius-full</code><p>pillole, avatar, toggle</p></li>
           </ul>
         </div>
-
         <div class="sub">
           <h3>Ombre</h3>
           <p>Due livelli al massimo, perché il brand è piatto. Nel tema scuro <code>--shadow-sm</code> sparisce e la card si stacca dal fondo con il bordo.</p>
@@ -541,34 +689,36 @@
           </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ COME SI USA ============ -->
-    <section id="uso" aria-labelledby="uso-title">
-      <div class="wrap">
+  <!-- ============ COME SI USA ============ -->
+  <section class="section g2" id="uso" aria-labelledby="uso-title">
+    <div class="wrap">
+      <div class="group">
         <div class="section-head">
           <h2 id="uso-title">Come si usa</h2>
           <p>Il pacchetto si installa da GitHub e non si copia. Ogni progetto collega i propri nomi ai token, così quando un valore cambia basta aggiornare il tag.</p>
         </div>
-
-        <div class="usage">
-          <ol class="steps">
-            <li class="step">
-              <h3>Installare il pacchetto</h3>
-              <p>La versione è fissata a un tag. Il repository è pubblico, quindi non servono registry né token di accesso.</p>
-              <div class="code"><pre><code>npm install github:emergiva/design-system#v1.1.0</code></pre></div>
-            </li>
-
-            <li class="step">
-              <h3>Importare i token</h3>
-              <p>Basta una riga nel CSS principale. Il tema chiaro sta su <code>:root</code>, quello scuro su <code>[data-theme="dark"]</code>.</p>
-              <div class="code"><pre><code>@import "@emergiva/design-system/emergiva-tokens.css";</code></pre></div>
-            </li>
-
-            <li class="step">
-              <h3>Collegare i nomi del progetto</h3>
-              <p>Ogni progetto chiama le variabili a modo suo e le fa puntare ai token semantici. I primitivi <code>--p-*</code> non si usano mai. Con i nomi di shadcn, per esempio:</p>
-              <div class="code"><pre><code>:root {
+        <ol class="steps steps--two">
+          <li class="step">
+            <h3 data-step="1">Installare il pacchetto</h3>
+            <p>La versione è fissata a un tag. Il repository è pubblico, quindi non servono registry né token di accesso.</p>
+            <div class="code"><pre><code>npm install github:emergiva/design-system#v1.1.0</code></pre></div>
+          </li>
+          <li class="step">
+            <h3 data-step="2">Importare i token</h3>
+            <p>Basta una riga nel CSS principale. Il tema chiaro sta su <code>:root</code>, quello scuro su <code><span>[</span>data-theme="dark"<span>]</span></code>.</p>
+            <div class="code"><pre><code>@import "@emergiva/design-system/emergiva-tokens.css";</code></pre></div>
+          </li>
+        </ol>
+      </div>
+      <div class="grid usage">
+        <ol class="steps span-6" start="3">
+          <li class="step">
+            <h3 data-step="3">Collegare i nomi del progetto</h3>
+            <p>Ogni progetto chiama le variabili a modo suo e le fa puntare ai token semantici. I primitivi <code>--p-*</code> non si usano mai. Con i nomi di shadcn, per esempio:</p>
+            <div class="code"><pre><code>:root {
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--surface);
@@ -581,74 +731,109 @@
   --destructive: var(--status-error);
   --radius: var(--radius-md);
 }</code></pre></div>
-              <p class="note">Attenzione a due nomi che shadcn ha in comune con i token. <code>--border</code> vuol dire la stessa cosa e resta com'è: scrivere <code>--border: var(--border)</code> crea un ciclo e la variabile smette di funzionare. <code>--accent</code> invece per shadcn è il fondo al passaggio del mouse, mentre qui è l'oro. Se lo ridefinite, nel vostro progetto l'oro sparisce.</p>
-            </li>
-
-            <li class="step">
-              <h3>Tema scuro</h3>
-              <p>Basta mettere <code>data-theme="dark"</code> sull'elemento <code>html</code>. La mappatura del passo 3 va dichiarata sullo stesso elemento o più in basso, perché una variabile prende il valore che trova nel punto in cui è dichiarata.</p>
-              <div class="code"><pre><code>const root = document.documentElement;
-const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-root.dataset.theme = dark ? "dark" : "light";</code></pre></div>
-            </li>
-
-            <li class="step">
-              <h3>Logo</h3>
-              <p>Anche i file del logo si prendono dal pacchetto. Sul fondo scuro va la versione Corrente scura.</p>
-              <div class="code"><pre><code>import logo from "@emergiva/design-system/logo/emergiva-lockup-corrente.svg";
-import logoDark from "@emergiva/design-system/logo/emergiva-lockup-corrente-dark.svg";</code></pre></div>
-            </li>
-
-            <li class="step">
-              <h3>Font</h3>
-              <p>Inter, Montserrat e JetBrains Mono non sono nel pacchetto. Ogni progetto li carica come preferisce. Questa pagina usa Google Fonts:</p>
-              <div class="code"><pre><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat:wght@600;700&amp;display=swap"&gt;</code></pre></div>
-            </li>
-          </ol>
-
-          <aside class="demo-aside" aria-labelledby="demo-title">
-            <div class="demo">
-              <p class="demo-label" id="demo-title">Esempio dal vivo</p>
-              <div class="demo-card">
-                <div class="demo-card-head">
-                  <h3>Archivio fornitori</h3>
-                  <span class="demo-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
-                    Attivo
-                  </span>
-                </div>
-                <p>Ultima modifica oggi. Il nome si può cambiare quando volete.</p>
-                <div class="demo-field">
-                  <label for="demo-name">Nome</label>
-                  <input id="demo-name" type="text" value="Archivio fornitori" autocomplete="off">
-                </div>
-                <div class="demo-actions">
-                  <button class="demo-btn primary" type="button">Salva</button>
-                  <button class="demo-btn secondary" type="button">Annulla</button>
-                </div>
+            <p class="note">Attenzione a due nomi che shadcn ha in comune con i token. <code>--border</code> vuol dire la stessa cosa e resta com'è: scrivere <code>--border: var(--border)</code> crea un ciclo e la variabile smette di funzionare. <code>--accent</code> invece per shadcn è il fondo al passaggio del mouse, mentre qui è l'oro. Se lo ridefinite, nel vostro progetto l'oro sparisce.</p>
+          </li>
+        </ol>
+        <aside class="demo-aside span-6 start-7" aria-labelledby="demo-title">
+          <div class="demo">
+            <p class="demo-label" id="demo-title">Esempio dal vivo</p>
+            <div class="demo-card">
+              <div class="demo-card-head">
+                <h3>Archivio fornitori</h3>
+                <span class="demo-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+                  Attivo
+                </span>
               </div>
-              <p class="demo-caption">Questa card usa solo le variabili collegate al passo 3. Se cambiate tema, cambia anche lei.</p>
-              <div>
-                <button class="btn btn-secondary" type="button" data-theme-toggle aria-pressed="false">
-                  <span data-theme-label>Tema scuro</span>
-                </button>
+              <p>Ultima modifica oggi. Il nome si può cambiare quando volete.</p>
+              <div class="demo-field">
+                <label for="demo-name">Nome</label>
+                <input id="demo-name" type="text" value="Archivio fornitori" autocomplete="off">
+              </div>
+              <div class="demo-actions">
+                <button class="demo-btn primary" type="button">Salva</button>
+                <button class="demo-btn secondary" type="button">Annulla</button>
               </div>
             </div>
-          </aside>
-        </div>
+            <p class="demo-caption">Questa card usa solo le variabili collegate al passo 3. Se cambiate tema, cambia anche lei.</p>
+            <div>
+              <button class="btn btn--secondary demo-toggle" type="button" data-theme-toggle aria-pressed="false">
+                <span data-theme-label>Tema scuro</span>
+              </button>
+            </div>
+          </div>
+        </aside>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Design system Emergiva · v1.1.0</p>
-      <ul>
-        <li><a href="https://github.com/emergiva/design-system">Repository</a></li>
-        <li><a href="https://github.com/emergiva/design-system/blob/v1.1.0/docs/design-system.md">design-system.md</a></li>
-        <li><a href="https://github.com/emergiva/design-system/blob/v1.1.0/docs/logo.md">logo.md</a></li>
-      </ul>
     </div>
-  </footer>
+  </section>
+
+  <!-- ============ COME SI USA: TEMA, LOGO, FONT ============ -->
+  <section class="section" id="uso-tema" style="--hm: 2" aria-labelledby="uso-tema-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="uso-tema-title">Tema scuro, logo e font</h2>
+      </div>
+      <ol class="steps steps--three" start="4">
+        <li class="step">
+          <h3 data-step="4">Tema scuro</h3>
+          <p>Basta mettere <code>data-theme="dark"</code> sull'elemento <code>html</code>. La mappatura del passo 3 va dichiarata sullo stesso elemento o più in basso, perché una variabile prende il valore che trova nel punto in cui è dichiarata.</p>
+          <div class="code"><pre><code>const root = document.documentElement;
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+root.dataset.theme = dark ? "dark" : "light";</code></pre></div>
+        </li>
+        <li class="step">
+          <h3 data-step="5">Logo</h3>
+          <p>Anche i file del logo si prendono dal pacchetto. Sul fondo scuro va la versione Corrente scura.</p>
+          <div class="code"><pre><code>import logo from "@emergiva/design-system/logo/emergiva-lockup-corrente.svg";
+import logoDark from "@emergiva/design-system/logo/emergiva-lockup-corrente-dark.svg";</code></pre></div>
+        </li>
+        <li class="step">
+          <h3 data-step="6">Font</h3>
+          <p>Inter, Montserrat e JetBrains Mono non sono nel pacchetto. Ogni progetto li carica come preferisce. Questa pagina usa Google Fonts:</p>
+          <div class="code"><pre><code>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat:wght@600;700&amp;display=swap"&gt;</code></pre></div>
+        </li>
+      </ol>
+      <div class="theme-pair" role="img" aria-label="Il logo Corrente sul fondo chiaro e il logo Corrente scura sul fondo scuro">
+        <div class="logo-stage on-light" aria-hidden="true"><img class="lockup" src="./logo/emergiva-lockup-corrente.svg" alt="" width="220" height="52" loading="lazy"></div>
+        <div class="logo-stage on-dark" data-theme="dark" aria-hidden="true"><img class="lockup" src="./logo/emergiva-lockup-corrente-dark.svg" alt="" width="220" height="52" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Installare il pacchetto</h2>
+          <div class="code code--inline"><pre><code>npm install github:emergiva/design-system#v1.1.0</code></pre></div>
+        </div>
+        <a class="btn btn--primary" href="#uso">Installare il pacchetto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__logo">
+        <img class="logo-light" src="./logo/emergiva-lockup-corrente.svg" alt="Emergiva" width="1280" height="303" loading="lazy">
+        <img class="logo-dark" src="./logo/emergiva-lockup-corrente-dark.svg" alt="Emergiva" width="1280" height="303" loading="lazy">
+      </p>
+    </div>
+    <div class="closing__links">
+      <p class="sr-only" role="status" aria-live="polite" data-announce></p>
+      <div class="footer__legal">
+        <span>Design system Emergiva · v1.1.0</span>
+        <ul class="footer__docs">
+          <li><a href="https://github.com/emergiva/design-system">Repository</a></li>
+          <li><a href="https://github.com/emergiva/design-system/blob/v1.1.0/docs/design-system.md">design-system.md</a></li>
+          <li><a href="https://github.com/emergiva/design-system/blob/v1.1.0/docs/logo.md">logo.md</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script type="module" src="./assets/system.js"></script>
+<script type="module" src="./assets/motion/motion.js"></script>
+<script type="module" src="./assets/layout/layout.js"></script>
+<script type="module" src="./assets/diagrams/mount.js"></script>
 </body>
 </html>
