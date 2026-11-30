@@ -20,7 +20,7 @@ Il nome viene da *emergere*, cioè venire alla luce da ciò che c'era già, in p
 
 Ogni azienda dovrebbe poter lavorare con strumenti costruiti su come lavora davvero, invece di adattarsi a un software pensato per tutti.
 
-È la direzione in cui andiamo: strumenti che seguono l'azienda mentre cambia. Tengono aggiornato il modello di come lavora l'azienda, l'ontologia, man mano che il lavoro si trasforma, e segnalano da soli i rallentamenti e le eccezioni che si ripetono. Che cosa cambiare lo decidono le persone dell'azienda.
+È la direzione in cui andiamo: strumenti che seguono l'azienda mentre cambia. Tengono aggiornata l'ontologia, cioè il modello di come lavora l'azienda, man mano che il lavoro si trasforma, e segnalano da soli i rallentamenti e le eccezioni che si ripetono. Che cosa cambiare lo decidono le persone dell'azienda.
 
 Oggi si parte da una fotografia di come l'azienda lavora. La costruiamo con la discovery e la perfezioniamo nel tempo.
 
@@ -40,11 +40,11 @@ Portiamo l'intelligenza artificiale nel lavoro quotidiano delle aziende, partend
 
 ### L'ontologia, in parole semplici
 
-Ogni azienda ha il suo vocabolario. Una commessa, un incarico, un costo: sono i concetti con cui lavora, ognuno con le sue caratteristiche e i suoi legami con gli altri. L'ontologia li mette per iscritto in modo esplicito, così che ogni parola abbia un significato preciso e condiviso. A questa struttura si aggiungono poi le azioni consentite, le regole e le responsabilità.
+Ogni azienda ha il suo vocabolario. Una commessa, un incarico, un costo: sono i concetti con cui lavora, ognuno con le sue caratteristiche e i suoi legami con gli altri. L'ontologia li mette per iscritto, così che ogni parola abbia un significato preciso e condiviso. A questa struttura si aggiungono poi le azioni consentite, le regole e le responsabilità.
 
 Perché serve? Un software tradizionale, soprattutto se è venduto come servizio a molte aziende, fissa una volta per tutte il significato di parole e azioni. Pensate a un programma per studi di architettura: la «commessa» che prevede deve andare bene alla maggior parte degli studi, con gli stessi dati e le stesse funzioni per tutti. Ma ogni studio la intende a modo suo, e alla fine è lo studio ad adattarsi alla commessa scelta dal fornitore.
 
-Un sistema AI invece può capire richieste fatte in modi diversi e scegliere informazioni e strumenti in base al contesto. Per farlo in modo coerente deve sapere che cosa significano dati e azioni in quella azienda, e questo nella conoscenza generale di un modello non c'è. Dopo la mappatura dei processi, l'ontologia porta nel software il significato che le parole hanno per voi: così è il software ad adattarsi all'azienda.
+Un sistema AI invece può capire richieste fatte in modi diversi e scegliere informazioni e strumenti in base al contesto. Per farlo in modo coerente deve sapere che cosa significano dati e azioni in quell'azienda, e questo nella conoscenza generale di un modello non c'è. Dopo la mappatura dei processi, l'ontologia porta nel software il significato che le parole hanno per voi: così è il software ad adattarsi all'azienda.
 
 Serve anche a tenere separate cose che si somigliano. Un importo preventivato, uno approvato e uno a consuntivo sono tre stati diversi, anche quando la cifra è la stessa.
 
@@ -75,7 +75,7 @@ Alla fine c'è una mappa condivisa del processo, con regole, responsabilità e q
 5. **Consegna e avvio.** Lo strumento entra nel lavoro quotidiano e affianchiamo chi lo usa.
 6. **Miglioramento continuo.** Si valutano insieme i risultati, si corregge quello che serve e gli strumenti evolvono.
 
-Questa è la sequenza generale. Se le fasi si sovrappongono, quanto durano e in che forma si regolano nel contratto si decide progetto per progetto: il metodo non fissa una durata standard né un impegno economico. Anche la proposta può coprire tutto lo sviluppo o solo una prima fase di analisi, secondo quello che concordiamo.
+Questa è la sequenza generale. Progetto per progetto si decide se le fasi si sovrappongono, quanto durano e come si regolano nel contratto: il metodo non fissa una durata standard né un impegno economico. Anche la proposta può coprire tutto lo sviluppo o solo una prima fase di analisi, secondo quello che concordiamo.
 
 ### Affiancamento
 

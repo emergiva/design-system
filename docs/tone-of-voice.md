@@ -16,7 +16,7 @@ Il tono è calmo e sicuro. Convince un ragionamento chiaro, o un caso vero racco
 2. **L'AI propone, le persone decidono.** In ogni testo si vede chi controlla e conferma. A chi teme di essere sostituito rispondiamo con quello che cambia nella sua giornata, per esempio le ore risparmiate a ricopiare dati da un programma all'altro.
 3. **Specifico batte generico.** Numeri, tempi ed esempi al posto degli aggettivi: «da una settimana a un giorno» dice più di «maggiore efficienza». Se un dato è riservato, lo diciamo.
 4. **Onesti sui limiti.** Diciamo che cosa non sappiamo ancora, che cosa manca in una demo e quali dipendenze sono aperte: un fornitore, un accesso, una decisione del cliente. L'intelligenza artificiale sbaglia, ed è per questo che ogni suggerimento dello strumento lo conferma una persona.
-5. **Un passo alla volta.** Un progetto pilota, il caso più semplice per cominciare, la misura dei risultati, poi si allarga. Quando una scelta è reversibile, lo diciamo.
+5. **Un passo alla volta.** Si comincia con un progetto pilota sul caso più semplice, si misurano i risultati, poi si allarga. Quando una scelta è reversibile, lo diciamo.
 6. **Le decisioni si scrivono.** Quello che decidiamo con il cliente torna per iscritto nei giorni dopo: un verbale, una mail di riepilogo, un documento funzionale. Un accordo rimasto a voce diventa facilmente un equivoco alla demo successiva.
 7. **L'invito, non la pressione.** Chiudiamo con un passo concreto, come «vi mandiamo il documento entro venerdì» o «fissiamo la prima giornata di discovery». Niente urgenza finta.
 
@@ -99,7 +99,7 @@ Prima una frase che dice a che punto siamo, poi i dettagli. Si separa quello che
 
 ### Sito
 
-Al voi, con frasi brevi e un'idea per sezione.
+Diamo del voi, con frasi brevi e un'idea per sezione.
 
 > No: «Automatizza ciò che ti rallenta con la potenza dell'AI.»
 >
