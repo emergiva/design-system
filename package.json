@@ -1,0 +1,23 @@
+{
+  "name": "@emergiva/design-system",
+  "version": "1.1.0",
+  "description": "Design system Emergiva: token CSS, logo e regole d'uso.",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/emergiva/design-system.git"
+  },
+  "style": "emergiva-tokens.css",
+  "exports": {
+    ".": "./emergiva-tokens.css",
+    "./emergiva-tokens.css": "./emergiva-tokens.css",
+    "./logo/*": "./logo/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "emergiva-tokens.css",
+    "logo/",
+    "docs/design-system.md",
+    "docs/logo.md"
+  ]
+}
