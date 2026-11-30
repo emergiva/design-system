@@ -1,5 +1,6 @@
 {
   "enabledPlugins": {
-    "mattpocock-skills@emergiva": true
+    "mattpocock-skills@emergiva": true,
+    "taste-skill@emergiva": true
   }
 }

@@ -1,10 +1,18 @@
-// Sito del design system Emergiva: cambio tema, valori dei campioni, pulsanti di copia.
+// Sito del design system Emergiva: cambio tema, valori dei campioni, copia dei valori e del codice.
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var KEY = "emergiva-theme";
   var media = window.matchMedia("(prefers-color-scheme: dark)");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var announcer = document.querySelector("[data-announce]");
+
+  function announce(text) {
+    if (!announcer) return;
+    announcer.textContent = "";
+    setTimeout(function () { announcer.textContent = text; }, 30);
+  }
 
   function saved() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -27,7 +35,26 @@
     document.querySelectorAll("[data-theme-label]").forEach(function (el) {
       el.textContent = dark ? "Tema chiaro" : "Tema scuro";
     });
+    document.querySelectorAll("[data-theme-name]").forEach(function (el) {
+      el.textContent = dark ? "scuro" : "chiaro";
+    });
     paintHex();
+  }
+
+  // Il nuovo tema si apre come un cerchio dal pulsante premuto, dove il browser lo sa fare.
+  function switchTo(theme, from) {
+    if (!document.startViewTransition || still.matches || !from) {
+      apply(theme);
+      return;
+    }
+    var r = from.getBoundingClientRect();
+    var x = r.left + r.width / 2;
+    var y = r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty("--vt-x", x + "px");
+    root.style.setProperty("--vt-y", y + "px");
+    root.style.setProperty("--vt-r", far + "px");
+    document.startViewTransition(function () { apply(theme); });
   }
 
   // ---------- Valori dei campioni ----------
@@ -54,19 +81,26 @@
     return a < 1 ? hex + " al " + Math.round(a * 100) + "%" : hex;
   }
 
+  function valueOf(sw) {
+    var chip = sw.querySelector(".swatch-chip");
+    if (!chip) return "";
+    var style = getComputedStyle(chip);
+    var text = format(style.backgroundColor);
+    if (!text && style.backgroundImage && style.backgroundImage !== "none") text = "gradiente";
+    return text;
+  }
+
   function paintHex() {
     document.querySelectorAll(".swatch").forEach(function (sw) {
-      var chip = sw.querySelector(".swatch-chip");
       var out = sw.querySelector("[data-hex]");
-      if (!chip || !out) return;
-      var style = getComputedStyle(chip);
-      var text = format(style.backgroundColor);
-      if (!text && style.backgroundImage && style.backgroundImage !== "none") text = "gradiente";
-      out.textContent = text;
+      if (!out) return;
+      var btn = sw.querySelector(".swatch-btn");
+      if (btn && btn.hasAttribute("data-copied")) return;
+      out.textContent = valueOf(sw);
     });
   }
 
-  // ---------- Pulsanti di copia ----------
+  // ---------- Copia ----------
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text);
@@ -84,26 +118,64 @@
     });
   }
 
+  // Ogni campione diventa un pulsante: un clic copia il valore esadecimale (o il nome del token,
+  // per i gradienti) e lo conferma al posto del valore per un momento.
+  function makeSwatchButtons() {
+    document.querySelectorAll(".swatch").forEach(function (sw) {
+      if (sw.querySelector(".swatch-btn")) return;
+      var name = sw.querySelector("code");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch-btn";
+      while (sw.firstChild) btn.appendChild(sw.firstChild);
+      sw.appendChild(btn);
+      var token = name ? name.textContent.trim() : "";
+      btn.setAttribute("aria-label", "Copia il valore di " + token);
+      btn.addEventListener("click", function () {
+        var value = valueOf(sw);
+        var text = !value || value === "gradiente" || value.indexOf(" al ") > -1 ? "var(" + token + ")" : value;
+        var out = sw.querySelector("[data-hex]");
+        copyText(text).then(function () {
+          btn.setAttribute("data-copied", "");
+          if (out) out.textContent = "Copiato";
+          announce("Copiato " + text);
+        }, function () {
+          if (out) out.textContent = "Non riuscito";
+        }).then(function () {
+          setTimeout(function () {
+            btn.removeAttribute("data-copied");
+            if (out) out.textContent = valueOf(sw);
+          }, 1600);
+        });
+      });
+    });
+  }
+
+  var ICON_COPY = '<svg class="copy-btn__idle" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+  var ICON_DONE = '<svg class="copy-btn__done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+
   function addCopyButtons() {
     document.querySelectorAll(".code").forEach(function (block) {
       var code = block.querySelector("pre code");
-      if (!code) return;
+      if (!code || block.querySelector(".copy-btn")) return;
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "copy-btn";
-      btn.textContent = "Copia";
+      btn.innerHTML = ICON_COPY + ICON_DONE + '<span data-copy-label>Copia</span>';
       btn.setAttribute("aria-label", "Copia il codice");
+      var label = btn.querySelector("[data-copy-label]");
       btn.addEventListener("click", function () {
         copyText(code.textContent).then(function () {
-          btn.textContent = "Copiato";
+          label.textContent = "Copiato";
           btn.setAttribute("data-state", "done");
+          announce("Codice copiato");
         }, function () {
-          btn.textContent = "Non riuscito";
+          label.textContent = "Non riuscito";
         }).then(function () {
           setTimeout(function () {
-            btn.textContent = "Copia";
+            label.textContent = "Copia";
             btn.removeAttribute("data-state");
-          }, 2000);
+          }, 1800);
         });
       });
       block.appendChild(btn);
@@ -115,7 +187,7 @@
     btn.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       save(next);
-      apply(next);
+      switchTo(next, btn);
     });
   });
 
@@ -126,6 +198,7 @@
   if (media.addEventListener) media.addEventListener("change", onSystemChange);
   else if (media.addListener) media.addListener(onSystemChange);
 
+  makeSwatchButtons();
   addCopyButtons();
   apply(current());
 })();
