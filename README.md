@@ -47,6 +47,8 @@ I font (Inter, Montserrat, JetBrains Mono) non sono inclusi. Ogni progetto li ca
 | `logo/` | logo, simbolo, icone app, avatar e favicon in SVG e PNG |
 | `docs/design-system.md` | palette, token, tipografia, spaziature, accessibilità |
 | `docs/logo.md` | versioni del logo, regole d'uso, file |
+| `docs/brand-identity.md` | nome, tagline, visione, missione, principi, metodo di lavoro |
+| `docs/tone-of-voice.md` | voce, principi di scrittura, lessico, regole di forma |
 
 Il pacchetto non contiene font, componenti né un preset Tailwind.
 
