@@ -402,7 +402,6 @@ p a:not([class]):hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
   padding: var(--space-6);
 }
 
@@ -524,7 +523,6 @@ p a:not([class]):hover {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
 }
 
 .mark-frame { position: relative; }
@@ -612,7 +610,6 @@ p a:not([class]):hover {
   background-image: linear-gradient(var(--surface), var(--surface)), var(--ai-gradient);
   background-origin: border-box;
   background-clip: padding-box, border-box;
-  box-shadow: var(--shadow-sm);
 }
 
 .ai-demo svg {
@@ -758,7 +755,7 @@ html[data-theme="dark"] .band .dg-panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .logo-stage {
@@ -980,10 +977,14 @@ th {
 }
 
 .swatches.ramp .swatch {
-  flex-basis: 110px;
+  flex-basis: 96px;
 }
 
 .swatch-row .swatch {
+  flex-basis: 160px;
+}
+
+.swatches--dense .swatch {
   flex-basis: 160px;
 }
 
@@ -1003,7 +1004,7 @@ th {
   border-radius: var(--radius-md);
   color: var(--text);
   cursor: copy;
-  transition: transform 180ms var(--ease), border-color 150ms var(--ease), box-shadow 180ms var(--ease);
+  transition: transform 180ms var(--ease), border-color 150ms var(--ease);
 }
 
 .ramp .swatch-btn {
@@ -1058,12 +1059,116 @@ th {
   .swatch-btn:hover {
     transform: translateY(-2px);
     border-color: var(--border-strong);
-    box-shadow: var(--shadow-lg);
   }
 }
 
 .swatch-btn:active {
   transform: translateY(1px) scale(0.985);
+}
+
+/* esempi dei token: badge sulle tinte, zona pericolosa, avatar. Il DS non ha componenti,
+   qui si vede solo come si combinano i token. */
+.tint-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin-top: var(--space-2);
+  list-style: none;
+}
+
+.tint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2) 2px var(--space-1);
+  border-radius: var(--radius-full);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  color: var(--tb-text);
+  background: var(--tb-surface);
+}
+
+.tint-badge svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tint-badge--success { --tb-text: var(--status-success-text); --tb-surface: var(--success-surface); }
+.tint-badge--warning { --tb-text: var(--status-warning-text); --tb-surface: var(--warning-surface); }
+.tint-badge--danger { --tb-text: var(--status-error-text); --tb-surface: var(--danger-surface); }
+.tint-badge--info { --tb-text: var(--status-info-text); --tb-surface: var(--info-surface); }
+
+.danger-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 640px;
+  margin-top: var(--space-2);
+  padding: var(--space-4);
+  background: var(--danger-surface);
+  border-radius: var(--radius-lg);
+}
+
+.swatch-group .danger-zone p {
+  color: var(--text-muted);
+  font-size: var(--text-meta);
+}
+
+.swatch-group .danger-zone .danger-zone__title {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.danger-zone__btn {
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--danger-fill);
+  color: var(--text-on-danger-fill);
+  font: 500 var(--text-sm)/1 var(--font-body);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.danger-zone__btn:hover {
+  background: var(--danger-fill-hover);
+}
+
+.danger-zone__btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.identity-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--id);
+  color: var(--text-on-identity);
+  font: 600 var(--text-meta)/1 var(--font-body);
+}
+
+.avatar--tile {
+  border-radius: var(--radius-md);
 }
 
 /* ---------- Tipografia ---------- */
@@ -1080,7 +1185,7 @@ th {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .card.family > h3 {
@@ -1147,6 +1252,7 @@ th {
 .t-lg { font: 600 var(--text-lg)/var(--leading-heading) var(--font-display); letter-spacing: var(--tracking-heading); }
 .t-base { font: 400 var(--text-base)/var(--leading-body) var(--font-body); }
 .t-sm { font: 400 var(--text-sm)/var(--leading-body) var(--font-body); }
+.t-meta { font: 400 var(--text-meta)/var(--leading-body) var(--font-body); }
 .t-xs { font: 500 var(--text-xs)/var(--leading-body) var(--font-body); }
 .t-mono { font: 400 var(--text-sm)/var(--leading-body) var(--font-mono); overflow-wrap: anywhere; }
 
@@ -1190,7 +1296,7 @@ th {
 }
 
 .forms-row .radius-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .forms-row .radius-box,
@@ -1414,7 +1520,6 @@ th {
   color: var(--card-foreground);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
   padding: var(--space-6);
   display: grid;
   gap: var(--space-4);

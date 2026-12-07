@@ -1,9 +1,13 @@
 /* Emergiva design system: token.
    Fonte di verità: record internal/knowledge/brand/design-system del vault documentazione-interna.
-   Tema chiaro su :root, tema scuro su [data-theme="dark"]. I primitivi (--p-*) non si usano
-   direttamente nei componenti: si usano i token semantici. */
+   Tema chiaro su :root. Il tema scuro segue il sistema operativo (prefers-color-scheme) se la
+   radice non ha data-theme; data-theme="light" o "dark" sulla radice forza un tema.
+   [data-theme="dark"] vale anche su un elemento interno. Niente JavaScript nel pacchetto.
+   I primitivi (--p-*) non si usano direttamente nei componenti: si usano i token semantici. */
 
 :root {
+  color-scheme: light;
+
   /* ---------- Primitivi ---------- */
   --p-petrolio-deep: #04382F;
   --p-petrolio-low: #05564A;
@@ -20,33 +24,57 @@
   --p-oro-dark: #EABD55;
   --p-bianco: #FFFFFF;
   --p-carta: #F7F7F4;
-  --p-bordo: #DCDCD6;
+  --p-carta-chiara: #FAFAF8;
+  --p-carta-hover: #F0F0EB;
+  --p-carta-selezione: #E9EAE4;
+  --p-bordo: #E4E4DE;
   --p-bordo-forte: #8A8A84;
   --p-grigio: #62616B;
+  --p-grigio-tenue: #8D8C95;
   --p-grafite: #222826;
   --p-nero: #111114;
   --p-nero-superficie: #1B1B1F;
+  --p-nero-incassato: #161619;
+  --p-nero-hover: #24242A;
+  --p-nero-selezione: #2A2A31;
   --p-nero-bordo: #2E2E34;
   --p-nero-bordo-forte: #6A6A72;
   --p-grigio-chiaro: #ADADB7;
+  --p-grigio-tenue-dark: #7C7C86;
   --p-avorio: #EDEEEA;
   --p-avorio-testo: #F5F5F2;
   --p-rosso: #C8363E;
+  --p-rosso-scuro: #A82C33;
   --p-rosso-dark: #F0707A;
+  --p-rosso-dark-hover: #F48A92;
   --p-ambra: #D38517;
   --p-ambra-scuro: #8A5A0E;
   --p-ambra-dark: #E9A23B;
   --p-viola: #6E4BD8;
   --p-viola-dark: #A58BFA;
+  /* tinte: solo badge, callout e zona pericolosa */
+  --p-petrolio-tinta: #EEF6F4;
+  --p-petrolio-dark-tinta: #1A2627;
+  --p-ambra-tinta: #FBF5EC;
+  --p-ambra-dark-tinta: #2B2621;
+  --p-rosso-tinta: #FBF1F1;
+  --p-rosso-dark-tinta: #2C2226;
+  --p-grigio-tinta: #F4F4F5;
+  --p-grigio-dark-tinta: #27272B;
 
   /* ---------- Fondi e testo ---------- */
   --bg: var(--p-carta);
   --surface: var(--p-bianco);
-  --border: var(--p-bordo);
-  --border-strong: var(--p-bordo-forte);
+  --surface-sunken: var(--p-carta-chiara);         /* intestazioni di tabella, piedi di card */
+  --surface-hover: var(--p-carta-hover);
+  --surface-selected: var(--p-carta-selezione);
+  --border: var(--p-bordo);                        /* filetto: divisori */
+  --border-strong: var(--p-bordo-forte);           /* contorno dei controlli, almeno 3:1 */
   --text: var(--p-grafite);
   --text-muted: var(--p-grigio);
+  --text-subtle: var(--p-grigio-tenue);            /* mai per testo essenziale */
   --logo-wordmark: var(--p-grafite);
+  --scrim: rgb(17 17 20 / 32%);                    /* dietro dialoghi, sheet e ⌘K */
 
   /* ---------- Brand ---------- */
   --brand: var(--p-petrolio-base);                 /* link, icone, focus */
@@ -55,6 +83,7 @@
   --brand-fill-hover: var(--p-petrolio-low);
   --text-on-brand-fill: var(--p-bianco);
   --brand-surface: var(--p-petrolio-base);         /* fondi pieni: slide, banner, copertine */
+  --brand-surface-subtle: var(--p-petrolio-tinta); /* tinta: badge e callout */
   --brand-surface-gradient: linear-gradient(in oklch 60deg, #05564A 0%, #087E68 55%, #0E9A7E 100%);
   --text-on-brand-surface: var(--p-bianco);
   --focus-ring: color-mix(in srgb, var(--brand) 30%, transparent);
@@ -74,6 +103,29 @@
   --status-info: var(--p-grigio);                  /* neutra: il blu coinciderebbe con il viola AI */
   --status-info-text: var(--p-grigio);
 
+  /* ---------- Tinte (solo badge, callout e zona pericolosa) ---------- */
+  --success-surface: var(--p-petrolio-tinta);      /* uguale a --brand-surface-subtle */
+  --warning-surface: var(--p-ambra-tinta);
+  --danger-surface: var(--p-rosso-tinta);
+  --info-surface: var(--p-grigio-tinta);           /* neutra, come --status-info */
+
+  /* ---------- Azione distruttiva ---------- */
+  --danger-fill: var(--p-rosso);
+  --danger-fill-hover: var(--p-rosso-scuro);
+  --text-on-danger-fill: var(--p-bianco);
+
+  /* ---------- Identità: avatar, tessere con le iniziali, tessere dei Tool ----------
+     Stessi valori nei due temi, sempre con testo bianco sopra. */
+  --identity-1: #087E68;
+  --identity-2: #5B6B8C;
+  --identity-3: #8A5A0E;
+  --identity-4: #7A3E6B;
+  --identity-5: #2F6F8F;
+  --identity-6: #6B5B3E;
+  --identity-7: #4E7A3A;
+  --identity-8: #A0453A;
+  --text-on-identity: var(--p-bianco);
+
   /* ---------- AI (solo componenti AI, sempre con la scintilla) ---------- */
   --ai: var(--p-viola);
   --ai-text: var(--p-viola);
@@ -87,6 +139,7 @@
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --text-xs: 12px;
+  --text-meta: 13px;                               /* celle di tabella, metadati, etichette secondarie */
   --text-sm: 14px;
   --text-base: 16px;
   --text-lg: 20px;
@@ -111,27 +164,107 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 20px;                               /* angoli alti dei bottom sheet */
   --radius-full: 9999px;
 
-  /* ---------- Ombre ---------- */
-  --shadow-sm: 0 1px 2px rgb(17 17 20 / 6%);
-  --shadow-lg: 0 8px 24px rgb(17 17 20 / 14%);
+  /* ---------- Ombre: solo sovrapposizioni. Card, pulsanti e input sono piatti, con il bordo ---------- */
+  --shadow-sm: 0 1px 2px rgb(17 17 20 / 6%);       /* tooltip e piccoli elementi sollevati */
+  --shadow-lg: 0 8px 24px rgb(17 17 20 / 14%);     /* menu, popover, dialoghi, sheet, notifiche */
+}
+
+/* Tema chiaro forzato sulla radice, anche con il sistema operativo in scuro. */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Tema scuro. I due blocchi qui sotto hanno lo stesso contenuto e vanno cambiati insieme:
+   il primo segue il sistema operativo quando la radice non forza il tema chiaro,
+   il secondo vale con data-theme="dark", sulla radice o su un elemento interno. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: var(--p-nero);
+    --surface: var(--p-nero-superficie);
+    --surface-sunken: var(--p-nero-incassato);
+    --surface-hover: var(--p-nero-hover);
+    --surface-selected: var(--p-nero-selezione);
+    --border: var(--p-nero-bordo);
+    --border-strong: var(--p-nero-bordo-forte);
+    --text: var(--p-avorio-testo);
+    --text-muted: var(--p-grigio-chiaro);
+    --text-subtle: var(--p-grigio-tenue-dark);
+    --logo-wordmark: var(--p-avorio);
+    --scrim: rgb(0 0 0 / 60%);
+
+    --brand: var(--p-petrolio-dark-base);
+    --brand-hover: var(--p-petrolio-dark-high);
+    --brand-fill: var(--p-petrolio-dark-base);       /* componenti: petrolio chiaro, testo scuro */
+    --brand-fill-hover: var(--p-petrolio-dark-high);
+    --text-on-brand-fill: var(--p-nero);
+    --brand-surface-subtle: var(--p-petrolio-dark-tinta);
+    --focus-ring: color-mix(in srgb, var(--p-petrolio-dark-base) 30%, transparent);
+    /* --brand-surface, --brand-surface-gradient e --text-on-brand-surface non cambiano:
+       sui fondi pieni il testo resta bianco in entrambi i temi. */
+
+    --accent: var(--p-oro-dark);
+    --accent-text: var(--p-oro-dark);
+    --text-on-accent: var(--p-nero);
+
+    --status-success: var(--p-petrolio-dark-base);  /* ridichiarati: var() si risolve dove è dichiarata */
+    --status-success-text: var(--p-petrolio-dark-base);
+    --status-error: var(--p-rosso-dark);
+    --status-error-text: var(--p-rosso-dark);
+    --status-warning: var(--p-ambra-dark);
+    --status-warning-text: var(--p-ambra-dark);
+    --status-info: var(--p-grigio-chiaro);
+    --status-info-text: var(--p-grigio-chiaro);
+
+    --success-surface: var(--p-petrolio-dark-tinta);
+    --warning-surface: var(--p-ambra-dark-tinta);
+    --danger-surface: var(--p-rosso-dark-tinta);
+    --info-surface: var(--p-grigio-dark-tinta);
+
+    --danger-fill: var(--p-rosso-dark);              /* come brand-fill: rosso chiaro, testo scuro */
+    --danger-fill-hover: var(--p-rosso-dark-hover);
+    --text-on-danger-fill: var(--p-nero);
+    /* --identity-1…8 e --text-on-identity non cambiano. */
+
+    --ai: var(--p-viola-dark);
+    --ai-text: var(--p-viola-dark);
+    --ai-fill: var(--p-viola-dark);
+    --text-on-ai-fill: var(--p-nero);
+    --ai-gradient: linear-gradient(90deg in oklch, #0AA589 0%, #63D6B4 33%, #5B9BF0 55%, #A58BFA 100%);
+    --ai-orb: conic-gradient(from 200deg in oklch, #0AA589 0%, #2DBE98 22%, #63D6B4 33%, #5B9BF0 50%, #8F74F7 68%, #A58BFA 80%, #0AA589 100%);
+
+    --shadow-sm: none;                               /* su scuro la profondità la danno surface e border */
+    --shadow-lg: 0 8px 28px rgb(0 0 0 / 50%);
+  }
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --bg: var(--p-nero);
   --surface: var(--p-nero-superficie);
+  --surface-sunken: var(--p-nero-incassato);
+  --surface-hover: var(--p-nero-hover);
+  --surface-selected: var(--p-nero-selezione);
   --border: var(--p-nero-bordo);
   --border-strong: var(--p-nero-bordo-forte);
   --text: var(--p-avorio-testo);
   --text-muted: var(--p-grigio-chiaro);
+  --text-subtle: var(--p-grigio-tenue-dark);
   --logo-wordmark: var(--p-avorio);
+  --scrim: rgb(0 0 0 / 60%);
 
   --brand: var(--p-petrolio-dark-base);
   --brand-hover: var(--p-petrolio-dark-high);
   --brand-fill: var(--p-petrolio-dark-base);       /* componenti: petrolio chiaro, testo scuro */
   --brand-fill-hover: var(--p-petrolio-dark-high);
   --text-on-brand-fill: var(--p-nero);
+  --brand-surface-subtle: var(--p-petrolio-dark-tinta);
   --focus-ring: color-mix(in srgb, var(--p-petrolio-dark-base) 30%, transparent);
   /* --brand-surface, --brand-surface-gradient e --text-on-brand-surface non cambiano:
      sui fondi pieni il testo resta bianco in entrambi i temi. */
@@ -149,6 +282,16 @@
   --status-info: var(--p-grigio-chiaro);
   --status-info-text: var(--p-grigio-chiaro);
 
+  --success-surface: var(--p-petrolio-dark-tinta);
+  --warning-surface: var(--p-ambra-dark-tinta);
+  --danger-surface: var(--p-rosso-dark-tinta);
+  --info-surface: var(--p-grigio-dark-tinta);
+
+  --danger-fill: var(--p-rosso-dark);              /* come brand-fill: rosso chiaro, testo scuro */
+  --danger-fill-hover: var(--p-rosso-dark-hover);
+  --text-on-danger-fill: var(--p-nero);
+  /* --identity-1…8 e --text-on-identity non cambiano. */
+
   --ai: var(--p-viola-dark);
   --ai-text: var(--p-viola-dark);
   --ai-fill: var(--p-viola-dark);
@@ -157,4 +300,5 @@
   --ai-orb: conic-gradient(from 200deg in oklch, #0AA589 0%, #2DBE98 22%, #63D6B4 33%, #5B9BF0 50%, #8F74F7 68%, #A58BFA 80%, #0AA589 100%);
 
   --shadow-sm: none;                               /* su scuro la profondità la danno surface e border */
+  --shadow-lg: 0 8px 28px rgb(0 0 0 / 50%);
 }
